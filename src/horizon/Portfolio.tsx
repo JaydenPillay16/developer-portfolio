@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Timeline, Skills, Education, Credentials } from './Chapters'
-import { Check, FileText, MapPin, Menu, X } from 'lucide-react'
+import { Check, FileText, MapPin } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { projects } from './record'
 import { linkedin } from './delivery'
@@ -8,6 +8,7 @@ import { ContactForm } from './shared'
 import sunset from './afterglow-1680.avif'
 import sunsetSmall from './afterglow-864.avif'
 import { useInitialSection, useLens, useSectionTransitions } from './navigation'
+import { GlassFilter } from './GlassFilter'
 import './horizon.css'
 import './journey.css'
 import './glass.css'
@@ -83,26 +84,40 @@ function Navigation(){
     }
     const observer=new ResizeObserver(measure)
     targets.forEach(el=>observer.observe(el))
-    const key = (e:KeyboardEvent)=>{ if(e.key==='Escape' && open){setOpen(false);menu.current?.focus()} }
-    const dismiss = (e:Event)=>{if(!header.current?.contains(e.target as Node))setOpen(false)}
     measure()
     addEventListener('scroll',update,{passive:true})
     addEventListener('resize',measure)
+    return ()=>{observer.disconnect();removeEventListener('scroll',update);removeEventListener('resize',measure)}
+  },[])
+  useEffect(()=>{
+    if(!open)return
+    const desktop=matchMedia('(min-width:1131px)')
+    const close=()=>setOpen(false)
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){close();menu.current?.focus()}}
+    const dismiss=(e:Event)=>{if(!header.current?.contains(e.target as Node))close()}
+    desktop.addEventListener('change',close)
     addEventListener('keydown',key)
     addEventListener('pointerdown',dismiss)
     addEventListener('focusin',dismiss)
-    return ()=>{observer.disconnect();removeEventListener('scroll',update);removeEventListener('resize',measure);removeEventListener('keydown',key);removeEventListener('pointerdown',dismiss);removeEventListener('focusin',dismiss)}
+    return ()=>{
+      desktop.removeEventListener('change',close)
+      removeEventListener('keydown',key)
+      removeEventListener('pointerdown',dismiss)
+      removeEventListener('focusin',dismiss)
+    }
   },[open])
   return <header ref={header} data-section={active}>
+    <GlassFilter/>
     <div className="wrap nav" onPointerMove={event=>{
-      if(event.pointerType==='mouse' && reflection.current)
-        reflection.current.style.transform='translateX('+(event.clientX-event.currentTarget.getBoundingClientRect().left)+'px)'
+      if(event.pointerType!=='mouse' || !reflection.current)return
+      const x=event.clientX-event.currentTarget.getBoundingClientRect().left
+      reflection.current.style.transform=`translateX(${x}px)`
     }}>
       <span className="glass-surface" aria-hidden="true"><span ref={reflection}/></span>
       <Overpass onClick={()=>setOpen(false)}/>
       <span className="location">{active}</span>
       <DownloadCV/>
-      <button className="toggle" aria-expanded={open} aria-controls="horizon-menu" aria-label={open?'Close menu':'Open menu'} ref={menu} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+      <button className="toggle" aria-expanded={open} aria-controls="horizon-menu" aria-label={open?'Close menu':'Open menu'} ref={menu} onClick={()=>setOpen(!open)}/>
       <nav id="horizon-menu" aria-label="Portfolio sections" className={open?'open':''}>
         <span className="lens" ref={lens} aria-hidden="true"/>
         {sections.map((name,i)=><a key={name} data-index={String(i+1).padStart(2,'0')} aria-current={active===name?'location':undefined} href={'#'+name.toLowerCase()} onClick={()=>setOpen(false)}>{name}</a>)}

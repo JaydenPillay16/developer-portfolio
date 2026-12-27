@@ -19,11 +19,21 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 - **Education and certifications:** My academic background and professional development.
 - **Contact:** An EmailJS form and professional links.
 
+## Liquid glass navigation
+
+![Overpass, section links and the CV button in the desktop navigation](docs/screenshots/horizon-navigation.png)
+
+On desktop, the selected section sits under a glass lens. Click a section or drag the lens across the bar and release to jump there. Press Escape or release outside the bar to cancel. Each section is also a regular link, so you can tab through the menu and open a section with Enter.
+
+The outer edge bends the scenery behind it while a navy tint keeps the labels readable. A narrow reflection follows the mouse. The [rim filter](src/horizon/GlassFilter.tsx) draws a small displacement map when the bar changes size. Scrolling and dragging reuse the same map. The [liquid glass navigation demo](https://github.com/pokhrelsamir/liquid_glass_navbar) inspired the edge effect.
+
+With reduced motion enabled, the lens changes position immediately and the reflection and refraction stay off. Reduced transparency gives the bar and menu a solid navy background.
+
 ## On a phone
 
 The opening scene adapts to the available screen height. In portrait, the skyline frames my name and portrait above a row of project and social links. Turning the phone sideways moves the portrait beside the introduction.
 
-The glass navigation shows the current section, keeps the CV within reach and respects display cutouts. The section menu uses two columns on short screens. Each section has a direct link, such as [Experience](https://jayden-pillay.co.za/#experience).
+The glass navigation shows the current section, keeps the CV within reach and respects display cutouts. The menu opens from its button and highlights the current section with a glass inset and an orange line. Tap outside or press Escape to dismiss it. The menu uses two columns on short landscape screens. Each section has a direct link, such as [Experience](https://jayden-pillay.co.za/#experience).
 
 The mobile menu numbers its eight sections. The page uses plain headings and a thin progress line. On desktop, a single circular cursor tightens and turns orange over controls. Text fields retain the standard text cursor.
 
@@ -36,9 +46,10 @@ In Experience, the orange line fills as each role comes into view. Only the curr
 Tap a certification to inspect its original artwork. The viewer opens from the bottom in portrait and places the badge beside its details in landscape. The contact form supports autofill, highlights the first invalid field and keeps a draft if sending fails.
 
 <p>
-  <img src="docs/screenshots/horizon-phone.jpg" width="30%" alt="Portrait and project links on a phone" />
-  <img src="docs/screenshots/horizon-phone-projects.jpg" width="30%" alt="Mobile case study and project selector" />
-  <img src="docs/screenshots/horizon-phone-experience.jpg" width="30%" alt="Mobile work history with the Johannesburg skyline" />
+  <img src="docs/screenshots/horizon-phone.jpg" width="24%" alt="Portrait and project links on a phone" />
+  <img src="docs/screenshots/horizon-phone-menu.jpg" width="24%" alt="Glass menu with Education selected" />
+  <img src="docs/screenshots/horizon-phone-projects.jpg" width="24%" alt="Mobile case study and project selector" />
+  <img src="docs/screenshots/horizon-phone-experience.jpg" width="24%" alt="Mobile work history with the Johannesburg skyline" />
 </p>
 
 ## Technology
@@ -109,6 +120,7 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 
 Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core development dependency installed by `npm ci`. Each starts a local server for the production build and writes its results to the ignored `tests/results.local/` directory.
 
+- `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, touch gestures, the timeline, certification viewer and contact form. EmailJS responses are simulated.
 - `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It counts each requested file once before HTTP compression and checks for overflow and runtime errors.
 

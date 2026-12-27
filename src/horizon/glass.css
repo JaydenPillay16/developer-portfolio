@@ -1,14 +1,15 @@
-/* A fixed optical frame, with a moving reflection and a shared selection lens. */
+/* The bevel refracts the scenery. Labels and controls stay on a sharp plane above it. */
 :root {--nav:clamp(88px,10.8svh,106px)}
 header {
   height:var(--nav);
   display:grid;
   align-items:center;
   pointer-events:none;
-  --tint:rgb(5 21 48 / .64);
+  --tint:rgb(4 20 49 / .53);
+  text-shadow:0 1px 4px #02133170;
 }
-header[data-section="Home"] {--tint:rgb(4 30 75 / .34)}
-header:is([data-section="Education"],[data-section="Certifications"]) {--tint:rgb(4 22 51 / .81)}
+header[data-section="Home"] {--tint:rgb(3 25 69 / .51)}
+header:is([data-section="Education"],[data-section="Certifications"]) {--tint:rgb(4 22 51 / .68)}
 .nav {
   position:relative;
   pointer-events:auto;
@@ -16,58 +17,77 @@ header:is([data-section="Education"],[data-section="Certifications"]) {--tint:rg
   align-items:center;
   justify-content:space-between;
   height:clamp(64px,7.6svh,76px);
-  border:0;
   border-radius:48px;
   gap:10px;
   padding:0 13px 0 25px;
 }
-.glass-surface,nav.open {
+.glass-surface {
+  position:absolute;inset:0;border-radius:inherit;overflow:clip;pointer-events:none;
   background-color:var(--tint);
-  background-image:linear-gradient(114deg,#e0f5ff26,transparent 22%,#cadeff0b 63%,#fff2);
-  backdrop-filter:blur(15px) saturate(148%);
-  box-shadow:0 9px 32px #010d2724,0 2px 5px #0001,inset 0 1px 1px #fff6,inset 0 -1px 1px #dceaff35,inset 0 0 0 1px #dcf1ff24;
-  transition:background-color .38s ease;
+  background-image:
+    linear-gradient(180deg,#eefaff24,transparent 21%,#03153655 38% 64%,transparent 86%,#92d6ff22),
+    radial-gradient(ellipse 45% 95% at 5% -28%,#e5f6ff42,transparent),
+    linear-gradient(115deg,#e1f4ff1c,transparent 18% 72%,#e5faff0b 87%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(155%);
+  backdrop-filter:blur(8px) saturate(155%) var(--refraction,);
+  box-shadow:0 10px 28px #010c242b,0 2px 4px #010c241f,inset 0 2px 3px #ffffff50,
+    inset 0 -2px 4px #b7ddff4a,inset 1px 0 9px #d4eeff24,inset -1px 0 9px #d4eeff1c;
+  transition:background-color .24s ease;
 }
-.glass-surface {position:absolute;inset:0;border-radius:inherit;overflow:clip;pointer-events:none}
 .glass-surface::after {
   content:"";position:absolute;inset:0;border-radius:inherit;
   padding:1px;
-  background:linear-gradient(112deg,#fffb,transparent 19%,#fff3 34%,transparent 64%,#fff9 96%);
+  background:linear-gradient(115deg,#fffe,#e5faff44 13%,#d6f5ff30 38%,#ffffff80 57%,#def5ff29 77%,#fff9);
   mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
   mask-composite:exclude;
 }
 .glass-surface span {
-  position:absolute;left:-165px;top:0;width:330px;height:100%;
-  background:radial-gradient(ellipse at top,#d8efff38,transparent 70%);
-  opacity:0;transition:opacity .34s ease,transform .3s var(--ease-out);
+  position:absolute;left:-142px;top:0;width:284px;height:100%;
+  background:radial-gradient(ellipse 50% 10% at 50% 0%,#fff9,transparent),
+    radial-gradient(ellipse at top,#ccedff38,transparent 72%),
+    radial-gradient(ellipse 42% 9% at 50% 100%,#a8deff66,transparent);
+  opacity:0;transition:opacity .18s ease,transform .16s var(--ease-out);
 }
 .nav> :is(a,button,.location) {position:relative}
 .nav .wordmark {padding-right:8px}
 nav {position:relative;gap:clamp(0px,.28vw,6px);margin-inline:auto;font-size:clamp(13px,1vw,15px)}
-nav a {padding:0 clamp(10px,.92vw,17px);border-radius:28px;color:#f3f7ffde;letter-spacing:-.01em}
+nav a {z-index:1;padding:0 clamp(10px,.92vw,17px);border-radius:28px;color:#f3f7ff;letter-spacing:-.01em}
 nav a[aria-current] {color:white}
-.lens {
-  position:absolute;left:0;top:2px;bottom:2px;
-  border-radius:32px;
-  pointer-events:none;
-  background:linear-gradient(160deg,#e2f4ff2e,#c5e4ff11);
-  box-shadow:inset 0 1px 1px #fff5,inset 0 -1px 0 #fff1,0 3px 12px #020e2314;
-  transition:transform .32s var(--ease-out);
-}
-.lens::after {
-  content:"";position:absolute;bottom:0;left:36%;right:36%;height:2px;border-radius:2px;
-  background:var(--color-accent);box-shadow:0 -2px 8px var(--ember-glass);
-}
-.nav .reading-line {inset:auto 4% 0;opacity:.9;height:1px;border-radius:2px}
-.nav .cv {
-  background:linear-gradient(150deg,#ffffff1e,#ffffff06);
-  box-shadow:inset 0 1px 1px #fffa,0 3px 9px #0819351f;
+.nav .cv,.nav .toggle {
+  background:linear-gradient(153deg,#e2f4ff24,#cee9ff04 65%,#e4f4ff16),#04183324;
+  box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #def2ff4d,0 3px 9px #08193526;
   border-color:#ffffff30;
 }
 .nav .cv {font-size:14px;gap:10px;padding-inline:18px}
+.lens {
+  position:absolute;left:0;top:1px;bottom:1px;
+  border-radius:32px;
+  pointer-events:none;
+  transition:translate .32s cubic-bezier(.2,.82,.24,1),width .26s var(--ease-out),scale .22s var(--ease-out);
+}
+.lens,nav.open a[aria-current] {
+  background:radial-gradient(ellipse 64% 45% at 32% -15%,#fff6,transparent),
+    linear-gradient(160deg,#e4f1ff30,transparent 55%,#aedfff16),
+    linear-gradient(0deg,#8dcaff26,transparent 44%),rgb(11 40 89 / .38);
+  box-shadow:inset 0 1px 1px #fffd,inset 0 -1px 1px #c3edff8c,inset 0 0 0 1px #f2fbff40,
+    inset 0 0 8px #c2e7ff3d,0 3px 9px #000f2e33;
+}
+.nav .reading-line {inset:auto 4% 0;opacity:.9;height:1px;border-radius:2px;pointer-events:none}
+@media(min-width:1131px){
+  .nav {display:grid;grid-template-columns:1fr auto 1fr}
+  .nav .wordmark {justify-self:start}
+  .nav .cv {justify-self:end}
+  nav {touch-action:pan-y pinch-zoom;user-select:none}
+  nav.dragging .lens {transition-property:scale}
+  nav a:active {transform:none}
+}
 @media(hover:hover) and (pointer:fine){
-  .nav nav a:hover {background:#fff1;color:white}
-  .nav .cv:hover {background-color:var(--color-paper);color:var(--color-ink)}
+  .nav nav:not(.pressed) a:not([aria-current]):hover {color:white;background-color:#daeaff17}
+  .nav .cv:hover {background-color:var(--color-paper);color:var(--color-ink);text-shadow:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  nav.pressed .lens {scale:1.055 1.12}
+  nav.dragging .lens {scale:1.09 1.2}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .nav:hover .glass-surface span {opacity:1}
@@ -75,48 +95,73 @@ nav a[aria-current] {color:white}
 @media(max-width:1130px){
   .lens {display:none}
   .location {border:none;color:white}
-  .toggle {width:44px;height:44px;place-items:center}
-  nav.open {
+  .nav .toggle {width:44px;height:44px;place-items:center}
+  .toggle::before,.toggle::after {
+    content:"";grid-area:1/1;width:18px;height:2px;border-radius:2px;background:currentColor;
+    transform:translateY(-3px);transition:transform .22s var(--ease-out);
+  }
+  .toggle::after {transform:translateY(3px)}
+  .toggle[aria-expanded=true]::before {transform:rotate(45deg)}
+  .toggle[aria-expanded=true]::after {transform:rotate(-45deg)}
+  .nav nav {
     position:absolute;
     top:calc(100% + 9px);
     inset-inline:auto 0;
     width:min(100%,380px);
-    border-radius:26px;
-    padding:10px;
-    gap:2px;
-    background-color:#061935de;
+    border-radius:28px;
+    font-size:20px;
+    background:radial-gradient(ellipse 70% 44% at 100% -10%,#8dcaff38,transparent),
+      linear-gradient(145deg,#12376bbc,#031633da 72%,#08244ec9);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 18px 46px #010c244d,inset 0 1px 1px #ffffffe0,inset 0 -1px 2px #c6e8ff61,
+      inset 0 0 0 1px #e2f6ff40,inset 0 0 10px #ceeaff24;
     justify-items:stretch;
-    max-height:calc(100dvh - var(--nav) - 14px);
     overscroll-behavior:contain;
-    transform-origin:top right;
-    animation:menu-in .24s var(--ease-out);
+    transform-origin:calc(100% - 30px) -9px;
+    opacity:0;
+    transform:translateY(-6px) scale(.95);
+    pointer-events:none;
+    transition:opacity .14s ease,transform .16s ease;
+    transition:opacity .14s ease,transform .16s ease,display .16s allow-discrete;
   }
+  .nav nav.open {
+    opacity:1;transform:none;pointer-events:auto;
+    transition-duration:.18s,.26s,.26s;
+    transition-timing-function:ease,var(--ease-out),linear;
+  }
+  @starting-style {
+    .nav nav.open {opacity:0;transform:translateY(-6px) scale(.95)}
+  }
+  .nav:has(.toggle:focus-visible) nav,.toggle:focus-visible::before,.toggle:focus-visible::after {transition:none}
   nav a {display:flex;min-height:46px;padding-inline:18px}
-  nav a[aria-current] {background:#fff2}
-}
-@keyframes menu-in {from {opacity:0;transform:translateY(-6px) scale(.97)}}
-@media(max-width:800px){
-  :root {--nav:78px}
-  .nav {height:58px;gap:6px;padding:0 7px 0 17px;width:calc(100% - 24px)}
-  .nav .cv {font-size:13px;padding-inline:13px}
+  nav a[aria-current]::after {
+    content:"";width:20px;height:2px;border-radius:2px;margin-left:auto;
+    background:var(--color-accent);box-shadow:0 0 8px #ff8f5266;
+  }
   .nav .reading-line {inset-inline:10%}
 }
-@media(max-width:610px){
-  .nav .cv {padding:0;gap:0;font-size:0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav .glass-surface,.nav nav.open {background-color:#061935f2}
 }
-@media(max-width:386px){
-  .nav {gap:2px;padding-left:12px;width:calc(100% - 16px)}
+@media(max-width:800px){
+  .nav {padding:0 7px 0 17px}
+  .nav .cv {font-size:13px;padding-inline:13px}
 }
+@media(max-width:610px){.nav .cv {padding:0;gap:0;font-size:0}}
+@media(max-width:386px){.nav {gap:2px;padding-left:12px}}
 @media(forced-colors:active){
-  .glass-surface,nav.open {background:Canvas;border:1px solid CanvasText}
+  .nav .glass-surface,.nav nav.open {background:Canvas;border:1px solid CanvasText;backdrop-filter:none}
   nav a[aria-current] {text-decoration:underline}
+  .toggle::before,.toggle::after {background:ButtonText}
 }
 @media(prefers-reduced-transparency:reduce){
-  header .glass-surface,nav.open {background:var(--night);backdrop-filter:none}
+  header .glass-surface,.nav nav.open {background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lens,.nav nav.open a[aria-current] {background:#304560}
 }
 
-/* The browser snapshots the content once per navigation. Leave the live
-   masthead and its lens independent of the outgoing and incoming pages. */
+/* Keep the lens and labels in one snapshot. A separate lens snapshot
+   would sample the lettering as part of its backdrop during navigation. */
 
 @media(prefers-reduced-motion:no-preference){
   html[data-crossing] {
@@ -126,15 +171,11 @@ nav a[aria-current] {color:white}
   }
   html[data-direction=up] {--from:-10%;--to:6%}
   [data-crossing] header {view-transition-name:mast}
-  [data-crossing] .lens {view-transition-name:marker}
   [data-crossing]::view-transition {pointer-events:none;background:var(--night)}
   [data-crossing]::view-transition-group(root) {animation:none;z-index:0}
   [data-crossing]::view-transition-group(mast) {animation:none;z-index:3}
-  [data-crossing]::view-transition-group(marker) {
-    z-index:4;animation-duration:.52s;animation-timing-function:var(--ease-out)
-  }
-  [data-crossing]::view-transition-old(mast),[data-crossing]::view-transition-old(marker) {display:none}
-  [data-crossing]::view-transition-new(mast),[data-crossing]::view-transition-new(marker) {animation:none;mix-blend-mode:normal}
+  [data-crossing]::view-transition-old(mast) {display:none}
+  [data-crossing]::view-transition-new(mast) {animation:none;mix-blend-mode:normal}
   [data-crossing]::view-transition-old(root),[data-crossing]::view-transition-new(root){
     mix-blend-mode:normal;
     height:100%;

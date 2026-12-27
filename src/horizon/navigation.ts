@@ -67,16 +67,91 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
     const bar=header.current!
     const marker=lens.current!
     const item=bar.querySelector<HTMLElement>('nav [aria-current]')!
-    function align(){
-      if(!item.offsetWidth)return
-      marker.style.width=item.offsetWidth+'px'
-      marker.style.transform='translateX('+item.offsetLeft+'px)'
+    const nav=marker.parentElement!
+    const links=Array.from(nav.querySelectorAll('a'))
+    function start(e:PointerEvent,link:HTMLAnchorElement){
+      const bounds=nav.getBoundingClientRect()
+      const width=link.offsetWidth
+      const choices=links.map(el=>({el,center:el.offsetLeft+el.offsetWidth/2}))
+      return {id:e.pointerId,x:e.clientX,link,bounds,width,choices}
     }
+    let press:ReturnType<typeof start>|undefined
+    // Null cancels the captured click if the pointer is released outside the bar.
+    let dropped:HTMLAnchorElement|null|undefined
+    function place(link:HTMLElement,left=link.offsetLeft){
+      marker.style.width=link.offsetWidth+'px'
+      marker.style.translate=left+'px'
+    }
+    function align(){
+      if(!press && marker.offsetHeight)place(item)
+    }
+    function down(e:PointerEvent){
+      if(press)return
+      dropped=undefined
+      if(!marker.offsetHeight || !e.isPrimary || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)return
+      const link=(e.target as Element).closest('a')
+      if(!link)return
+      press=start(e,link)
+      link.setPointerCapture(e.pointerId)
+      nav.classList.add('pressed')
+      place(link)
+    }
+    function move(e:PointerEvent){
+      if(!press || e.pointerId!==press.id || (Math.abs(e.clientX-press.x)<5 && !dropped))return
+      // Read geometry once on press. Dragging only writes the lens translation.
+      const {bounds,width,choices}=press
+      const x=e.clientX-bounds.left
+      const position=Math.max(0,Math.min(x-width/2,bounds.width-width))
+      dropped=choices.reduce((a,b)=>Math.abs(a.center-x)<Math.abs(b.center-x)?a:b).el
+      nav.classList.add('dragging')
+      marker.style.translate=position+'px'
+    }
+    function reset(destination:HTMLElement){
+      press=undefined
+      nav.classList.remove('pressed','dragging')
+      place(destination)
+    }
+    function cancel(){
+      if(!press)return
+      dropped=null
+      reset(item)
+    }
+    function release(e:PointerEvent){
+      if(press?.id!==e.pointerId)return
+      const {top,bottom,left,right}=press.bounds
+      if(e.type!=='pointerup' || e.clientY<top-10 || e.clientY>bottom+10 ||
+        e.clientX<left-10 || e.clientX>right+10)return cancel()
+      reset(dropped??press.link)
+    }
+    // Pointer capture sends the click to the original anchor after a drag.
+    function select(e:MouseEvent){
+      const link=dropped
+      dropped=undefined
+      if(link===undefined || !e.detail || e.target===link)return
+      e.preventDefault()
+      e.stopPropagation()
+      link?.click()
+    }
+    const listeners=new AbortController()
+    const options={signal:listeners.signal}
+    nav.addEventListener('pointerdown',down,options)
+    nav.addEventListener('pointermove',move,options)
+    nav.addEventListener('pointerup',release,options)
+    nav.addEventListener('pointercancel',release,options)
+    nav.addEventListener('lostpointercapture',release,options)
+    window.addEventListener('blur',cancel,options)
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel()},options)
+    nav.addEventListener('dragstart',e=>{if(press)e.preventDefault()},options)
+    nav.addEventListener('click',select,{...options,capture:true})
     const size=new ResizeObserver(align)
-    size.observe(bar)
-    size.observe(item)
+    size.observe(nav)
+    links.forEach(link=>size.observe(link))
     align()
-    return ()=>size.disconnect()
+    return ()=>{
+      listeners.abort()
+      nav.classList.remove('pressed','dragging')
+      size.disconnect()
+    }
   },[active,header])
   return lens
 }
