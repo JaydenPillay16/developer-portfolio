@@ -19,6 +19,14 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 - **Education and certifications:** My academic background and professional development.
 - **Contact:** An EmailJS form and professional links.
 
+## From sunrise to sunset
+
+The landscape opens on a ridge inspired by the Drakensberg. As you scroll, the mountains recede, the high clouds rise and the softer foreground mist moves past the portrait. The same layers drift across the Johannesburg skyline into Education. The last frame returns to the valley at sunset.
+
+[CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
+
+The ridge and both transparent cloud layers use **29 KB on mobile** and **86 KB on desktop**, down from 48 KB and 130 KB. The site reuses the same cloud files throughout the page. These are rounded image file sizes, excluding the portrait and page code.
+
 ## Liquid glass navigation
 
 ![Overpass, section links and the CV button in the desktop navigation](docs/screenshots/horizon-navigation.png)
@@ -78,7 +86,7 @@ Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.
 
 Mobile Performance scored 70, 81 and 81. Median Largest Contentful Paint was 1.9 seconds, Total Blocking Time was 770 ms and Cumulative Layout Shift was zero. Reducing layout and main-thread work during startup remains the priority. A separate Edge 159 check scored 70 on mobile and 75 on desktop for Performance, with 100 in the other three categories. Results vary by browser, hardware and network.
 
-The page preloads the cloud layer and ridge for the current screen size. The project diagram reserves space in HTML and draws its contours when the visitor approaches Projects. This keeps the first page response smaller while preserving the interactive illustration.
+The page preloads the distant cloud bank and ridge for the current screen size. The project diagram reserves space in HTML and draws its contours when the visitor approaches Projects.
 
 To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
 
@@ -122,7 +130,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, touch gestures, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It counts each requested file once before HTTP compression and checks for overflow and runtime errors.
+- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, duplicate scenery downloads and the correct image sizes. It also measures the movement of all three hero layers and checks that they stop when reduced motion is enabled.
 
 ## Project structure
 

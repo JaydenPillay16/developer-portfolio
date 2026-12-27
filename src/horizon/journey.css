@@ -1,9 +1,14 @@
 :root {
   --ridge:url('./ridge-1680.avif');
-  --mist-bank:url('./mist.webp');
+  --mist-bank:url('./mist.avif');
+  --vapor:url('./vapor.avif');
 }
 @media(max-width:800px){
-  :root {--ridge:url('./ridge-864.avif');--mist-bank:url('./mist-small.webp')}
+  :root {
+    --ridge:url('./ridge-864.avif');
+    --mist-bank:url('./mist-small.avif');
+    --vapor:url('./vapor-small.avif');
+  }
 }
 /* Every scene has a complete still composition. Only the scenery crosses sections. */
 .opening {
@@ -16,6 +21,22 @@
 #home {grid-area:1/1;background:transparent}
 #about {grid-area:2/1;background:transparent}
 .distance {position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(black 77%,transparent)}
+.sky::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(#02194155,#03266730 34%,transparent 54%);
+}
+.cloud::before,.cloud::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--mist-bank) center/100% 100% no-repeat;
+}
+.cloud::after {
+  inset:-2% -8% -5%;
+  background-image:var(--vapor);
+}
 .about-scene {
   grid-area:1/1/3;
   position:sticky;
@@ -26,6 +47,15 @@
   overflow:clip;
   mask-image:linear-gradient(transparent,black 22% 66%,transparent);
 }
+.about-scene::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0 -8%;
+  height:52%;
+  opacity:.38;
+  background:var(--vapor) left bottom/cover no-repeat;
+  mask-image:linear-gradient(90deg,black,transparent 58%);
+}
 @media(min-width:801px) {
   #home {mask-image:linear-gradient(black 93%,transparent)}
   #home::after {
@@ -33,7 +63,7 @@
     mask-image:linear-gradient(black 89%,transparent);
   }
   .stage {mask-image:linear-gradient(black 88%,transparent)}
-  .cloud {mask-image:linear-gradient(black 78%,transparent 99%)}
+  .cloud {mask-image:linear-gradient(black 54%,transparent 70%)}
   #about .split {min-height:max(90svh,660px)}
 }
 @media(max-width:800px) {
@@ -41,6 +71,7 @@
   #home::after {background:linear-gradient(transparent,var(--deep) 97%)}
   .distance,.stage {mask-image:none}
   .cloud {mask-image:linear-gradient(black 70%,transparent)}
+  .cloud::after {inset:-9% -13% 1%}
   .about-scene {
     position:relative;
     grid-area:2/1;
@@ -72,8 +103,31 @@
 #skills::before {
   background:radial-gradient(ellipse 35% 52% at 22% 56%,#0f3675,transparent);
 }
+#skills::after,.city::after,.panorama::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:clamp(190px,24vw,420px);
+  background:var(--vapor) center 68%/cover no-repeat;
+  mask-image:linear-gradient(transparent,black 64%,transparent);
+  pointer-events:none;
+  opacity:.13;
+}
+#skills::after {z-index:-1}
 #experience {padding-bottom:clamp(12px,3vw,56px)}
 .city {mask-image:linear-gradient(transparent,black 26%)}
+.city::before {z-index:1}
+.city::after {height:37%;opacity:.21}
+@media(min-width:801px) {
+  .employer::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:-70% -12% -70% -38%;
+    background:radial-gradient(ellipse,#020f29a8,transparent 73%);
+    pointer-events:none;
+  }
+}
 #experience::after {
   content:"";
   position:absolute;
@@ -97,17 +151,13 @@
   inset:calc(var(--crossing) * -.45) 0 auto;
   height:var(--crossing);
   overflow:clip;
-  mask-image:linear-gradient(black 85%,transparent 98%);
+  mask-image:linear-gradient(transparent,black 13% 85%,transparent 98%);
   background:linear-gradient(transparent,var(--night) 44% 46%,#42659a 67%,var(--aqua) 95%);
   pointer-events:none;
 }
-.mist {
-  position:absolute;
-  inset:-29% -5% 0;
-  background:var(--mist-bank) center top/100% 100% no-repeat;
-}
-.mist {opacity:.54;transform:scaleX(-1)}
-.billow {background:var(--mist-bank) center/100% 100% no-repeat;position:absolute;inset:-14% -9% -15%}
+.mist,.billow {position:absolute;inset:-12% -5% -6%;background:var(--mist-bank) center/100% 100% no-repeat}
+.mist {opacity:.78;scale:-1 1}
+.billow {background-image:var(--vapor);inset:-18% -9% -8%}
 .daybreak::after {
   content:"";
   position:absolute;
@@ -126,7 +176,7 @@
   box-shadow:0 -3px var(--color-paper);
   background:linear-gradient(var(--color-paper) 4px,var(--deep) calc(var(--return-height) * .86));
 }
-#contact::before {
+#contact::before,#contact::after {
   content:"";
   position:absolute;
   z-index:-1;
@@ -134,8 +184,10 @@
   height:var(--return-height);
   background:var(--mist-bank) center 65%/105% 164% no-repeat;
   mask-image:linear-gradient(transparent 3%,black 36%,transparent);
-  transform:scaleX(-1);
+  scale:-1 1;
+  pointer-events:none;
 }
+#contact::after {background-image:var(--vapor);scale:1;opacity:.72}
 .panorama {
   --view-height:clamp(330px,28vw,540px);
   height:var(--view-height);
@@ -148,8 +200,9 @@
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 57%;
+  object-position:50% 31%;
 }
+.panorama::after {height:65%;opacity:.36;background-position:center 62%}
 body:has(#contact) {background:var(--deep)}
 footer.wrap {color:var(--color-paper)}
 /* Let the invitation, controls and final horizon share the last frame on laptops.
@@ -178,11 +231,84 @@ footer.wrap {color:var(--color-paper)}
   .about-scene {position:relative;grid-area:2/1;max-height:100%}
 }
 
+/* Each timeline belongs to a stationary frame. Moving only its children keeps
+   scroll position stable when the direction changes or a visitor opens a hash. */
+@media(prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) and (animation-range:exit-crossing 0% exit-crossing 100%) {
+  #home {view-timeline:--summit;view-timeline-inset:0}
+  .sky::before,.cloud::before,.cloud::after {
+    animation:ridge-drift linear both;
+    animation-timeline:--summit;
+    animation-range:exit-crossing 0% exit-crossing 90%;
+  }
+  .cloud::before {animation-name:cloud-rise}
+  .cloud::after {animation-name:pass-through}
+  .opening {view-timeline:--opening;view-timeline-inset:0}
+  .about-scene::before,.about-scene::after {
+    animation:backlight linear both;
+    animation-timeline:--opening;
+    animation-range:contain 0% exit 60%;
+    transform-origin:25% 55%;
+  }
+  .about-scene::after {animation-name:drift}
+  .projects::after {
+    animation:valley linear both;
+    animation-timeline:--work;
+  }
+  #skills {view-timeline:--skills}
+  #skills::after {animation:drift linear both;animation-timeline:--skills}
+  #experience {view-timeline:--city;view-timeline-inset:0}
+  .city img,.city::after {
+    animation:skyline linear both;
+    animation-timeline:--city;
+    transform-origin:25% 58%;
+  }
+  .city::after {animation-name:drift}
+  .daybreak {view-timeline:--daybreak;view-timeline-inset:0}
+  .mist,.billow {
+    animation:cloud-rise linear both;
+    animation-timeline:--daybreak;
+    animation-range:entry 0% cover 84%;
+  }
+  .billow {animation-name:pass-through}
+  #contact {view-timeline:--return;view-timeline-inset:0}
+  #contact::before,#contact::after {
+    animation:cloud-rise linear both;
+    animation-timeline:--return;
+    animation-range:entry 0% entry 100%;
+  }
+  #contact::after {animation-name:drift}
+  .panorama {view-timeline:--sunset;view-timeline-inset:0}
+  .panorama img,.panorama::after {
+    animation:sunset linear both;
+    animation-timeline:--sunset;
+    animation-range:entry 0% entry 100%;
+    transform-origin:65% 45%;
+  }
+  .panorama::after {animation-name:drift}
+  @media(max-width:800px) {
+    .cloud::after {animation-name:near-mist}
+    .about-scene {view-timeline:--mobile-dawn;view-timeline-inset:0}
+    .about-scene::before,.about-scene::after {animation-timeline:--mobile-dawn;animation-range:cover}
+    .city {view-timeline:--mobile-city;view-timeline-inset:0}
+    .city img,.city::after {animation-timeline:--mobile-city}
+  }
+ }
+}
+@keyframes ridge-drift {to {transform:translateY(23%) scale(1.07)}}
+@keyframes cloud-rise {to {transform:translate(3%,-13%) scale(1.12)}}
+@keyframes pass-through {to {transform:translate(-6%,-30%) scale(1.24)}}
+@keyframes near-mist {to {transform:translate(-8%,-24%) scale(1.16)}}
+@keyframes backlight {from {transform:translateY(4%) scale(1.12)} to {transform:translateY(-4%)}}
+@keyframes drift {from {transform:translate(3%,12%) scale(1.09)} to {transform:translate(-4%,-16%) scale(1.18)}}
+@keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
+@keyframes skyline {from {transform:translateY(-4%) scale(1.11)} to {transform:translateY(3%) scale(1.08)}}
+@keyframes sunset {from {transform:translateY(-7%) scale(1.17)} to {transform:none}}
+
 /* View timelines use native scroll offsets. No synthetic wheel, touch or anchor handling. */
 @media(prefers-reduced-motion:no-preference) {
  @supports (animation-timeline:view()) and (animation-range:cover 0% cover 20%) {
   .reading-line {
-    position:absolute;
     height:2px;
     inset:auto var(--gutter) 0;
     max-width:var(--wrap);

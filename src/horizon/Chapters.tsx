@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react'
 import {Layers, MapPin, Minus, Plus, X, ZoomIn} from 'lucide-react'
 import {experiences, issuers, education, skillGroups} from './record'
 import city from './dusk.avif'
+import citySmall from './dusk-small.avif'
 import stack from './stack.svg'
 
 export function Skills(){
@@ -91,7 +92,10 @@ export function Timeline(){
     }
   },[])
   return <section id="experience" aria-labelledby="career">
-    <div className="city" aria-hidden="true"><img src={city} alt="" loading="lazy" decoding="async"/></div>
+    <picture className="city" aria-hidden="true">
+      <source media="(max-width: 800px)" srcSet={citySmall}/>
+      <img src={city} alt="" loading="lazy" decoding="async"/>
+    </picture>
     <div className="wrap split history">
       <div className="employer">
         <h2 id="career">Experience</h2>

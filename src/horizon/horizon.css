@@ -76,8 +76,7 @@ header :focus-visible,#home :focus-visible,#contact :focus-visible,.projects :fo
 .sky,.cloud,.stage,#home::after,.ground {position:absolute;inset:0;pointer-events:none}
 .sky {inset:-2% -3% 0;background:var(--sky)}
 .sky::before {content:"";position:absolute;inset:0;background:var(--ridge) center bottom/100% 100% no-repeat}
-.cloud {inset:51% -5% -18%;transform-origin:50% 100%;mask-image:linear-gradient(currentColor 84%,transparent)}
-.cloud {background:var(--mist-bank) center/100% 100% no-repeat}
+.cloud {inset:46% -5% -23%}
 #home::after {content:"";background:linear-gradient(0deg,var(--deep),transparent 24%),radial-gradient(ellipse 47% 53% at 0% 87%,var(--shade) 39%,transparent),radial-gradient(ellipse 44% 43% at 100% 94%,var(--shade) 42%,transparent)}
 .stage {container-type:inline-size;top:var(--nav)}
 h1 {font-weight:900;position:absolute;inset:6% 0 auto;display:flex;justify-content:space-between;white-space:nowrap;line-height:1.02;font-size:16.7cqw;letter-spacing:-.071em;text-transform:uppercase;pointer-events:auto}

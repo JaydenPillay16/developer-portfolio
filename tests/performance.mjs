@@ -51,6 +51,32 @@ try{
   results.push({...data,assets:Object.fromEntries(assets)})
   assert(!measures.overflow)
   assert.deepEqual(errors,[])
+  // A duplicate responsive download would cancel out much of the AVIF saving.
+  const scenes=[...assets.keys()].filter(path=>path.endsWith('.avif'))
+  for(const name of ['ridge','mist','vapor','dawn','dusk','afterglow']){
+    const files=scenes.filter(path=>path.startsWith('/assets/'+name+'-'))
+    assert.equal(files.length,1,name+' must load once')
+    if(name!=='dawn')assert.equal(/-(small|864)-/.test(files[0]),width<800,files[0])
+  }
+  // Check the real rendered transforms instead of just checking for CSS support.
+  const depths=()=>page.evaluate(()=>{
+    const y=(selector,pseudo)=>{
+      const t=getComputedStyle(document.querySelector(selector),pseudo).transform
+      return t==='none'?0:new DOMMatrixReadOnly(t).m42
+    }
+    return [y('.sky','::before'),y('.cloud','::before'),y('.cloud','::after')]
+  })
+  await page.evaluate(()=>scrollTo({top:innerHeight*.3,behavior:'instant'}))
+  await page.waitForTimeout(300)
+  const [ridge,high,low]=await depths()
+  assert(ridge>0 && low<high && high<0,'Expected independent foreground and ridge motion')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  assert.deepEqual(await depths(),[0,0,0])
+  assert(await page.locator('.nav .cv').evaluate(cv=>{
+    const bar=cv.closest('.nav').getBoundingClientRect()
+    const box=cv.getBoundingClientRect()
+    return box.top>=bar.top && box.bottom<=bar.bottom
+  }),'CV must remain in the bar with reduced motion')
   await page.close()
  }
  writeFileSync('tests/results.local/'+name+'.json',JSON.stringify(results,null,2))
