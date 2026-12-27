@@ -141,8 +141,24 @@ function profile(index:number){
 }
 
 function Terrain({index}:{index:number}){
-  const lines=profiles.get(index)??profile(index)
-  return <svg className="terrain" aria-hidden viewBox="0 -40 720 320" fill="none" stroke="currentColor">
+  const drawing=useRef<SVGSVGElement>(null)
+  const [ready,setReady]=useState(false)
+  useEffect(()=>{
+    if(!('IntersectionObserver' in window)){
+      const frame=requestAnimationFrame(()=>setReady(true))
+      return ()=>cancelAnimationFrame(frame)
+    }
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return
+      observer.disconnect()
+      setReady(true)
+    },{rootMargin:'600px'})
+    observer.observe(drawing.current!)
+    return ()=>observer.disconnect()
+  },[])
+  // Keep the viewBox in the static HTML to reserve space for the paths.
+  const lines=ready ? profiles.get(index)??profile(index) : []
+  return <svg ref={drawing} className="terrain" aria-hidden viewBox="0 -40 720 320" fill="none" stroke="currentColor">
     <g key={index}>{lines.map((d,i)=><path d={d} key={i} opacity={.43+i*.019}/>)}</g>
   </svg>
 }

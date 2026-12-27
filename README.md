@@ -54,6 +54,15 @@ The production build renders the portfolio to HTML and embeds its stylesheet. Vi
 
 ## Lighthouse
 
+The page preloads the cloud layer and ridge for the current screen size. The project diagram reserves space in HTML and draws its contours when the visitor approaches Projects. This keeps the first page response smaller while preserving the interactive illustration.
+
+To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
+
+```bash
+npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --output=html --output-path=./mobile.local.html
+npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output-path=./desktop.local.html
+```
+
 The initial Lighthouse 13.9.1 audits of [the live homepage](https://www.jayden-pillay.co.za/) scored 96 for accessibility and 100 for both best practices and SEO on mobile and desktop. Performance measured 100 on desktop and 70 on mobile, with a repeat mobile score of 98. The first mobile run included an unattributed 2.17-second browser task. These are lab measurements and vary with the network and test machine.
 
 ## Run it locally
