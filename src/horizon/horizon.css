@@ -29,7 +29,7 @@ ul {list-style:none;padding:0;margin:0}
 #contact,.projects {padding-block:var(--section-gap)}
 .split h2 {font-size:clamp(44px,6vw,88px)}
 
-article ul,details ul {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+article ul {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 article li {font-size:15px;border-bottom:2px solid var(--color-accent);padding-bottom:4px}
 
 
@@ -37,10 +37,7 @@ article li {font-size:15px;border-bottom:2px solid var(--color-accent);padding-b
 summary {display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;list-style:none;padding:20px 0}
 summary::-webkit-details-marker {display:none}
 summary svg {flex:0 0 auto;transition:transform .24s var(--ease-out)}
-details[open] summary svg {transform:rotate(45deg)}
-details ul {padding-block:8px 32px}
 details li {display:flex;align-items:center;gap:8px;font-weight:550}
-details li :is(svg,img){width:24px;height:24px;object-fit:contain}
 .study img,.certs img {object-fit:contain;flex-shrink:0}
 
 .p-form {display:grid;gap:24px var(--columns);grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,7 +107,8 @@ footer {font-weight:700}
 
   .button:hover svg,.p-form button:hover svg {transform:translate(2px,-2px)}
   .cv:hover svg {transform:translateY(2px)}
-  summary:hover {color:var(--color-accent)}
+  .skill-list details:not([open]) summary:hover {color:#ffcfb8}
+  .skill-list summary:hover svg {color:var(--color-accent)}
 }
 @media(prefers-reduced-motion:no-preference){
   h1 b {animation:print .62s var(--ease-out) both}
@@ -204,21 +202,43 @@ footer {font-weight:700}
 #skills::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 70% at 20% 57%,var(--blue),transparent);mask-image:linear-gradient(transparent,currentColor 38%,transparent 91%)}
 #skills :focus-visible {outline-color:var(--color-accent)}
 .atlas {align-self:start}
-.system {margin:32px 0 0;width:min(100%,550px);aspect-ratio:52/36;position:relative}
-.system>svg {width:100%;stroke:var(--frost)}
-.core,.satellite {display:grid;place-items:center;position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%}
-.core {left:50%;top:50%;width:19%;color:var(--color-accent);background:var(--deep);border:1px solid var(--color-accent)}
-.core svg {width:55%;height:55%;stroke-width:1.25}
-.satellite {width:10%;color:var(--ice)}
-.satellite :is(img,svg){width:82%;height:82%;object-fit:contain}
-.skill-list {align-self:center}
-details,details+details {border-top:1px solid var(--frost)}
-details:last-child {border-bottom:1px solid var(--frost)}
-details[open] summary {color:var(--color-accent)}
-details p {color:var(--mist);font-size:clamp(16px,1.28vw,22px);margin-bottom:20px}
-details li span {width:36px;height:36px;display:grid;place-items:center;color:var(--ice)}
-details li :is(svg,img){width:28px;height:28px}
-details ul {gap:16px 24px}
+.skill-stack {
+  position:relative;
+  width:112%;
+  margin:clamp(22px,2vw,36px) 0 0 -9%;
+  color:#f5fcff;
+  pointer-events:none;
+}
+.skill-stack img {width:100%;height:auto}
+.etching {
+  position:absolute;
+  top:28.26%;
+  left:50%;
+  width:20%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%) scaleY(.61) rotate(30deg);
+}
+.etching svg {
+  width:100%;
+  height:100%;
+  stroke-width:1.65;
+  filter:drop-shadow(0 3px 0 #16427a) drop-shadow(0 0 8px #b6eaff8a);
+}
+.skill-list {align-self:center;min-width:0}
+.skill-list details {border-top:1px solid #cee1ff47}
+.skill-list details:last-child {border-bottom:1px solid #cee1ff47}
+.skill-list summary {padding:clamp(21px,1.8vw,34px) 0;letter-spacing:-.047em;font-size:clamp(23px,2.1vw,36px);text-wrap:balance}
+.skill-list summary svg {width:24px;height:24px;stroke-width:1.7}
+.skill-list details[open] summary {color:var(--color-accent)}
+.skill-list p {color:var(--mist);font-size:clamp(16px,1.24vw,21px);line-height:1.55;max-width:53ch}
+.skill-list ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding-block:24px 32px}
+.skill-list li {gap:12px;font-size:clamp(15px,1.1vw,18px);line-height:1.25;letter-spacing:-.01em}
+.skill-list li span {flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--ice)}
+.skill-list li :is(svg,img) {width:28px;height:28px;object-fit:contain}
+@media (prefers-reduced-motion:no-preference) {
+  .etching svg {animation:etch .32s var(--ease-out) backwards}
+  @keyframes etch {from {opacity:0;transform:translateY(8px) scale(.88)}}
+}
 
 /* The skyline stays anchored while the four roles cross it. */
 #experience {display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow:clip;background:var(--night);isolation:isolate;color:var(--color-paper)}
@@ -325,13 +345,6 @@ dialog::backdrop {background:var(--twilight);backdrop-filter:blur(4px)}
  .clients button::before {display:none}
  #skills {padding-block:48px 80px}
  #skills .split {gap:12px}
- #skills::before {background:radial-gradient(ellipse at 50% 28%,var(--blue),transparent 66%)}
- .system {width:90%;max-width:380px;margin:16px auto}
- .satellite {width:13%}
- details ul {gap:12px 16px}
- details li {font-size:15px}
- details li span {width:32px;height:32px}
- details li :is(svg,img){width:19px;height:19px}
  .history {padding-block:0 92px;gap:0}
  .city {height:clamp(320px,54svh,520px);position:relative}
  .city::before {background:linear-gradient(0deg,var(--night),transparent 33%)}

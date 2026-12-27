@@ -181,7 +181,6 @@ nav a[aria-current] {color:white}
 :is(.issuer button,.badge-view) img.scaled-agile {
   clip-path:polygon(50.25% 4.8%,89.45% 27.1%,89.45% 72.45%,50.1% 95.15%,10.55% 72.6%,10.55% 27.1%);
 }
-.satellite :is(img,svg) {filter:drop-shadow(0 2px 2px #00112666)}
 .issuer button {border-radius:14px;position:relative}
 .issuer button::before {
   content:"";position:absolute;inset:-8px;background:#27496c0a;

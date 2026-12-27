@@ -34,14 +34,16 @@
   article p {margin:14px 0 20px;font-size:16px;line-height:1.55}
   article ul {gap:9px 17px}
   article li {border-bottom:1px solid #ff885599;font-size:14px;font-weight:550}
-  .system {width:min(83%,360px)}
-  .system>svg {stroke:#c8d5e86b}
+  .atlas {display:flex;align-items:center;justify-content:space-between}
+  .skill-stack {margin:0 -5% 0 0;width:min(66%,315px)}
   .skill-list details {scroll-margin-top:10px}
-  .skill-list summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px}
+  .skill-list summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px;padding-block:20px}
   .skill-list summary:active {color:var(--color-accent)}
-  .skill-list li {gap:6px}
+  .skill-list li {gap:8px;font-size:15px}
+  .skill-list li span {width:26px;height:26px}
   .skill-list li :is(svg,img) {height:24px;width:24px}
-  .skill-list ul {gap:12px 16px;padding:0 0 26px}
+  .skill-list ul {gap:16px 12px;padding:18px 0 26px}
+  .skill-list li:last-child:nth-child(odd) {grid-column:1/-1}
   .city,.employer {height:clamp(270px,44svh,450px)}
   .employer {padding-top:38px}
   .history ol {padding-left:8px}
@@ -60,8 +62,10 @@
   .employer h2 {font-size:40px}
   .history {padding-block:36px 120px}
 }
-@media(max-width:800px) and (prefers-reduced-motion:no-preference) {
-  .core {animation:lift .24s var(--ease-out)}
+@media (max-width:365px){
+  .skill-list li {font-size:14px;gap:6px}
+  .skill-list ul {gap:14px 8px}
+  .skill-list li span {width:23px}
 }
 
 /* Keep the glass and the controls inside the safe area in both orientations. */

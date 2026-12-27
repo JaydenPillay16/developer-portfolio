@@ -1,7 +1,8 @@
 import {useEffect, useRef, useState} from 'react'
-import {MapPin, Plus, X, ZoomIn} from 'lucide-react'
+import {Layers, MapPin, Minus, Plus, X, ZoomIn} from 'lucide-react'
 import {experiences, issuers, education, skillGroups} from './record'
 import city from './dusk.avif'
+import stack from './stack.svg'
 
 export function Skills(){
   const [active,setActive]=useState(0)
@@ -10,34 +11,27 @@ export function Skills(){
     <div className="wrap split">
       <div className="atlas">
         <h2>Skills</h2>
-        <div className="system" aria-hidden="true">
-          <svg viewBox="0 0 520 360" fill="none">
-            <ellipse cx="260" cy="180" rx="244" ry="104" transform="rotate(-19 260 180)"/>
-            <ellipse cx="260" cy="180" rx="200" ry="152" transform="rotate(-19 260 180)" strokeDasharray="2 6"/>
-            <ellipse cx="260" cy="180" rx="115" ry="72" transform="rotate(-19 260 180)"/>
-          </svg>
-          <div className="core" key={group.id}>{group.icon}</div>
-          {group.skills.map((skill,i)=>{
-            const angle=(i/group.skills.length)*2*Math.PI-.55
-            const x=244*Math.cos(angle),y=104*Math.sin(angle)
-            return <div className="satellite" key={skill.name} style={{
-              left:(50+(x*.946+y*.326)/5.2)+'%',top:(50+(y*.946-x*.326)/3.6)+'%'
-            }}>{skill.icon}</div>
-          })}
+        <div className="skill-stack" aria-hidden="true" data-group={group?.id}>
+          <img width="640" height="460" src={stack} alt="" loading="lazy" decoding="async"/>
+          <div className="etching" key={group?.id}>{group?.icon ?? <Layers/>}</div>
         </div>
       </div>
       <div className="skill-list">{skillGroups.map((g,i)=>
         <details key={g.id} name="skill-groups" open={active===i}
           onToggle={event=>{
             const item=event.currentTarget
-            if(!item.open || i===active)return
+            if(!item.open){
+              setActive(current=>current===i ? -1 : current)
+              return
+            }
+            if(i===active)return
             setActive(i)
             // A preceding disclosure can collapse above the tapped heading.
             if(matchMedia('(max-width:800px)').matches &&
               item.getBoundingClientRect().top<document.querySelector('header')!.offsetHeight)
               item.scrollIntoView({block:'start',behavior:'instant'})
           }}>
-          <summary>{g.title}<Plus aria-hidden/></summary>
+          <summary>{g.title}{active===i ? <Minus aria-hidden/> : <Plus aria-hidden/>}</summary>
           <p>{g.description}</p>
           <ul>{g.skills.map(skill=><li key={skill.name}><span aria-hidden>{skill.icon}</span>{skill.name}</li>)}</ul>
         </details>

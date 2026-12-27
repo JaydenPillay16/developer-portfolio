@@ -19,6 +19,12 @@ try {
   assert.notEqual(cursors[0],cursors[1])
   assert.equal(cursors[1],cursors[3])
   assert.equal(cursors[2],'text')
+  const cloud=desktop.locator('#skills summary').first()
+  await cloud.focus()
+  await desktop.keyboard.press('Enter')
+  await desktop.waitForSelector('.skill-stack:not([data-group])')
+  await desktop.keyboard.press('Space')
+  await desktop.waitForSelector('.skill-stack[data-group="cloud"]')
   await desktop.locator('.pin').first().evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   await desktop.waitForSelector('.pin.active')
   assert.equal(await desktop.locator('.pin.active').count(),1)
@@ -59,6 +65,11 @@ try {
       }
       await go('about')
       await go('skills')
+      const stack=page.locator('.skill-stack')
+      await stack.locator('img').evaluate(img=>img.decode())
+      assert.equal(await stack.getAttribute('data-group'),'cloud')
+      const groups=['cloud','programming','automation','devops']
+      const counts=[5,8,4,5]
       for(const index of [1,2,3,0]){
         const heading=page.locator('summary').nth(index)
         // Keep the tap clear of the fixed header as the previous panel collapses.
@@ -67,7 +78,11 @@ try {
         await heading.tap()
         await page.waitForFunction(i=>document.querySelectorAll('details')[i].open,index)
         await page.waitForTimeout(350)
-        assert.equal(await page.locator('details[open] li').count(),await page.locator('.satellite').count())
+        assert.equal(await page.locator('details[open]').count(),1)
+        assert.equal(await page.locator('details[open] li').count(),counts[index])
+        assert.equal(await stack.getAttribute('data-group'),groups[index])
+        assert.equal(await stack.locator('.etching svg').count(),1)
+        assert(await page.locator('details[open] li').evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)))
       }
       await go('experience')
       for(let i=0;i<4;i++){

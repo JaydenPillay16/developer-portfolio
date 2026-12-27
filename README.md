@@ -11,7 +11,7 @@ This repository contains the source for my portfolio, including my experience, p
 Horizon pairs deep navy and cloud white with blood orange. The opening portrait leads into interactive project illustrations, a skills explorer and a timeline of my roles at NTT DATA. Each certification sits with its issuer and opens in a larger view.
 
 - **About:** My background and approach to engineering.
-- **Skills:** Languages, cloud services, platforms, and tools.
+- **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
 - **Experience:** A timeline of my professional work.
 - **Projects:** Selected technical work and systems.
 - **Education and certifications:** My academic background and professional development.
@@ -26,6 +26,8 @@ The glass navigation shows the current section, keeps the CV within reach and re
 The mobile menu numbers its eight sections. The page uses plain headings and a thin progress line. On desktop, a single circular cursor tightens and turns orange over controls. Text fields retain the standard text cursor.
 
 Tap a client or swipe horizontally across the project illustration or text to change projects. Vertical scrolling and pinch zoom stay available. Each project includes its engineering focus, a description and the technologies used.
+
+The Skills illustration sits beside the heading on phones, leaving room for the technology names and logos below. It uses a single lazy-loaded SVG. The symbol transitions only when the selection changes and stays still with reduced motion enabled.
 
 In Experience, the orange line fills as each role comes into view. Only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
 

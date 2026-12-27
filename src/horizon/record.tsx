@@ -36,7 +36,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Cloud & AWS Services",
     subtitle: "Cloud solutions and serverless foundations",
     description:
-      "Building cloud-based solutions and exploring AWS services for automation, application integration, and contact centre experiences.",
+      "I build contact flows in Amazon Connect and use Amazon Lex to understand what callers need before routing their calls.",
     icon: <Cloud aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
@@ -97,7 +97,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Programming & Development",
     subtitle: "Languages, interfaces and applications",
     description:
-      "A development foundation spanning programming languages, database queries, and modern frontend development.",
+      "I write Python functions for AWS Lambda, query relational data with SQL and build interactive interfaces with React and TypeScript.",
     icon: <Code2 aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
@@ -162,7 +162,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Automation & Enterprise Platforms",
     subtitle: "Business process automation and collaboration",
     description:
-      "Using enterprise platforms to streamline processes, automate repetitive work, and support document-driven business workflows.",
+      "I build business apps in Power Apps and automate how teams handle documents with Power Automate and SharePoint.",
     icon: <Workflow aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
@@ -216,7 +216,7 @@ export const skillGroups: SkillGroup[] = [
     title: "DevOps & Infrastructure",
     subtitle: "Version control, automation and repeatable delivery",
     description:
-      "Supporting collaborative development and deployment workflows, with experience in infrastructure as code and CI/CD practices.",
+      "I define AWS infrastructure in Terraform and use GitHub Actions to automate builds and deployments.",
     icon: <GitBranch aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
