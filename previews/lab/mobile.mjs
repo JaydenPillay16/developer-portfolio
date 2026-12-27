@@ -19,6 +19,9 @@ try {
   assert.notEqual(cursors[0],cursors[1])
   assert.equal(cursors[1],cursors[3])
   assert.equal(cursors[2],'text')
+  await desktop.locator('.pin').first().evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await desktop.waitForSelector('.pin.active')
+  assert.equal(await desktop.locator('.pin.active').count(),1)
   await desktop.close()
   for(const [width,height] of [[390,844],[320,568],[844,390],[430,932],[375,667],[667,375],[768,1024],[360,800]]){
     const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,
@@ -48,6 +51,43 @@ try {
     assert.equal(await page.locator('.location').textContent(),'Projects')
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await shot('projects')
+    if([320,390,844].includes(width)){
+      const go=async id=>{
+        await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+        await page.waitForTimeout(260)
+        await shot(id)
+      }
+      const cdp=await page.context().newCDPSession(page)
+      await page.locator('.terrain').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+      const swipe=async (a,b)=>{
+        const rect=await page.locator('.terrain').boundingBox()
+        const y=Math.min(height-12,rect.y+rect.height/2)
+        for(const [type,x] of [['touchStart',rect.x+rect.width*a],['touchMove',rect.x+rect.width*b],['touchEnd',null]])
+          await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
+      }
+      await swipe(.72,.25)
+      await page.waitForSelector('.clients button:nth-child(2)[aria-pressed=true]')
+      await swipe(.25,.72)
+      await page.waitForSelector('.clients button:first-child[aria-pressed=true]')
+      await go('about')
+      await go('skills')
+      for(const index of [1,2,3,0]){
+        await page.locator('summary').nth(index).tap()
+        await page.waitForFunction(i=>document.querySelectorAll('details')[i].open,index)
+        await page.waitForTimeout(120)
+        assert.equal(await page.locator('details[open] li').count(),await page.locator('.satellite').count())
+      }
+      await go('experience')
+      for(let i=0;i<4;i++){
+        // scrollIntoView also centers within the header's scroll padding on short screens.
+        await page.locator('.pin').nth(i).evaluate(el=>scrollBy({
+          top:el.getBoundingClientRect().top-innerHeight*.44,behavior:'instant'
+        }))
+        await page.waitForTimeout(130)
+        assert.equal(await page.locator('.pin.active').count(),width===320?0:1)
+        if(width!==320)assert(await page.locator('.pin').nth(i).evaluate(el=>getComputedStyle(el,'::after').animationName==='signal'))
+      }
+    }
     console.log(width,'checked')
     await page.close()
   }

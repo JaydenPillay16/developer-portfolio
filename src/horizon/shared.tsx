@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import { Check, Mail } from "lucide-react"
 import { useDelivery } from "./delivery"
 import "./shared.css"
@@ -33,15 +32,4 @@ export function ContactForm() {
     <p role="status">{error || (status === "success" ? "Thanks, your message has been sent." :
       status === "validation" ? "Please check the highlighted fields." : "")}</p>
   </form>
-}
-
-export function useInitialSection() {
-  useEffect(() => {
-    if (location.hash) {
-      const section = document.getElementById(location.hash.slice(1))
-      void document.fonts.ready.then(() => {
-        if (section && location.hash === "#" + section.id) section.scrollIntoView({behavior:"instant"})
-      })
-    }
-  }, [])
 }

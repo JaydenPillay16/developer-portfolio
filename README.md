@@ -25,6 +25,10 @@ The glass navigation shows the current section, keeps the CV within reach and re
 
 The mobile menu numbers its eight sections. The page uses plain headings and a thin progress line. On desktop, a single circular cursor tightens and turns orange over controls. Text fields retain the standard text cursor.
 
+Tap a client or swipe horizontally across the project illustration or text to change projects. Vertical scrolling and pinch zoom stay available. Each project includes its engineering focus, a description and the technologies used.
+
+In Experience, the orange line fills as each role comes into view. Only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
+
 ## Technology
 
 | Technology | How it’s used |

@@ -28,7 +28,15 @@ export function Skills(){
       </div>
       <div className="skill-list">{skillGroups.map((g,i)=>
         <details key={g.id} name="skill-groups" open={active===i}
-          onToggle={event=>{if(event.currentTarget.open)setActive(i)}}>
+          onToggle={event=>{
+            const item=event.currentTarget
+            if(!item.open || i===active)return
+            setActive(i)
+            // A preceding disclosure can collapse above the tapped heading.
+            if(matchMedia('(max-width:800px)').matches &&
+              item.getBoundingClientRect().top<document.querySelector('header')!.offsetHeight)
+              item.scrollIntoView({block:'start',behavior:'instant'})
+          }}>
           <summary>{g.title}<Plus aria-hidden/></summary>
           <p>{g.description}</p>
           <ul>{g.skills.map(skill=><li key={skill.name}><span aria-hidden>{skill.icon}</span>{skill.name}</li>)}</ul>
@@ -46,30 +54,36 @@ export function Timeline(){
     const track=items.querySelector<HTMLElement>('.track')!
     const fill=track.firstElementChild as HTMLElement
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-    let frame=0
+    let frame=0,visible=false
+    let stops:number[]=[]
     function measure(){
-      // End precisely at the last role even if descriptions wrap or fonts change.
-      track.style.height=(pins.at(-1)!.getBoundingClientRect().top-pins[0].getBoundingClientRect().top)+'px'
+      const start=pins[0].getBoundingClientRect().top
+      stops=pins.map(pin=>pin.getBoundingClientRect().top-start)
+      track.style.height=stops.at(-1)+'px'
       request()
     }
     function update(){
       frame=0
       const {height,top}=track.getBoundingClientRect()
-      const at=innerHeight*.52
-      const t=Math.max(0,Math.min(1,(at-top)/Math.max(height,1)))
-      const states=pins.map((pin,i)=>!i||reduced.matches||pin.getBoundingClientRect().top<=at)
+      const distance=innerHeight*.57-top
+      const t=Math.max(0,Math.min(1,distance/Math.max(height,1)))
+      const current=Math.max(0,stops.findLastIndex(stop=>stop<=distance))
       fill.style.transform='scaleY('+(reduced.matches ? 1 : t)+')'
-      pins.forEach((pin,i)=>pin.classList.toggle('lit',states[i]))
+      pins.forEach((pin,i)=>{
+        pin.classList.toggle('lit',reduced.matches||i<=current)
+        pin.classList.toggle('active',visible&&!reduced.matches&&i===current)
+      })
     }
     function request(){if(!frame)frame=requestAnimationFrame(update)}
     const observer=new ResizeObserver(measure)
     observer.observe(items)
     measure()
     const visibility=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting
       if(entry.isIntersecting)window.addEventListener('scroll',request,{passive:true})
       else window.removeEventListener('scroll',request)
       request()
-    },{rootMargin:'120px'})
+    })
     visibility.observe(items)
     window.addEventListener('resize',measure)
     reduced.addEventListener('change',request)

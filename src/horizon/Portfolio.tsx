@@ -4,10 +4,10 @@ import { Check, FileText, MapPin, Menu, X } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { projects } from './record'
 import { linkedin } from './delivery'
-import { ContactForm, useInitialSection } from './shared'
+import { ContactForm } from './shared'
 import sunset from './afterglow-1680.avif'
 import sunsetSmall from './afterglow-864.avif'
-import { useLens, useSectionTransitions } from './navigation'
+import { useInitialSection, useLens, useSectionTransitions } from './navigation'
 import './horizon.css'
 import './journey.css'
 import './glass.css'
@@ -159,6 +159,7 @@ function Contours(){
 
 function Projects(){
   const [current,set]=useState(0)
+  const gesture=useRef<{x:number,y:number}|null>(null)
   const project=projects[current]
   return <section id="projects" className="projects">
     <Contours/>
@@ -168,9 +169,20 @@ function Projects(){
         <div className="clients" role="group" aria-label="Choose a project">
           {projects.map((p,i)=><button key={p.client} aria-pressed={current===i} aria-controls="case-study" onClick={()=>set(i)}>{p.client}</button>)}
         </div>
-        <div className="case">
+        <div className="case" onPointerDown={event=>{
+          gesture.current=event.isPrimary && event.pointerType==='touch'
+            ? {x:event.clientX,y:event.clientY} : null
+        }} onPointerCancel={()=>{gesture.current=null}} onPointerUp={event=>{
+          const start=gesture.current
+          gesture.current=null
+          if(!start || event.pointerType!=='touch')return
+          const dx=event.clientX-start.x
+          if(Math.abs(dx)<48 || Math.abs(dx)<1.6*Math.abs(event.clientY-start.y))return
+          set(prev=>(prev+(dx<0?1:-1)+projects.length)%projects.length)
+        }}>
           <Terrain index={current}/>
           <div id="case-study" aria-live="polite"><article key={project.client}>
+            <p className="discipline">{project.category}</p>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <ul>{project.technologies.map(t=><li key={t}>{t}</li>)}</ul>

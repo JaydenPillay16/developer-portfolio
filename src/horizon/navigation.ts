@@ -80,3 +80,14 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
   },[active,header])
   return lens
 }
+
+export function useInitialSection() {
+  useEffect(() => {
+    if (location.hash) {
+      const section = document.getElementById(location.hash.slice(1))
+      void document.fonts.ready.then(() => {
+        if (section && location.hash === "#" + section.id) section.scrollIntoView({behavior:"instant"})
+      })
+    }
+  }, [])
+}
