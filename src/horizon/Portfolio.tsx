@@ -222,8 +222,10 @@ export default function Portfolio(){
           <div className="wrap split">
             <div className="statement">
               <h2>About me</h2>
-              <p className="lead">I work on what happens between a customer picking up the phone and reaching the right person.</p>
-              <p>At NTT DATA I’ve worked across software development, DevOps and cloud engineering. I enjoy following a solution from the first conversation through testing and deployment.</p>
+              <p className="lead">Why should a caller have to explain the same thing <em>twice?</em></p>
+              <p>I’m Jayden, a software engineer at NTT DATA in Johannesburg. I work on ABSA Group’s cloud contact centre, designing how callers find answers and reach the right person.</p>
+              <p>I joined NTT DATA as a graduate intern in 2023. Since then, I’ve gone from automating document workflows to supporting deployments in DevOps and building conversational bots with Amazon Lex.</p>
+              <p>My favourite part of engineering is the detective work. When someone walks me through their day, I’m listening for the steps they repeat, the clever workarounds they’ve invented and the things they wish they could skip.</p>
             </div>
           </div>
         </section>

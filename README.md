@@ -10,7 +10,7 @@ This repository contains the source for my portfolio, including my experience, p
 
 Horizon pairs deep navy and cloud white with blood orange. The opening portrait leads into interactive project illustrations, a skills explorer and a timeline of my roles at NTT DATA. Each certification sits with its issuer and opens in a larger view.
 
-- **About:** My background and approach to engineering.
+- **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
 - **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
 - **Experience:** A timeline of my professional work.
 - **Projects:** Selected technical work and systems.

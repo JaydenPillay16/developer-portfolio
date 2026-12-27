@@ -44,10 +44,10 @@
   .about-scene {
     position:relative;
     grid-area:2/1;
-    height:clamp(250px,44svh,420px);
+    height:clamp(200px,32svh,330px);
     mask-image:linear-gradient(transparent,black 26% 51%,transparent);
   }
-  #about .split {padding-top:calc(clamp(250px,44svh,420px) - 36px)}
+  #about .split {padding-top:calc(clamp(200px,32svh,330px) - 18px)}
 }
 
 /* A bank of contours runs through the last shadows of the sunrise. */

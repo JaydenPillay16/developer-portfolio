@@ -6,11 +6,10 @@
   .case {touch-action:pan-y pinch-zoom}
 }
 @media (max-width:800px) {
-  #about,#projects,#skills {scroll-margin-top:-30px}
+  #projects,#skills {scroll-margin-top:-30px}
   #experience {scroll-margin-top:-16px}
   #about .split {min-height:0;padding-bottom:56px}
-  .statement .lead {line-height:1.09;text-wrap:balance}
-  .statement p:not(.lead) {font-size:17px;line-height:1.6}
+  .statement {font-size:clamp(16px,4.25vw,18px)}
   .projects {min-height:0;align-content:start;padding:52px 0 48px}
   .projects h2 {margin-bottom:22px;font-size:clamp(33px,10.4vw,64px)}
   .work {gap:18px}
