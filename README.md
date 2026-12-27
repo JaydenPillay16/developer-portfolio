@@ -50,6 +50,12 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 
 The page follows native scrolling and respects reduced motion preferences. The generated cloud and city scenes are illustrative. The original portrait, CV and credential artwork are local assets.
 
+The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls. Education uses aligned qualification and location rows. A vertical rule separates certification issuers from their badges and becomes horizontal when the layout stacks.
+
+## Lighthouse
+
+The initial Lighthouse 13.9.1 audits of [the live homepage](https://www.jayden-pillay.co.za/) scored 96 for accessibility and 100 for both best practices and SEO on mobile and desktop. Performance measured 100 on desktop and 70 on mobile, with a repeat mobile score of 98. The first mobile run included an unattributed 2.17-second browser task. These are lab measurements and vary with the network and test machine.
+
 ## Run it locally
 
 ### Requirements
@@ -73,7 +79,7 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 | Command | Description |
 |:---|:---|
 | `npm run dev` | Starts the Vite development server |
-| `npm run build` | Type-checks and builds the production site in `dist/` |
+| `npm run build` | Type-checks, bundles and pre-renders the production site in `dist/` |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs Oxlint on the project |
 
@@ -97,6 +103,7 @@ src/
 │   └── record.tsx      # Projects, skills, work history and credentials
 └── config/             # EmailJS settings
 docs/screenshots/       # Phone screenshots used in this README
+scripts/prerender.mjs   # Builds the static page from the React components
 tests/                  # Browser and performance checks
 index.html              # Page metadata and social preview settings
 ```

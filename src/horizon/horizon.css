@@ -263,12 +263,14 @@ details ul {gap:16px 24px}
 /* Daylight and the issuer groups */
 #education {background:linear-gradient(var(--aqua),var(--ice));position:relative;isolation:isolate;padding-block:var(--section-gap);overflow:clip}
 .schools {margin-top:clamp(40px,5.6vw,100px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--columns)}
-.study {display:block;border-top:1px solid var(--light-rule);padding-top:36px}
-.school-id {display:flex;align-items:center;gap:24px;font-weight:600;color:var(--ochre)}
-.school-id img {width:72px;height:72px}
-.school-id strong {display:block;color:var(--color-ink);font-size:clamp(18px,1.65vw,28px);letter-spacing:-.04em;line-height:1.18}
-.study h3 {font:400 clamp(38px,3.6vw,60px)/1.04 var(--font-quote);margin:28px 0 16px;letter-spacing:-.024em;max-width:23ch}
-.study p {color:var(--color-muted);font-size:18px}
+.study {display:flex;flex-direction:column;border-top:1px solid var(--light-rule);padding-top:clamp(24px,2.25vw,38px)}
+.school-id {display:flex;align-items:center;gap:20px;color:var(--ochre)}
+.school-id span {font-size:14px;font-weight:700;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+.school-id img {width:66px;height:66px}
+.school-id strong {display:block;margin-top:4px;color:var(--color-ink);font-size:clamp(17px,1.36vw,23px);letter-spacing:-.028em;line-height:1.22}
+.study h3 {font:620 clamp(28px,2.55vw,46px)/1.12 var(--font-display);margin:28px 0 22px;letter-spacing:-.045em;text-wrap:balance}
+.study p {margin-top:auto;display:flex;align-items:center;gap:8px;color:var(--color-muted);font-size:clamp(16px,1.14vw,19px)}
+.study p svg {flex:none}
 .certs {background:linear-gradient(var(--ice),var(--color-paper));padding:clamp(40px,4.5vw,72px) 0 var(--section-gap)}
 .certs h2 {margin-bottom:clamp(40px,5vw,80px)}
 .issuer {border-top:1px solid var(--light-rule);display:grid;grid-template-columns:minmax(0, .7fr) minmax(0, 1.55fr);gap:var(--columns);padding-block:44px}
@@ -278,6 +280,13 @@ details ul {gap:16px 24px}
 .issuer h3 .aws {width:60px;height:48px}
 .issuer h3 .scaled-agile {width:68px;height:60px}
 .issuer ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+@media(min-width:1121px) {
+  .issuer ul {position:relative}
+  .issuer ul::before {
+    content:"";position:absolute;inset:-45px auto -44px calc(var(--columns) / -2);
+    width:1px;background:var(--light-rule);
+  }
+}
 .issuer button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;text-align:left;font-size:clamp(16px,1.23vw,21px);font-weight:650;line-height:1.3;letter-spacing:-.015em;width:100%;height:100%}
 .issuer button img {width:clamp(84px,8vw,124px);height:auto;aspect-ratio:1}
 .issuer button svg {color:var(--color-muted)}
@@ -299,7 +308,7 @@ dialog::backdrop {background:var(--twilight);backdrop-filter:blur(4px)}
 
 @media(max-width:1120px){
  .issuer {grid-template-columns:minmax(0,1fr);gap:28px}
- .issuer h3 {min-height:0}
+ .issuer h3 {min-height:0;padding-bottom:18px;border-bottom:1px solid var(--light-rule)}
  .issuer h3 .aws {width:52px;height:40px}
  .issuer h3 img {width:40px;height:40px}
  .issuer button img {width:90px}

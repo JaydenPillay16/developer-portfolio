@@ -182,7 +182,7 @@
   .schools {gap:36px;margin-top:32px}
   .school-id {font-size:15px}
   .school-id img {object-fit:contain}
-  .study h3 {font-size:clamp(32px,9vw,46px);line-height:1.09;text-wrap:balance}
+  .study h3 {font-size:clamp(25px,6.9vw,34px);line-height:1.14}
   .study p {font-size:16px}
   .certs {padding-top:24px}
   .certs h2 {margin-bottom:30px}

@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react'
-import {Plus, X, ZoomIn} from 'lucide-react'
+import {MapPin, Plus, X, ZoomIn} from 'lucide-react'
 import {experiences, issuers, education, skillGroups} from './record'
 import city from './dusk.avif'
 
@@ -131,10 +131,10 @@ export function Education(){
         <div className="study" key={entry.institution}>
           <div className="school-id">
             <img src={entry.logo} alt="" width="84" height="84" loading="lazy"/>
-            <div>{entry.from} to {entry.to}<strong>{entry.institution}</strong></div>
+            <div><span>{entry.from} – {entry.to}</span><strong>{entry.institution}</strong></div>
           </div>
           <h3>{entry.qualification}</h3>
-          <p>{entry.location}</p>
+          <p><MapPin size={17} aria-hidden/>{entry.location}</p>
         </div>
       )}</div>
     </div>

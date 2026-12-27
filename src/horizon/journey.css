@@ -232,11 +232,11 @@ footer.wrap {color:var(--color-paper)}
 }
 @keyframes draw-rule {from {transform:scaleX(0)}}
 @keyframes uncover {
-  from {opacity:.4;transform:translateY(25px)}
+  from {opacity:.74;transform:translateY(25px)}
   to {opacity:1;transform:none}
 }
 @keyframes arrive {
-  from {opacity:.3;transform:translateY(30px)}
+  from {opacity:.78;transform:translateY(30px)}
   to {opacity:1;transform:none}
 }
 @keyframes takeover {from {transform:translateY(28px) scale(.95)} to {transform:none}}
