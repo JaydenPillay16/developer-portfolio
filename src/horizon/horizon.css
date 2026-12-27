@@ -9,7 +9,20 @@ button:active,a:active,summary:active {transform:scale(.97)}
 .skip {position:fixed;top:8px;left:8px;transform:translateY(-160%);z-index:40;background:var(--color-paper);padding:12px}
 .skip:focus {transform:none}
 header {z-index:30}
-.wordmark {font:900 38px/.9 var(--font-display);letter-spacing:-.105em;display:flex;min-height:44px;align-items:center;gap:4px}
+.wordmark {display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--color-paper);outline-color:var(--color-accent)}
+.wordmark svg {width:45px;height:auto;overflow:visible}
+.overpass-light {stroke:var(--color-accent);stroke-dasharray:25 110;stroke-dashoffset:25}
+.wordmark:active .overpass-bridge {stroke:var(--color-accent)}
+@media (prefers-reduced-motion:no-preference) {
+  .wordmark:focus-visible .overpass-bridge {animation:bridge-lift .56s var(--ease-out)}
+  .wordmark:focus-visible .overpass-light {animation:bridge-trace .52s ease-in-out}
+  @media (hover:hover) {
+    .wordmark:hover .overpass-bridge {animation:bridge-lift .56s var(--ease-out)}
+    .wordmark:hover .overpass-light {animation:bridge-trace .52s ease-in-out}
+  }
+}
+@keyframes bridge-lift {35% {transform:translateY(-5px)}}
+@keyframes bridge-trace {to {stroke-dashoffset:-100}}
 nav {display:flex;align-items:center;font-weight:600}
 nav a {position:relative;display:grid;align-items:center;min-height:44px}
 .location,.toggle {display:none}
@@ -135,7 +148,7 @@ footer {font-weight:700}
   .portrait img {height:100%}
 }
 @media(max-width:800px){
-  .wordmark {font-size:27px}
+  .wordmark svg {width:36px}
   .location {font-size:13px}
   .cv {font-size:13px;gap:4px;padding-inline:12px}
   #home {height:auto;min-height:0;padding-top:var(--nav)}
@@ -172,7 +185,7 @@ footer {font-weight:700}
   .ground {padding-top:0}
 }
 @media(max-width:386px){
-  .wordmark {font-size:23px}
+  .wordmark svg {width:33px}
   .location {font-size:12px}
   .meta {gap:4px;font-size:13px}
   .social {gap:4px}

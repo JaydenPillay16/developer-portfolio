@@ -17,6 +17,20 @@ const cv = "/Jayden-Pillay-CV.pdf"
 const github = "https://github.com/JaydenPillay16"
 const sections = ['Home','About','Projects','Skills','Experience','Education','Certifications','Contact']
 
+function Overpass({onClick}:{onClick?:()=>void}){
+  const bridge = "M22 12H119a23 23 0 0 1 0 46H111"
+  return <a href="#home" className="wordmark" aria-label="Jayden Pillay, home" onClick={onClick}>
+    <svg viewBox="0 0 154 103" width="45" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M0 60H26V66a11 11 0 0 0 22 0V30H74V66a37 37 0 0 1-74 0Z"/>
+      <path d="M80 30H105V102H80Z"/>
+      <g className="overpass-bridge" fill="none" stroke="currentColor" strokeWidth="24">
+        <path d={bridge}/>
+        <path className="overpass-light" d={bridge} pathLength="100"/>
+      </g>
+    </svg>
+  </a>
+}
+
 function Links(){
   return <div className="social">
     <a href={github} aria-label="GitHub" title="GitHub"><FaGithub /></a>
@@ -85,7 +99,7 @@ function Navigation(){
         reflection.current.style.transform='translateX('+(event.clientX-event.currentTarget.getBoundingClientRect().left)+'px)'
     }}>
       <span className="glass-surface" aria-hidden="true"><span ref={reflection}/></span>
-      <a href="#home" onClick={()=>setOpen(false)} className="wordmark" aria-label="Jayden Pillay, home">JP</a>
+      <Overpass onClick={()=>setOpen(false)}/>
       <span className="location">{active}</span>
       <DownloadCV/>
       <button className="toggle" aria-expanded={open} aria-controls="horizon-menu" aria-label={open?'Close menu':'Open menu'} ref={menu} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
@@ -248,7 +262,7 @@ export default function Portfolio(){
     </main>
     <footer className="wrap">
       <div className="signature">
-        <span className="monogram" aria-hidden="true">JP</span>
+        <Overpass/>
         <div><strong>Jayden Pillay</strong><span>Software Engineer</span></div>
       </div>
       <div className="footer-links">

@@ -10,6 +10,8 @@ This repository contains the source for my portfolio, including my experience, p
 
 Horizon pairs deep navy and cloud white with blood orange. The opening portrait leads into interactive project illustrations, a skills explorer and a timeline of my roles at NTT DATA. Each certification sits with its issuer and opens in a larger view.
 
+**Overpass** is my JP monogram. The navigation and footer share one inline SVG that links back to the top. On hover or keyboard focus, the top bar lifts slightly and a blood-orange highlight follows the curve of the P. It stays still with reduced motion enabled. The same mark appears in the browser tab, home screen icon and [social preview](public/social-preview.jpg).
+
 - **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
 - **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
 - **Experience:** A timeline of my professional work.
