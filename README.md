@@ -8,7 +8,7 @@ This repository contains the source for my portfolio, including my experience, p
 
 ## About the portfolio
 
-The portfolio uses a dark navy, cobalt blue, and cool white visual system. Its responsive sections present my background and work with a focus on readable content, accessible interactions, and restrained motion.
+Horizon pairs deep navy and cloud white with blood orange. The opening portrait leads into interactive project illustrations, a skills explorer and a timeline of my roles at NTT DATA. Each certification sits with its issuer and opens in a larger view.
 
 - **About:** My background and approach to engineering.
 - **Skills:** Languages, cloud services, platforms, and tools.
@@ -17,21 +17,26 @@ The portfolio uses a dark navy, cobalt blue, and cool white visual system. Its r
 - **Education and certifications:** My academic background and professional development.
 - **Contact:** An EmailJS form and professional links.
 
+## On a phone
+
+The opening scene adapts to the available screen height. In portrait, the skyline frames my name and portrait above a row of project and social links. Turning the phone sideways moves the portrait beside the introduction.
+
+The glass navigation shows the current section, keeps the CV within reach and respects display cutouts. The section menu uses two columns on short screens. Each section has a direct link, such as [Experience](https://jayden-pillay.co.za/#experience).
+
+The mobile menu numbers its eight sections. The page uses plain headings and a thin progress line. On desktop, a single circular cursor tightens and turns orange over controls. Text fields retain the standard text cursor.
+
 ## Technology
 
 | Technology | How it’s used |
 |:---|:---|
 | [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/) | Component-based interface and application code |
 | [Vite](https://vite.dev/) | Local development and production builds |
-| [Tailwind CSS](https://tailwindcss.com/) | Responsive styling |
-| [GSAP](https://gsap.com/) and ScrollTrigger | Hero reveal, click transitions, and scroll progress |
-| [Three.js](https://threejs.org/) | Optional WebGL effects in the local motion previews |
-| [Motion for React](https://motion.dev/) | Interface transitions and interaction feedback |
+| CSS and SVG | Responsive layout, motion and interactive illustrations |
 | [Lucide React](https://lucide.dev/) and React Icons | Interface and technology icons |
 | [EmailJS](https://www.emailjs.com/) | Contact form message delivery |
 | [GitHub](https://github.com/) and [Vercel](https://vercel.com/) | Source control and deployment |
 
-The JP monogram opens into the hero through a scroll-linked blueprint reveal. A cobalt gradient crest then rises from the hero into About and reverses with upward scrolling. The project diagram and experience timeline also follow native scroll progress. Reduced motion shows the complete hero and diagrams immediately.
+The page follows native scrolling and respects reduced motion preferences. The generated cloud and city scenes are illustrative. The original portrait, CV and credential artwork are local assets.
 
 ## Run it locally
 
@@ -64,14 +69,15 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 
 ```text
 public/
-├── fonts/              # Locally hosted Space Grotesk and DM Sans fonts
+├── fonts/              # Locally hosted fonts including Archivo and DM Sans
 └── images/             # Portrait, certification, institution, issuer, and technology artwork
 src/
-├── assets/             # Imported brand assets
-├── components/         # Shared interface components and hero animation
-├── sections/           # Hero, About, Skills, Experience, Projects, and other sections
-├── App.tsx             # Page composition and scroll progress setup
-└── scrollProgress.ts   # ScrollTrigger for the navbar progress indicator
+├── main.tsx            # React entry point
+├── horizon/            # Active layout, styles, illustrations and contact logic
+│   ├── mobile.css      # Phone layouts and touch controls
+│   └── record.tsx      # Projects, skills, work history and credentials
+└── components/config/  # EmailJS settings
+previews/               # Design gallery, local review scripts and HTML exporter
 index.html              # Page metadata and social preview settings
 ```
 
