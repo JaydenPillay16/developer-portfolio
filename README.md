@@ -54,6 +54,15 @@ The production build renders the portfolio to HTML and embeds its stylesheet. Vi
 
 ## Lighthouse
 
+Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at commit `d91f02c` on 27 December 2026. These are lab results from Chromium 161 using the default mobile and desktop presets.
+
+| Profile | Performance | Accessibility | Best Practices | SEO |
+|:---|---:|---:|---:|---:|
+| Mobile, median of three runs | 81 | 100 | 100 | 100 |
+| Desktop, one run | 100 | 100 | 100 | 100 |
+
+Mobile Performance scored 70, 81 and 81. Median Largest Contentful Paint was 1.9 seconds, Total Blocking Time was 770 ms and Cumulative Layout Shift was zero. Reducing layout and main-thread work during startup remains the priority. A separate Edge 159 check scored 70 on mobile and 75 on desktop for Performance, with 100 in the other three categories. Results vary by browser, hardware and network.
+
 The page preloads the cloud layer and ridge for the current screen size. The project diagram reserves space in HTML and draws its contours when the visitor approaches Projects. This keeps the first page response smaller while preserving the interactive illustration.
 
 To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
@@ -63,7 +72,7 @@ npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --output=html --output-pa
 npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output-path=./desktop.local.html
 ```
 
-The initial Lighthouse 13.9.1 audits of [the live homepage](https://www.jayden-pillay.co.za/) scored 96 for accessibility and 100 for both best practices and SEO on mobile and desktop. Performance measured 100 on desktop and 70 on mobile, with a repeat mobile score of 98. The first mobile run included an unattributed 2.17-second browser task. These are lab measurements and vary with the network and test machine.
+The initial audits flagged insufficient contrast while the About text appeared. The reveal now starts with more legible text and retains the original upward motion. The automated accessibility score rose from 96 to 100 on both profiles.
 
 ## Run it locally
 
