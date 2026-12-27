@@ -29,6 +29,14 @@ Tap a client or swipe horizontally across the project illustration or text to ch
 
 In Experience, the orange line fills as each role comes into view. Only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
 
+Tap a certification to inspect its original artwork. The viewer opens from the bottom in portrait and places the badge beside its details in landscape. The contact form supports autofill, highlights the first invalid field and keeps a draft if sending fails.
+
+<p>
+  <img src="previews/covers/horizon-phone.jpg" width="30%" alt="Portrait and project links on a phone" />
+  <img src="previews/covers/horizon-phone-projects.jpg" width="30%" alt="Mobile case study and project selector" />
+  <img src="previews/covers/horizon-phone-experience.jpg" width="30%" alt="Mobile work history with the Johannesburg skyline" />
+</p>
+
 ## Technology
 
 | Technology | How it’s used |
@@ -69,6 +77,12 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs Oxlint on the project |
 
+### Mobile checks
+
+After building the site, run `node previews/lab/mobile.mjs` with Microsoft Edge and `playwright-core` available locally. The script starts its own preview server, exercises touch and desktop navigation, checks the timeline and badge viewer, and simulates EmailJS responses. It writes screenshots to `previews/lab/shots.local/`.
+
+Run `node previews/lab/performance.mjs` to measure the production build in Edge with fourfold CPU throttling. It totals the size of each requested file once, before HTTP compression, and checks for horizontal overflow and runtime errors. Both scripts use Playwright Core as an optional local tool. Install it with `npm install --no-save --package-lock=false playwright-core` if needed.
+
 ## Project structure
 
 ```text
@@ -81,7 +95,7 @@ src/
 │   ├── mobile.css      # Phone layouts and touch controls
 │   └── record.tsx      # Projects, skills, work history and credentials
 └── components/config/  # EmailJS settings
-previews/               # Design gallery, local review scripts and HTML exporter
+previews/               # Horizon preview, phone screenshots and browser checks
 index.html              # Page metadata and social preview settings
 ```
 

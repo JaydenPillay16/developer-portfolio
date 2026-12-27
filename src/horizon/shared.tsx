@@ -21,7 +21,9 @@ export function ContactForm() {
       return <label key={name} htmlFor={input.id}>
         <span>{label}</span>
         {name === "message" ? <textarea rows={4} {...input}/> :
-          <input type={name === "email" ? "email" : "text"} {...input}/>}
+          <input type={name === "email" ? "email" : "text"}
+            autoCapitalize={name === "email" ? "none" : "words"}
+            spellCheck={false} {...input}/>}
         {message && <small id={name+"-error"}>{message}</small>}
       </label>
     })}

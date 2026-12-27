@@ -87,6 +87,49 @@ try {
         assert.equal(await page.locator('.pin.active').count(),width===320?0:1)
         if(width!==320)assert(await page.locator('.pin').nth(i).evaluate(el=>getComputedStyle(el,'::after').animationName==='signal'))
       }
+      await go('education')
+      await go('certifications')
+      const badges=page.locator('.issuer button')
+      assert.equal(await badges.count(),7)
+      for(const index of [0,2,6]){
+        const badge=badges.nth(index)
+        await badge.tap()
+        await page.waitForSelector('dialog[open]')
+        await page.locator('dialog img').evaluate(el=>el.decode())
+        await page.waitForTimeout(300)
+        assert.equal(await page.locator('#credential-title').textContent(),await badge.textContent())
+        assert(await page.locator('.close').evaluate(el=>{
+          const rect=el.getBoundingClientRect()
+          return rect.top>=0&&rect.bottom<=innerHeight&&rect.right<=innerWidth
+        }))
+        if(index===6)await shot('badge')
+        await page.locator('.close').tap()
+        assert.equal(await page.locator('dialog[open]').count(),0)
+      }
+      await go('contact')
+      const inputs=page.locator('#contact input,#contact textarea')
+      assert(await inputs.evaluateAll(nodes=>nodes.every(el=>parseFloat(getComputedStyle(el).fontSize)>=16)))
+      await page.locator('.p-form button').tap()
+      assert.equal(await page.locator('[aria-invalid=true]').count(),3)
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'contact-name')
+      let sent=0
+      await page.route('**/*emailjs.com/**',route=>{
+        sent++
+        return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},status:sent===1?429:200,contentType:'text/plain',body:sent===1?'retry':'OK'})
+      })
+      await page.fill('#contact-name','Portfolio check')
+      await page.fill('#contact-email','preview@example.com')
+      await page.fill('#contact-message','This is a local test only.')
+      await page.locator('.p-form button').tap()
+      await page.getByRole('button',{name:'Try again'}).waitFor()
+      await page.locator('.p-form button').tap()
+      await page.locator('.p-form button:disabled[aria-busy=false]').waitFor()
+      assert.equal(sent,2)
+      await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
+      await page.locator('.panorama img').evaluate(img=>img.decode())
+      await shot('footer')
+      await page.locator('footer .top').tap()
+      await page.waitForFunction(()=>scrollY<2)
     }
     console.log(width,'checked')
     await page.close()

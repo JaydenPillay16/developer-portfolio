@@ -175,3 +175,63 @@
   .meta .social a {width:44px;height:44px}
   .place {grid-area:3/1/4/3;text-align:left;font-size:13px}
 }
+
+/* Carry the sky through the lighter chapters and into the sunset. */
+@media (max-width:800px) {
+  #education {padding-bottom:84px}
+  .schools {gap:36px;margin-top:32px}
+  .school-id {font-size:15px}
+  .school-id img {object-fit:contain}
+  .study h3 {font-size:clamp(32px,9vw,46px);line-height:1.09;text-wrap:balance}
+  .study p {font-size:16px}
+  .certs {padding-top:24px}
+  .certs h2 {margin-bottom:30px}
+  .issuer {gap:20px;padding:26px 0}
+  .issuer ul {gap:16px}
+  .issuer button {font-size:16px;line-height:1.32}
+  .issuer button:active::before {opacity:1;background:#0625530f}
+  .issuer button:active svg {color:var(--ochre)}
+  .issuer button img {width:clamp(62px,18vw,86px)}
+  #contact h2+p {font-size:18px;line-height:1.45;margin:16px 0 20px}
+  #contact .split {gap:24px}
+  .p-form {gap:16px}
+  .p-form label {font-size:15px}
+  .p-form :is(input,textarea) {
+    font-size:16px;line-height:1.45;min-width:0;border-color:#a2b6d58a;
+    scroll-margin-block:36px 15svh;transition:border-color .18s ease;
+  }
+  .p-form textarea {height:106px}
+  .p-form small {font-size:14px;margin-top:6px}
+  .p-form button {justify-self:stretch;font-size:16px;margin-top:6px}
+  .p-form [role=status] {font-size:15px;text-align:center}
+  .panorama {--view-height:clamp(270px,39svh,390px)}
+}
+@media (max-width:640px) {
+  dialog {
+    width:100%;max-width:100%;max-height:calc(100dvh - var(--nav));
+    margin:auto 0 0;border-radius:28px 28px 0 0;
+    background:linear-gradient(var(--aqua),var(--ice) 78%);
+  }
+  .badge-view {padding:52px var(--gutter) calc(32px + env(safe-area-inset-bottom,0px))}
+  .close {top:12px;right:14px;border:1px solid var(--light-rule)}
+  .close:active {background:#08193014}
+  .badge-view h3 {font-size:clamp(25px,7vw,32px);line-height:1.1}
+  .badge-view p {font-size:15px}
+  .badge-view img {width:min(29svh,52vw);margin-bottom:18px}
+  @media(prefers-reduced-motion:no-preference) {
+    dialog[open] {animation:sheet-in .26s var(--ease-out)}
+    dialog[open]::backdrop {animation:resolve .2s ease-out}
+    .badge-view {animation:none}
+    @keyframes sheet-in {from{transform:translateY(20%);opacity:.25}}
+  }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  dialog {width:min(85%,620px);max-height:94dvh;margin:auto;border-radius:22px}
+  .badge-view {
+    display:grid;grid-template-columns:32% 1fr;align-items:center;
+    padding:32px 54px 32px 24px;gap:6px 24px;text-align:left;
+  }
+  .badge-view img {grid-row:1/4;margin:auto;width:min(44svh,155px)}
+  .badge-view h3 {font-size:24px;margin:0}
+  .badge-view p {font-size:14px}
+}
