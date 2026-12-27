@@ -1,0 +1,147 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+import {preview} from 'vite'
+
+const out='tests/results.local/mobile/'
+mkdirSync(out,{recursive:true})
+const server=await preview({preview:{host:'127.0.0.1',port:5264},logLevel:'silent'})
+const url=server.resolvedUrls.local[0]
+const browser=await chromium.launch({channel:'msedge',headless:true})
+const errors=[]
+try {
+  const desktop=await browser.newPage({viewport:{width:1440,height:900}})
+  await desktop.goto(url)
+  await desktop.waitForSelector('#home')
+  const cursors=await desktop.evaluate(()=>['body','nav a','#contact-email','.issuer button'].map(selector=>
+    getComputedStyle(document.querySelector(selector)).cursor))
+  assert(cursors[0].includes('svg+xml') && cursors[1].includes('svg+xml'))
+  assert.notEqual(cursors[0],cursors[1])
+  assert.equal(cursors[1],cursors[3])
+  assert.equal(cursors[2],'text')
+  await desktop.locator('.pin').first().evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await desktop.waitForSelector('.pin.active')
+  assert.equal(await desktop.locator('.pin.active').count(),1)
+  await desktop.close()
+  for(const [width,height] of [[390,844],[320,568],[844,390],[430,932],[375,667],[667,375],[768,1024],[360,800]]){
+    const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,
+      reducedMotion:width===320?'reduce':'no-preference'})
+    page.setDefaultTimeout(12000)
+    page.on('pageerror',e=>errors.push(String(e).slice(0,160)))
+    const shot=id=>page.screenshot({path:out+width+'-'+id+'.jpg',quality:93})
+    await page.goto(url)
+    await page.waitForSelector('#home')
+    await page.evaluate(()=>document.fonts.ready)
+    await page.waitForTimeout(720)
+    await shot('home')
+    await page.locator('.toggle').tap()
+    await page.waitForTimeout(290)
+    await shot('menu')
+    assert(await page.locator('nav a').evaluateAll(nodes=>nodes.every((el,i)=>
+      getComputedStyle(el,'::before').content===JSON.stringify(String(i+1).padStart(2,'0')))))
+    assert(await page.locator('.location,.top').evaluateAll(nodes=>nodes.every(el=>
+      getComputedStyle(el,'::before').content==='none')))
+    const small=await page.locator('header a,header button,#home a').evaluateAll(nodes=>nodes.filter(el=>{
+      const rect=el.getBoundingClientRect()
+      return rect.width<43.9||rect.height<43.9||rect.right>innerWidth+1||rect.left<0
+    }).map(el=>el.outerHTML.slice(0,80)))
+    if(small.length)errors.push([width,small])
+    await page.locator('nav a[href="#projects"]').tap()
+    await page.waitForFunction(()=>location.hash==='#projects'&&!document.documentElement.dataset.crossing)
+    assert.equal(await page.locator('.location').textContent(),'Projects')
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await shot('projects')
+    if([320,390,844].includes(width)){
+      const go=async id=>{
+        await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+        await page.waitForTimeout(260)
+        await shot(id)
+      }
+      await go('about')
+      await go('skills')
+      for(const index of [1,2,3,0]){
+        const heading=page.locator('summary').nth(index)
+        // Keep the tap clear of the fixed header as the previous panel collapses.
+        await heading.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+        await heading.tap()
+        await page.waitForFunction(i=>document.querySelectorAll('details')[i].open,index)
+        await page.waitForTimeout(350)
+        assert.equal(await page.locator('details[open] li').count(),await page.locator('.satellite').count())
+      }
+      await go('experience')
+      for(let i=0;i<4;i++){
+        // scrollIntoView also centers within the header's scroll padding on short screens.
+        await page.locator('.pin').nth(i).evaluate(el=>scrollBy({
+          top:el.getBoundingClientRect().top-innerHeight*.44,behavior:'instant'
+        }))
+        await page.waitForTimeout(130)
+        assert.equal(await page.locator('.pin.active').count(),width===320?0:1)
+        if(width!==320)assert(await page.locator('.pin').nth(i).evaluate(el=>getComputedStyle(el,'::after').animationName==='signal'))
+      }
+      await go('education')
+      await go('certifications')
+      const badges=page.locator('.issuer button')
+      assert.equal(await badges.count(),7)
+      for(const index of [0,2,6]){
+        const badge=badges.nth(index)
+        await badge.tap()
+        await page.waitForSelector('dialog[open]')
+        await page.locator('dialog img').evaluate(el=>el.decode())
+        await page.waitForTimeout(300)
+        assert.equal(await page.locator('#credential-title').textContent(),await badge.textContent())
+        assert(await page.locator('.close').evaluate(el=>{
+          const rect=el.getBoundingClientRect()
+          return rect.top>=0&&rect.bottom<=innerHeight&&rect.right<=innerWidth
+        }))
+        if(index===6)await shot('badge')
+        await page.locator('.close').tap()
+        assert.equal(await page.locator('dialog[open]').count(),0)
+      }
+      await go('contact')
+      const inputs=page.locator('#contact input,#contact textarea')
+      assert(await inputs.evaluateAll(nodes=>nodes.every(el=>parseFloat(getComputedStyle(el).fontSize)>=16)))
+      await page.locator('.p-form button').tap()
+      assert.equal(await page.locator('[aria-invalid=true]').count(),3)
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'contact-name')
+      let sent=0
+      await page.route('**/*emailjs.com/**',route=>{
+        sent++
+        return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},status:sent===1?429:200,contentType:'text/plain',body:sent===1?'retry':'OK'})
+      })
+      await page.fill('#contact-name','Portfolio check')
+      await page.fill('#contact-email','preview@example.com')
+      await page.fill('#contact-message','This is a local test only.')
+      await page.locator('.p-form button').tap()
+      await page.getByRole('button',{name:'Try again'}).waitFor()
+      await page.locator('.p-form button').tap()
+      await page.locator('.p-form button:disabled[aria-busy=false]').waitFor()
+      assert.equal(sent,2)
+      await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
+      await page.locator('.panorama img').evaluate(img=>img.decode())
+      await shot('footer')
+      await page.locator('footer .top').tap()
+      await page.waitForFunction(()=>scrollY<2 && !document.documentElement.dataset.crossing)
+      await go('projects')
+      const cdp=await page.context().newCDPSession(page)
+      await page.locator('.terrain').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+      const swipe=async (a,b)=>{
+        const rect=await page.locator('.terrain').boundingBox()
+        const y=Math.min(height-12,rect.y+rect.height/2)
+        for(const [type,x] of [['touchStart',rect.x+rect.width*a],['touchMove',rect.x+rect.width*b],['touchEnd',null]])
+          await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
+      }
+      await swipe(.72,.25)
+      await page.waitForSelector('.clients button:nth-child(2)[aria-pressed=true]')
+      await swipe(.25,.72)
+      await page.waitForSelector('.clients button:first-child[aria-pressed=true]')
+      await cdp.detach()
+    }
+    console.log(width,'checked')
+    await page.close()
+  }
+  assert.deepEqual(errors,[])
+} finally {
+  await browser.close()
+  await server.close()
+}

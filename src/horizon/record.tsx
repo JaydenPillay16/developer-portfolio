@@ -17,7 +17,6 @@ import { Cloud, Code2, GitBranch, Workflow } from "lucide-react";
 type Skill = {
   name: string;
   icon: ReactNode;
-  iconColor: string;
   description: string;
   context?: string;
 };
@@ -38,12 +37,11 @@ export const skillGroups: SkillGroup[] = [
     subtitle: "Cloud solutions and serverless foundations",
     description:
       "Building cloud-based solutions and exploring AWS services for automation, application integration, and contact centre experiences.",
-    icon: <Cloud aria-hidden="true" className="size-5" strokeWidth={1.5} />,
+    icon: <Cloud aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
         name: "AWS",
         icon: <TechnologyLogo src="/images/technologies/aws.svg" alt="AWS" />,
-        iconColor: "text-orange-400",
         description:
           "Working with AWS services to build and support cloud-based solutions.",
       },
@@ -55,7 +53,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Amazon Connect"
           />
         ),
-        iconColor: "text-sky-300",
         description:
           "Contributing to cloud contact centre solutions, including contact flow development.",
         context: "Professional experience",
@@ -68,7 +65,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Amazon Lex"
           />
         ),
-        iconColor: "text-orange-400",
         description:
           "Building conversational AI chatbots and integrating natural language understanding into Amazon Connect contact centre solutions.",
       },
@@ -80,7 +76,6 @@ export const skillGroups: SkillGroup[] = [
             alt="AWS Lambda"
           />
         ),
-        iconColor: "text-orange-300",
         description:
           "Using serverless functions to run application logic and automation.",
       },
@@ -92,7 +87,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Amazon DynamoDB"
           />
         ),
-        iconColor: "text-blue-300",
         description:
           "Using a NoSQL database to store and query application data.",
       },
@@ -104,12 +98,11 @@ export const skillGroups: SkillGroup[] = [
     subtitle: "Languages, interfaces and applications",
     description:
       "A development foundation spanning programming languages, database queries, and modern frontend development.",
-    icon: <Code2 aria-hidden="true" className="size-5" strokeWidth={1.5} />,
+    icon: <Code2 aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
         name: "Python",
         icon: <SiPython size={18} />,
-        iconColor: "text-yellow-300",
         description:
           "Writing scripts and application logic, including AWS Lambda functions.",
       },
@@ -118,14 +111,12 @@ export const skillGroups: SkillGroup[] = [
         icon: (
           <TechnologyLogo src="/images/technologies/java-dark.svg" alt="Java" />
         ),
-        iconColor: "text-orange-300",
         description:
           "Applying object-oriented programming fundamentals and application development concepts.",
       },
       {
         name: "C++",
         icon: <SiCplusplus size={18} />,
-        iconColor: "text-blue-300",
         description:
           "Working with a compiled language and core programming concepts.",
       },
@@ -137,20 +128,17 @@ export const skillGroups: SkillGroup[] = [
             alt="MySQL and SQL"
           />
         ),
-        iconColor: "text-sky-300",
         description: "Querying and working with structured relational data.",
       },
       {
         name: "TypeScript",
         icon: <SiTypescript size={18} />,
-        iconColor: "text-blue-400",
         description:
           "Building typed JavaScript applications with clearer data contracts.",
       },
       {
         name: "React",
         icon: <SiReact size={18} />,
-        iconColor: "text-cyan-300",
         description:
           "Building reusable components and interactive user interfaces.",
       },
@@ -159,13 +147,11 @@ export const skillGroups: SkillGroup[] = [
         icon: (
           <TechnologyLogo src="/images/technologies/html.svg" alt="HTML5" />
         ),
-        iconColor: "text-orange-400",
         description: "Structuring accessible, semantic web content.",
       },
       {
         name: "CSS",
         icon: <SiCss aria-hidden="true" size={18} />,
-        iconColor: "text-blue-300",
         description:
           "Creating responsive layouts, visual styling, and interface details.",
       },
@@ -177,7 +163,7 @@ export const skillGroups: SkillGroup[] = [
     subtitle: "Business process automation and collaboration",
     description:
       "Using enterprise platforms to streamline processes, automate repetitive work, and support document-driven business workflows.",
-    icon: <Workflow aria-hidden="true" className="size-5" strokeWidth={1.5} />,
+    icon: <Workflow aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
         name: "Microsoft Power Platform",
@@ -187,7 +173,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Microsoft Power Platform"
           />
         ),
-        iconColor: "text-yellow-300",
         description:
           "Developing business solutions with Microsoft's low-code platform.",
       },
@@ -199,7 +184,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Microsoft Power Apps"
           />
         ),
-        iconColor: "text-purple-300",
         description:
           "Building low-code business applications and data-driven user interfaces.",
       },
@@ -211,7 +195,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Microsoft Power Automate"
           />
         ),
-        iconColor: "text-emerald-300",
         description:
           "Automating repetitive tasks and supporting business process workflows.",
       },
@@ -223,7 +206,6 @@ export const skillGroups: SkillGroup[] = [
             alt="Microsoft SharePoint"
           />
         ),
-        iconColor: "text-sky-300",
         description:
           "Working with SharePoint-based solutions, lists, and enterprise document workflows.",
       },
@@ -235,7 +217,7 @@ export const skillGroups: SkillGroup[] = [
     subtitle: "Version control, automation and repeatable delivery",
     description:
       "Supporting collaborative development and deployment workflows, with experience in infrastructure as code and CI/CD practices.",
-    icon: <GitBranch aria-hidden="true" className="size-5" strokeWidth={1.5} />,
+    icon: <GitBranch aria-hidden="true" strokeWidth={1.5} />,
     skills: [
       {
         name: "Terraform",
@@ -245,20 +227,17 @@ export const skillGroups: SkillGroup[] = [
             alt="Terraform"
           />
         ),
-        iconColor: "text-purple-400",
         description:
           "Managing infrastructure as code to provision and configure AWS resources consistently and efficiently.",
       },
       {
         name: "Git",
         icon: <SiGit size={18} />,
-        iconColor: "text-orange-400",
         description: "Managing code changes through version control.",
       },
       {
         name: "GitHub",
         icon: <SiGithub size={18} />,
-        iconColor: "text-slate-100",
         description:
           "Hosting repositories and collaborating on software projects.",
       },
@@ -270,14 +249,12 @@ export const skillGroups: SkillGroup[] = [
             alt="GitHub Actions"
           />
         ),
-        iconColor: "text-blue-300",
         description:
           "Working with automated workflows for build and delivery pipelines.",
       },
       {
         name: "CI/CD",
         icon: <GitBranch size={18} />,
-        iconColor: "text-blue-300",
         description:
           "Applying continuous integration and delivery practices to software changes.",
       },
@@ -427,7 +404,6 @@ export const issuers = [
     id: "aws",
     name: "Amazon Web Services",
     logo: "/images/issuers/aws-dark.svg",
-    logoSize: "h-9 w-14",
     credentials: [
       {
         name: "AWS Certified Developer – Associate",
@@ -445,7 +421,6 @@ export const issuers = [
     id: "microsoft",
     name: "Microsoft",
     logo: "/images/issuers/microsoft.svg",
-    logoSize: "size-8",
     credentials: [
       {
         name: "Microsoft Power Platform Developer Associate",
@@ -473,7 +448,6 @@ export const issuers = [
     id: "scaled-agile",
     name: "Scaled Agile",
     logo: "/images/issuers/scaled-agilee.webp",
-    logoSize: "size-9",
     credentials: [
       {
         name: "SAFe 6 Practitioner",

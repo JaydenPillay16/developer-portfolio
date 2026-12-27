@@ -32,9 +32,9 @@ In Experience, the orange line fills as each role comes into view. Only the curr
 Tap a certification to inspect its original artwork. The viewer opens from the bottom in portrait and places the badge beside its details in landscape. The contact form supports autofill, highlights the first invalid field and keeps a draft if sending fails.
 
 <p>
-  <img src="previews/covers/horizon-phone.jpg" width="30%" alt="Portrait and project links on a phone" />
-  <img src="previews/covers/horizon-phone-projects.jpg" width="30%" alt="Mobile case study and project selector" />
-  <img src="previews/covers/horizon-phone-experience.jpg" width="30%" alt="Mobile work history with the Johannesburg skyline" />
+  <img src="docs/screenshots/horizon-phone.jpg" width="30%" alt="Portrait and project links on a phone" />
+  <img src="docs/screenshots/horizon-phone-projects.jpg" width="30%" alt="Mobile case study and project selector" />
+  <img src="docs/screenshots/horizon-phone-experience.jpg" width="30%" alt="Mobile work history with the Johannesburg skyline" />
 </p>
 
 ## Technology
@@ -77,11 +77,12 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs Oxlint on the project |
 
-### Mobile checks
+### Browser checks
 
-After building the site, run `node previews/lab/mobile.mjs` with Microsoft Edge and `playwright-core` available locally. The script starts its own preview server, exercises touch and desktop navigation, checks the timeline and badge viewer, and simulates EmailJS responses. It writes screenshots to `previews/lab/shots.local/`.
+Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core development dependency installed by `npm ci`. Each starts a local server for the production build and writes its results to the ignored `tests/results.local/` directory.
 
-Run `node previews/lab/performance.mjs` to measure the production build in Edge with fourfold CPU throttling. It totals the size of each requested file once, before HTTP compression, and checks for horizontal overflow and runtime errors. Both scripts use Playwright Core as an optional local tool. Install it with `npm install --no-save --package-lock=false playwright-core` if needed.
+- `npm run test:mobile` checks navigation, touch gestures, the timeline, certification viewer and contact form. EmailJS responses are simulated.
+- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It counts each requested file once before HTTP compression and checks for overflow and runtime errors.
 
 ## Project structure
 
@@ -94,14 +95,15 @@ src/
 ├── horizon/            # Active layout, styles, illustrations and contact logic
 │   ├── mobile.css      # Phone layouts and touch controls
 │   └── record.tsx      # Projects, skills, work history and credentials
-└── components/config/  # EmailJS settings
-previews/               # Horizon preview, phone screenshots and browser checks
+└── config/             # EmailJS settings
+docs/screenshots/       # Phone screenshots used in this README
+tests/                  # Browser and performance checks
 index.html              # Page metadata and social preview settings
 ```
 
 ## Contact form configuration
 
-The contact form uses EmailJS. Its service, template, and public key are configured in `src/components/config/contact.ts`. Keep the EmailJS public key restricted to the portfolio’s allowed domains and configure appropriate rate limits in EmailJS. Never put private credentials in browser code.
+The contact form uses EmailJS. Its service, template, and public key are configured in `src/config/contact.ts`. Keep the EmailJS public key restricted to the portfolio’s allowed domains and configure appropriate rate limits in EmailJS. Never put private credentials in browser code.
 
 ## Deployment
 
