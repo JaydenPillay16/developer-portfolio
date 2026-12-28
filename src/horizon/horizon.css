@@ -178,7 +178,6 @@ footer {font-weight:700}
 /* Cloud break */
 #about {position:relative;isolation:isolate;overflow:clip;scroll-margin-top:calc(0px - var(--nav))}
 #about .split {align-items:center;min-height:clamp(620px,90svh,1080px);padding-block:var(--section-gap)}
-.about-scene::before {content:"";position:absolute;inset:-6%;background:linear-gradient(90deg,transparent 22%,rgb(3 19 40/.8) 48%,var(--deep) 66%),url('./dawn.avif') left center/cover}
 .statement {
   grid-column:2;max-width:61ch;
   color:var(--mist);font-size:clamp(17px,1.3vw,21px);line-height:1.62;
@@ -352,7 +351,6 @@ dialog::backdrop {background:var(--twilight);backdrop-filter:blur(4px)}
 }
 @media(max-width:800px){
  #about .split {padding:0 0 72px;gap:0}
- .about-scene::before {background:url('./dawn.avif') left 42%/cover}
  .statement {grid-column:1;max-width:none}
  .statement h2 {margin-bottom:24px}
  .statement .lead {font-size:clamp(25px,6.85vw,36px)}

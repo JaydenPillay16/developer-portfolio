@@ -57,7 +57,17 @@ try{
   for(const name of ['ridge','mist','vapor','dawn','dusk','afterglow']){
     const files=scenes.filter(path=>path.startsWith('/assets/'+name+'-'))
     assert.equal(files.length,1,name+' must load once')
-    if(name!=='dawn')assert.equal(/-(small|864)-/.test(files[0]),width<800,files[0])
+    if(name==='dawn')assert.equal(files[0].includes('dawn-wide-'),width>800,files[0])
+    else assert.equal(/-(small|864)-/.test(files[0]),width<=800,files[0])
+  }
+  const about=await page.locator('.about-scene').evaluate(el=>{
+    const cloud=getComputedStyle(el,'::before')
+    return {width:parseFloat(cloud.width),height:parseFloat(cloud.height),overlay:getComputedStyle(el,'::after').content}
+  })
+  assert.equal(about.overlay,'none','An overlapping cloud can leave a hard edge across About')
+  if(width>800){
+    assert(about.width<=1774,'Avoid enlarging the desktop cloud beyond its native width')
+    assert(Math.abs(about.width-2*about.height)<1,'Preserve the source aspect ratio')
   }
   // Check the real rendered transforms instead of just checking for CSS support.
   const depths=()=>page.evaluate(()=>{

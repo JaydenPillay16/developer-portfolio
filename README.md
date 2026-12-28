@@ -25,7 +25,9 @@ The landscape opens on a ridge inspired by the Drakensberg. As you scroll, the m
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
-The ridge and both transparent cloud layers use **29 KB on mobile** and **86 KB on desktop**, down from 48 KB and 130 KB. The site reuses the same cloud files throughout the page. These are rounded image file sizes, excluding the portrait and page code.
+The ridge and both transparent cloud layers use **29 KB on mobile** and **86 KB on desktop**, down from 48 KB and 130 KB. These are rounded image file sizes, excluding the portrait and page code.
+
+About uses a single sunrise image with a soft fade into navy. The cloud moves vertically as you scroll. On desktop it retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
 ## Exploring projects
 

@@ -40,21 +40,29 @@
 .about-scene {
   grid-area:1/1/3;
   position:sticky;
+  display:flex;
+  align-items:center;
   top:0;
   align-self:start;
   height:100svh;
   z-index:-1;
   overflow:clip;
-  mask-image:linear-gradient(transparent,black 22% 66%,transparent);
+  mask-image:linear-gradient(transparent,black 16% 78%,transparent);
 }
-.about-scene::after {
+/* Keep the cloud at its source aspect ratio. Fade its edges before they
+   cross the sticky frame and keep the brightest detail left of the copy. */
+.about-scene::before {
   content:"";
-  position:absolute;
-  inset:auto 0 0 -8%;
-  height:52%;
-  opacity:.38;
-  background:var(--vapor) left bottom/cover no-repeat;
-  mask-image:linear-gradient(90deg,black,transparent 58%);
+  flex:none;
+  width:min(1774px,clamp(94%,150svh,112%));
+  aspect-ratio:2;
+  background:
+    linear-gradient(90deg,transparent min(26vw,28%),rgb(3 19 40/.18) min(34vw,36%),rgb(3 19 40/.9) min(46vw,49%),var(--deep) min(56vw,60%)),
+    url('./dawn-wide.avif') left center/contain no-repeat;
+  mask-image:linear-gradient(transparent,black 13% 68%,transparent 99%);
+}
+@media(min-width:801px) and (min-aspect-ratio:4/3) {
+  .about-scene {padding-top:min(10vw,18svh)}
 }
 @media(min-width:801px) {
   #home {mask-image:linear-gradient(black 93%,transparent)}
@@ -76,7 +84,14 @@
     position:relative;
     grid-area:2/1;
     height:clamp(200px,32svh,330px);
-    mask-image:linear-gradient(transparent,black 26% 51%,transparent);
+    mask-image:linear-gradient(transparent,black 21% 56%,transparent);
+  }
+  .about-scene::before {
+    width:100%;
+    height:116%;
+    aspect-ratio:auto;
+    background:url('./dawn.avif') left 40%/cover no-repeat;
+    mask-image:none;
   }
   #about .split {padding-top:calc(clamp(200px,32svh,330px) - 18px)}
 }
@@ -244,13 +259,11 @@ footer.wrap {color:var(--color-paper)}
   .cloud::before {animation-name:cloud-rise}
   .cloud::after {animation-name:pass-through}
   .opening {view-timeline:--opening;view-timeline-inset:0}
-  .about-scene::before,.about-scene::after {
+  .about-scene::before {
     animation:backlight linear both;
     animation-timeline:--opening;
     animation-range:contain 0% exit 60%;
-    transform-origin:25% 55%;
   }
-  .about-scene::after {animation-name:drift}
   .projection {
     animation:project-rise linear both;
     animation-timeline:--work;
@@ -294,7 +307,7 @@ footer.wrap {color:var(--color-paper)}
   @media(max-width:800px) {
     .cloud::after {animation-name:near-mist}
     .about-scene {view-timeline:--mobile-dawn;view-timeline-inset:0}
-    .about-scene::before,.about-scene::after {animation-timeline:--mobile-dawn;animation-range:cover}
+    .about-scene::before {animation-timeline:--mobile-dawn;animation-range:cover}
     .city {view-timeline:--mobile-city;view-timeline-inset:0}
     .city img,.city::after {animation-timeline:--mobile-city}
   }
@@ -304,7 +317,7 @@ footer.wrap {color:var(--color-paper)}
 @keyframes cloud-rise {to {transform:translate(3%,-13%) scale(1.12)}}
 @keyframes pass-through {to {transform:translate(-6%,-30%) scale(1.24)}}
 @keyframes near-mist {to {transform:translate(-8%,-24%) scale(1.16)}}
-@keyframes backlight {from {transform:translateY(4%) scale(1.12)} to {transform:translateY(-4%)}}
+@keyframes backlight {from {transform:translateY(6%)} to {transform:translateY(-6%)}}
 @keyframes drift {from {transform:translate(3%,12%) scale(1.09)} to {transform:translate(-4%,-16%) scale(1.18)}}
 @keyframes project-rise {from {transform:translateY(14%) scale(.85);opacity:0} to {transform:none;opacity:1}}
 @keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
