@@ -14,10 +14,10 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 - **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
 - **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
-- **Experience:** A timeline of my professional work.
 - **[Projects](https://jayden-pillay.co.za/#projects)** covers Amazon Connect call flows, IRIS records management and AQD quality documentation.
-- **Education and certifications:** My academic background and professional development.
-- **Contact:** An EmailJS form and professional links.
+- **[Experience](https://www.jayden-pillay.co.za/#experience)** follows my roles at NTT DATA.
+- **[Education](https://www.jayden-pillay.co.za/#education)** and **[Certifications](https://www.jayden-pillay.co.za/#certifications)** cover my qualifications and professional credentials.
+- **[Contact](https://www.jayden-pillay.co.za/#contact)** includes the email form and professional links.
 
 ## From sunrise to sunset
 
@@ -50,7 +50,7 @@ Each project has its own glass illustration. A voice waveform represents Connect
 
 ![Overpass, section links and the CV button in the desktop navigation](docs/screenshots/horizon-navigation.png)
 
-On desktop, the selected section sits under a glass lens. Click a section or drag the lens across the bar and release to jump there. Press Escape or release outside the bar to cancel. Each section is also a regular link, so you can tab through the menu and open a section with Enter.
+On desktop, the selected section sits under a glass lens. Click a section or drag the lens across the bar and release to jump there. Press Escape or release outside the bar to cancel. Pressing Enter on a section link moves focus straight to the section and skips the animated page transition.
 
 The outer edge bends the scenery behind it while a navy tint keeps the labels readable. A narrow reflection follows the mouse. The [rim filter](src/horizon/GlassFilter.tsx) draws a small displacement map when the bar changes size. Scrolling and dragging reuse the same map. The [liquid glass navigation demo](https://github.com/pokhrelsamir/liquid_glass_navbar) inspired the edge effect.
 
@@ -92,11 +92,22 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 
 The page follows native scrolling and respects reduced motion preferences. The generated cloud and city scenes are illustrative. The original portrait, CV and credential artwork are local assets.
 
-The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls.
+The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls. The site uses two local fonts, Archivo and DM Sans. React Icons supplies the social and programming logos, and Lucide supplies interface icons.
 
 The Education heading moves with the page while the two qualifications ease a short distance inward from opposite sides. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation lands directly on the heading below the glass bar.
 
 Certification badges turn gently into view and face forward on keyboard focus. A vertical line draws down between each issuer and its badges on desktop. The divider runs horizontally on smaller screens.
+
+## Rendering and interaction costs
+
+The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
+
+The following sizes compare local production builds against [`ecc801c`](https://github.com/JaydenPillay16/developer-portfolio/commit/ecc801c). These are uncompressed file sizes. The page includes the inlined CSS. The five scenery images are unchanged.
+
+| File | Before | After |
+|:---|---:|---:|
+| HTML with styles | 114,010 bytes | 112,093 bytes |
+| Main JavaScript | 281,537 bytes | 276,081 bytes |
 
 ## Lighthouse
 

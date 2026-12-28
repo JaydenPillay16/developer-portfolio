@@ -1,54 +1,30 @@
 @font-face {font-family: Archivo; src:url('/fonts/archivo-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face {font-family: DM; src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 :root {
-  --color-paper: oklch(96.7% .009 96);
-  --color-ink: oklch(17% .005 65);
-  --color-muted: oklch(42% .01 65);
-  --color-rule: oklch(78% .01 65);
-  --color-accent: oklch(65% .245 32);
-  --color-focus: oklch(52% .21 32);
-  --color-accent-ink: var(--color-ink);
-  --columns:clamp(32px,5vw,72px);
-  --color-error: var(--color-focus);
-  --font-display: Archivo, 'Arial Black', sans-serif;
-  --font-body: DM, Arial, sans-serif;
-  --ease-out: cubic-bezier(.23,1,.32,1);
-  --ease-sweep: cubic-bezier(.77,0,.175,1);
-  --text-md: 1rem;
-  --space-3xl: var(--nav);
-  --nav: clamp(76px,10svh,96px);
-  --gutter: clamp(22px,4.2vw,72px);
-  --section-gap:clamp(76px,9vw,148px);
-  --wrap: 1520px;
-}
-@media(max-width:760px){:root{--nav:72px}}
-
-
-
-@font-face{font-family:Instrument;src:url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");font-display:swap}
-:root{
- --font-quote:Instrument,Georgia,serif;
- --color-paper:#f9f8f2;--color-ink:#081930;--color-muted:#41516a;--color-rule:#b1bcc7;
- --color-focus:#0b56ad;--color-error:#ffbeb8;--glass:rgb(5 20 45 / .82);
- --frost:rgb(251 251 245 / .35);--sky:#042865;--deep:#031328;--mist:#c8d5e8;
- --haze:rgb(0 0 0/.14);--shade:rgb(3 17 37 / .88);--shadow:rgb(0 14 37 / .35);
- --color-accent:#ff7236;--grade:saturate(1.08) hue-rotate(-7deg);--gutter:clamp(21px,4.65vw,86px);
- --nav:clamp(80px,10svh,98px);
-}
-@media(max-width:800px){:root{--nav:70px}}
-
-:root {
+  --color-paper:#f9f8f2;
+  --color-ink:#081930;
+  --color-muted:#41516a;
+  --color-focus:#0b56ad;
+  --color-error:#ffbeb8;
+  --color-accent:#ff7236;
+  --frost:rgb(251 251 245 / .35);
+  --deep:#031328;
+  --mist:#c8d5e8;
+  --shade:rgb(3 17 37 / .88);
+  --shadow:rgb(0 14 37 / .35);
   --night:#020f29;
   --blue:#0c3170;
   --aqua:#deeffa;
   --ice:#f0f7fb;
-  --white:#fff;
   --ochre:#a53408;
-  --veil:rgb(4 16 40/.48);
-  --smoke:rgb(252 252 252/.18);
-  --pale:rgb(248 251 255/.8);
   --light-rule:rgb(9 37 77/.2);
-  --ember-glass:rgb(255 114 54/.22);
   --twilight:rgb(1 11 36/.75);
+  --font-display:Archivo, 'Arial Black', sans-serif;
+  --font-body:DM, Arial, sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --columns:clamp(32px,5vw,72px);
+  --gutter:clamp(21px,4.65vw,86px);
+  --section-gap:clamp(76px,9vw,148px);
+  --wrap:1520px;
   --city-height:max(680px,100svh);
 }

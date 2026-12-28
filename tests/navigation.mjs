@@ -69,8 +69,15 @@ try {
   await checkLens('experience')
   assert.equal(new URL(page.url()).hash,'#experience')
   await link('certifications').focus()
+  await page.evaluate(()=>{
+    window.keyboardTransition=false
+    new MutationObserver(()=>{window.keyboardTransition=true}).observe(document.documentElement,
+      {attributes:true,attributeFilter:['data-crossing']})
+  })
   await page.keyboard.press('Enter')
   await checkLens('certifications')
+  assert.equal(await page.evaluate(()=>window.keyboardTransition),false,'Keyboard navigation should skip the scene transition')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'certifications')
   assert.equal(await page.evaluate(()=>window.mapWrites),0,'Lens movement regenerated the refraction map')
   await page.locator('.nav').screenshot({path:out+'light.png'})
   for(const width of [1131,1200,1280,1600,1920]){

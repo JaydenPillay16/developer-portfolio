@@ -4,7 +4,7 @@ import { build } from 'vite'
 // Render the same component tree at build time. Vercel only needs the static dist folder.
 process.env.NODE_ENV = 'production'
 await build({
-  ssr: { noExternal: ['lucide-react', '@icons-pack/react-simple-icons'] },
+  ssr: { noExternal: ['lucide-react'] },
   build: {
     ssr: 'src/horizon/Portfolio.tsx',
     outDir: 'dist-ssr',

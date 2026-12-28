@@ -9,13 +9,13 @@ const fields = [
 ] as const
 
 export function ContactForm() {
-  const {formData,handleChange,handleSubmit,isSending,status,fieldErrors,error} = useDelivery()
+  const {handleChange,handleSubmit,isSending,status,fieldErrors,error} = useDelivery()
   return <form className="p-form" noValidate onSubmit={handleSubmit}>
     {fields.map(([name, label, autoComplete]) => {
       const message = name !== "company" && fieldErrors[name]
       const input = {
         id: "contact-" + name, name, autoComplete, required: name !== "company",
-        value: formData[name], onChange: handleChange, readOnly: isSending,
+        onChange: handleChange, readOnly: isSending,
         "aria-invalid": !!message, "aria-describedby": message ? name + "-error" : undefined,
       }
       return <label key={name} htmlFor={input.id}>

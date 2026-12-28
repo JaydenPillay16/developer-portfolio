@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 // The links remain real hash links. Only a plain same-page click needs a cut.
 export function useSectionTransitions(){
@@ -29,7 +29,7 @@ export function useSectionTransitions(){
           target.focus({preventScroll:true})
         }
       }
-      if(Math.abs(bounds.top-document.querySelector('header')!.offsetHeight)<4){
+      if(!event.detail || Math.abs(bounds.top-document.querySelector('header')!.offsetHeight)<4){
         land()
         return
       }
@@ -62,13 +62,13 @@ export function useSectionTransitions(){
 }
 
 // Match the glass lens to the actual glyph widths, including after font loading.
-export function useLens(header:RefObject<HTMLElement|null>,active:string){
+export function useLens(active:string){
   const lens=useRef<HTMLSpanElement>(null)
+  const align=useRef<()=>void>(undefined)
   useLayoutEffect(()=>{
-    const bar=header.current!
     const marker=lens.current!
-    const item=bar.querySelector<HTMLElement>('nav [aria-current]')!
     const nav=marker.parentElement!
+    const current=()=>nav.querySelector<HTMLElement>('[aria-current]')!
     const links=Array.from(nav.querySelectorAll('a'))
     function start(e:PointerEvent,link:HTMLAnchorElement){
       const bounds=nav.getBoundingClientRect()
@@ -83,8 +83,8 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
       marker.style.width=link.offsetWidth+'px'
       marker.style.translate=left+'px'
     }
-    function align(){
-      if(!press && marker.offsetHeight)place(item)
+    align.current=()=>{
+      if(!press && marker.offsetHeight)place(current())
     }
     function down(e:PointerEvent){
       if(press)return
@@ -115,7 +115,7 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
     function cancel(){
       if(!press)return
       dropped=null
-      reset(item)
+      reset(current())
     }
     function release(e:PointerEvent){
       if(press?.id!==e.pointerId)return
@@ -131,7 +131,7 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
       if(link===undefined || !e.detail || e.target===link)return
       e.preventDefault()
       e.stopPropagation()
-      link?.click()
+      link?.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:e.detail}))
     }
     const listeners=new AbortController()
     const options={signal:listeners.signal}
@@ -144,16 +144,17 @@ export function useLens(header:RefObject<HTMLElement|null>,active:string){
     window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel()},options)
     nav.addEventListener('dragstart',e=>{if(press)e.preventDefault()},options)
     nav.addEventListener('click',select,{...options,capture:true})
-    const size=new ResizeObserver(align)
+    const size=new ResizeObserver(align.current)
     size.observe(nav)
     links.forEach(link=>size.observe(link))
-    align()
     return ()=>{
+      align.current=undefined
       listeners.abort()
       nav.classList.remove('pressed','dragging')
       size.disconnect()
     }
-  },[active,header])
+  },[])
+  useLayoutEffect(()=>align.current?.(),[active])
   return lens
 }
 

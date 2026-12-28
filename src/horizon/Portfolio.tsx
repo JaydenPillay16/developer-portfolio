@@ -8,7 +8,6 @@ import stage from './project-stage.svg?no-inline'
 import voice from './voice.svg?no-inline'
 import records from './records.svg?no-inline'
 import quality from './quality.svg?no-inline'
-import { linkedin } from './delivery'
 import { ContactForm } from './shared'
 import sunset from './afterglow-wide.avif'
 import sunsetSmall from './afterglow-small.avif'
@@ -21,6 +20,7 @@ import './mobile.css'
 
 const cv = "/Jayden-Pillay-CV.pdf"
 const github = "https://github.com/JaydenPillay16"
+const linkedin = "https://www.linkedin.com/in/jayden-pillay-44947a261/"
 const sections = ['Home','About','Projects','Skills','Experience','Education','Certifications','Contact']
 
 function Overpass({onClick}:{onClick?:()=>void}){
@@ -66,7 +66,7 @@ function Navigation(){
   const menu = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   const reflection = useRef<HTMLSpanElement>(null)
-  const lens = useLens(header,active)
+  const lens = useLens(active)
   useSectionTransitions()
   useEffect(()=>{
     const targets = sections.map(name=>document.getElementById(name.toLowerCase())!)
@@ -172,7 +172,7 @@ function Contours(){
 }
 
 function Projects(){
-  const {section,rail,index,select}=useProjectRail(projects.length)
+  const {section,rail,indicator,index,select}=useProjectRail(projects.length)
   function navigate(event:React.KeyboardEvent<HTMLButtonElement>,i:number){
     const last=projects.length-1
     const next=event.key==='ArrowRight' ? (i+1)%projects.length :
@@ -181,16 +181,18 @@ function Projects(){
     if(next<0)return
     event.preventDefault()
     document.getElementById('client-'+next)?.focus({preventScroll:true})
-    select(next)
+    select(next,'instant')
   }
   const gesture=useRef<{x:number,y:number}|null>(null)
   const swipe={
     onPointerDown(event:React.PointerEvent){
-      gesture.current=event.isPrimary && event.pointerType==='touch'
+      if(!event.isPrimary)return
+      gesture.current=event.pointerType==='touch'
         ? {x:event.clientX,y:event.clientY} : null
     },
-    onPointerCancel(){gesture.current=null},
+    onPointerCancel(event:React.PointerEvent){if(event.isPrimary)gesture.current=null},
     onPointerUp(event:React.PointerEvent){
+      if(!event.isPrimary)return
       const start=gesture.current
       gesture.current=null
       if(!start || event.pointerType!=='touch')return
@@ -221,8 +223,9 @@ function Projects(){
             {projects.map(({client},i)=>
               <button key={client} id={'client-'+i} role="tab" aria-selected={i===index}
                 aria-controls={'work-'+i} tabIndex={i===index?0:-1}
-                onClick={()=>select(i)} onKeyDown={e=>navigate(e,i)}>{client}</button>
+                onClick={e=>select(i,e.detail?'auto':'instant')} onKeyDown={e=>navigate(e,i)}>{client}</button>
             )}
+            <span ref={indicator} aria-hidden="true"/>
           </div>
           <div className="project-rail" ref={rail} tabIndex={-1}>
             {projects.map((project,i)=>

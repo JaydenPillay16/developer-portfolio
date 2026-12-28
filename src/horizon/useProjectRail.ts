@@ -3,19 +3,20 @@ import {useCallback, useLayoutEffect, useRef, useState} from 'react'
 export function useProjectRail(count:number){
   const section=useRef<HTMLElement>(null)
   const rail=useRef<HTMLDivElement>(null)
+  const indicator=useRef<HTMLSpanElement>(null)
   const manual=useRef(false)
   const [index,setIndex]=useState(0)
 
-  const select=useCallback((i:number,behavior?:ScrollBehavior)=>{
+  const select=useCallback((i:number,behavior:ScrollBehavior='auto',direct=true)=>{
     const track=rail.current!
-    manual.current=behavior===undefined
-    track.scrollTo({left:(track.scrollWidth-track.clientWidth)*i/(count-1),behavior:behavior??'auto'})
+    manual.current=direct
+    track.scrollTo({left:(track.scrollWidth-track.clientWidth)*i/(count-1),behavior})
   },[count])
 
   useLayoutEffect(()=>{
     const root=section.current!
     const frame=root.querySelector<HTMLElement>('.projects')!
-    const tabs=root.querySelector<HTMLElement>('.clients')!
+    const line=indicator.current!
     const track=rail.current!
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     let step=0,stop=0,visible=false
@@ -31,7 +32,7 @@ export function useProjectRail(count:number){
       clearTimeout(settle)
       stop=next
       // Re-entering from a distant anchor should show a settled slide.
-      select(next,event?'auto':'instant')
+      select(next,event?'auto':'instant',false)
     }
     function measure(){
       const height=frame.offsetHeight
@@ -47,7 +48,7 @@ export function useProjectRail(count:number){
       const offset=track.scrollLeft/(track.scrollWidth-track.clientWidth)
       const progress=Math.max(0,Math.min(1,offset))*(count-1)
       setIndex(Math.round(progress))
-      tabs.style.setProperty('--progress',progress.toString())
+      line.style.transform='translateX('+progress*100+'%)'
       clearTimeout(settle)
       // Only a deliberate horizontal choice can reposition the sticky span.
       // A delayed scroll event from the previous slide must never rewind it.
@@ -93,5 +94,5 @@ export function useProjectRail(count:number){
       track.removeEventListener('scroll',sync)
     }
   },[count,select])
-  return {section,rail,index,select}
+  return {section,rail,indicator,index,select}
 }

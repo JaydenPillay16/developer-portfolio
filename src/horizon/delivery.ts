@@ -1,4 +1,3 @@
-// Uses the same validation, timeout and EmailJS configuration as the main portfolio.
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 
 import {
@@ -7,20 +6,11 @@ import {
   EMAILJS_TEMPLATE_ID,
 } from "../config/contact";
 
-
-type FormData = {
-  name: string;
-  email: string;
-  company: string;
-  message: string;
-};
-
 type ContactField = "name" | "email" | "message";
 type FieldErrors = Partial<Record<ContactField, string>>;
 type DeliveryFailure = "offline" | "rateLimit" | "unconfirmed" | "error";
 type SubmissionStatus = "" | "success" | "validation" | DeliveryFailure;
 
-export const linkedin = "https://www.linkedin.com/in/jayden-pillay-44947a261/";
 const deliveryMessages: Record<DeliveryFailure, string> = {
   offline: "You’re offline. Reconnect and try again.",
   rateLimit: "Too many attempts. Wait a moment before trying again.",
@@ -28,15 +18,7 @@ const deliveryMessages: Record<DeliveryFailure, string> = {
   error: "Your message couldn’t be sent. Try again or contact me on LinkedIn.",
 };
 
-
 export function useDelivery() {
-  const [formData, setFormData] = useState<FormData>({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-  });
-
   const [status, setStatus] = useState<SubmissionStatus>("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isSending, setIsSending] = useState(false);
@@ -46,14 +28,8 @@ export function useDelivery() {
   function handleChange(
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
-    const { name, value } = event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-
-    if (name === "name" || name === "email" || name === "message") {
+    const { name } = event.target;
+    if (fieldErrors[name as ContactField]) {
       setFieldErrors((previous) => ({ ...previous, [name]: undefined }));
     }
 
@@ -67,34 +43,34 @@ export function useDelivery() {
 
     if (sendingRef.current) return;
 
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
     const nextErrors: FieldErrors = {};
-    if (!formData.name.trim()) {
+    if (!name) {
       nextErrors.name = "Please enter your full name.";
     }
 
-    if (!formData.email.trim()) {
+    if (!email) {
       nextErrors.email = "Please enter your email address.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = "Enter a valid email address, such as name@example.com.";
     }
 
-    if (!formData.message.trim()) {
+    if (!message) {
       nextErrors.message = "Please enter a message.";
-    } else if (formData.message.trim().length < 10) {
+    } else if (message.length < 10) {
       nextErrors.message = "Please use at least 10 characters so I can respond helpfully.";
     }
 
     setFieldErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length > 0) {
+    const [firstInvalidField] = Object.keys(nextErrors);
+    if (firstInvalidField) {
       setStatus("validation");
-      const firstInvalidField = (Object.keys(nextErrors) as ContactField[])[0];
-      const inputIds: Record<ContactField, string> = {
-        name: "contact-name",
-        email: "contact-email",
-        message: "contact-message",
-      };
-      document.getElementById(inputIds[firstInvalidField])?.focus();
+      document.getElementById("contact-" + firstInvalidField)?.focus();
       return;
     }
 
@@ -115,10 +91,10 @@ export function useDelivery() {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          from_name: formData.name.trim(),
-          reply_to: formData.email.trim(),
-          company: formData.company.trim() || "Not provided",
-          message: formData.message.trim(),
+          from_name: name,
+          reply_to: email,
+          company: String(data.get("company") ?? "").trim() || "Not provided",
+          message,
         },
         EMAILJS_PUBLIC_KEY,
       );
@@ -130,14 +106,7 @@ export function useDelivery() {
       ]);
 
       setStatus("success");
-      setFieldErrors({});
-
-      setFormData({
-        name: "",
-        email: "",
-        company: "",
-        message: "",
-      });
+      form.reset();
     } catch (error) {
       if (!navigator.onLine) setStatus("offline");
       else if (error === deliveryTimeout) setStatus("unconfirmed");
@@ -151,6 +120,5 @@ export function useDelivery() {
     }
   }
 
-
-  return { formData, handleChange, handleSubmit, isSending, status, fieldErrors, error: deliveryFailure ? deliveryMessages[deliveryFailure] : "" }
+  return { handleChange, handleSubmit, isSending, status, fieldErrors, error: deliveryFailure ? deliveryMessages[deliveryFailure] : "" }
 }

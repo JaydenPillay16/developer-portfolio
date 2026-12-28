@@ -9,7 +9,8 @@ function rimMap(width:number,height:number){
   const w=Math.round(h*width/height)
   canvas.width=w
   canvas.height=h
-  const ctx=canvas.getContext('2d')
+  // The map is encoded immediately. Keep the pixels on the CPU for readback.
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
   if(!ctx)return
   const pixels=ctx.createImageData(w,h)
   const radius=h/2

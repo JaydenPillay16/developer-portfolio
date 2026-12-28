@@ -41,51 +41,50 @@ export function Timeline(){
     const track=items.querySelector<HTMLElement>('.track')!
     const fill=track.firstElementChild as HTMLElement
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-    let frame=0,visible=false
+    let frame=0,previous=-1
     let stops:number[]=[]
     function measure(){
-      const start=pins[0].getBoundingClientRect().top
-      stops=pins.map(pin=>pin.getBoundingClientRect().top-start)
+      const positions=pins.map(pin=>pin.getBoundingClientRect().top)
+      stops=positions.map(top=>top-positions[0])
       track.style.height=stops.at(-1)+'px'
       request()
     }
     function update(){
       frame=0
-      const {height,top}=track.getBoundingClientRect()
-      const distance=innerHeight*.57-top
-      const t=Math.max(0,Math.min(1,distance/Math.max(height,1)))
-      const current=Math.max(0,stops.findLastIndex(stop=>stop<=distance))
-      fill.style.transform='scaleY('+(reduced.matches ? 1 : t)+')'
+      const distance=innerHeight*.57-track.getBoundingClientRect().top
+      const progress=distance/Math.max(stops.at(-1) ?? 0,1)
+      const current=reduced.matches ? pins.length : Math.max(0,stops.findLastIndex(stop=>stop<=distance))
+      fill.style.transform='scaleY('+(reduced.matches ? 1 : Math.max(0,Math.min(1,progress)))+')'
+      if(current===previous)return
+      previous=current
       pins.forEach((pin,i)=>{
-        pin.classList.toggle('lit',reduced.matches||i<=current)
-        pin.classList.toggle('active',visible&&!reduced.matches&&i===current)
+        pin.classList.toggle('lit',i<=current)
+        pin.classList.toggle('active',i===current)
       })
     }
     function request(){if(!frame)frame=requestAnimationFrame(update)}
     const observer=new ResizeObserver(measure)
-    // Measure only near the skyline. ResizeObserver supplies the initial size
-    // after layout, including when following a direct link to Experience.
+    function stop(){
+      observer.disconnect()
+      window.removeEventListener('resize',request)
+      window.removeEventListener('scroll',request)
+      reduced.removeEventListener('change',request)
+      cancelAnimationFrame(frame)
+      frame=0
+      pins[previous]?.classList.remove('active')
+      previous=-1
+    }
     const visibility=new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting
-      if(visible){
+      if(entry.isIntersecting){
         observer.observe(items)
         window.addEventListener('resize',request)
         window.addEventListener('scroll',request,{passive:true})
-      }else{
-        observer.disconnect()
-        window.removeEventListener('resize',request)
-        window.removeEventListener('scroll',request)
-        pins.forEach(pin=>pin.classList.remove('active'))
-      }
+        reduced.addEventListener('change',request)
+      }else stop()
     },{rootMargin:'160px 0px'})
     visibility.observe(items)
-    reduced.addEventListener('change',request)
     return ()=>{
-      window.removeEventListener('scroll',request)
-      window.removeEventListener('resize',request)
-      reduced.removeEventListener('change',request)
-      cancelAnimationFrame(frame)
-      observer.disconnect()
+      stop()
       visibility.disconnect()
     }
   },[])
