@@ -85,9 +85,11 @@ function Navigation(){
     }
     const measure=()=>{
       offsets=targets.map(el=>{
-        // The cloud bank leads into Contact. Mark it active when the form arrives.
-        const start=el.id==='contact' ? el.querySelector('.wrap')! : el
-        return start.getBoundingClientRect().top+scrollY
+        const top=el.getBoundingClientRect().top+scrollY
+        if(el.id!=='contact')return top
+        // Switch within the sky, before the last issuer leaves the viewport.
+        const bank=el.querySelector<HTMLElement>('.wrap')!.offsetTop
+        return top+Math.min(bank/2,innerHeight*.2)
       })
       bottom=document.documentElement.scrollHeight-innerHeight-4
       update()

@@ -41,6 +41,12 @@ try {
   await checkLens('education')
   assert(await page.locator('.qualification').evaluateAll(items=>items.length===2 &&
     items.every(el=>Math.abs(el.getBoundingClientRect().left-el.parentElement.getBoundingClientRect().left)<1)))
+  for(const [position,active] of [[.48,'certifications'],[.07,'contact'],[.48,'certifications']]){
+    await page.locator('#contact').evaluate((el,ratio)=>scrollBy({
+      top:el.getBoundingClientRect().top-innerHeight*ratio,behavior:'instant'
+    }),position)
+    await checkLens(active)
+  }
   await link('home').click()
   await checkLens('home')
   const press=async (id,to)=>{

@@ -23,7 +23,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
-Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline and reappear above Education. At Contact the transparent cloud bank moves across a warm horizon. The peaks keep their natural outlines as the sky fades into the navy behind the form. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
+Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline and reappear above Education. At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
