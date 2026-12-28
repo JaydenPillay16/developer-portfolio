@@ -71,20 +71,26 @@ export function Timeline(){
     }
     function request(){if(!frame)frame=requestAnimationFrame(update)}
     const observer=new ResizeObserver(measure)
-    observer.observe(items)
-    measure()
+    // Measure only near the skyline. ResizeObserver supplies the initial size
+    // after layout, including when following a direct link to Experience.
     const visibility=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting
-      if(entry.isIntersecting)window.addEventListener('scroll',request,{passive:true})
-      else window.removeEventListener('scroll',request)
-      request()
-    })
+      if(visible){
+        observer.observe(items)
+        window.addEventListener('resize',request)
+        window.addEventListener('scroll',request,{passive:true})
+      }else{
+        observer.disconnect()
+        window.removeEventListener('resize',request)
+        window.removeEventListener('scroll',request)
+        pins.forEach(pin=>pin.classList.remove('active'))
+      }
+    },{rootMargin:'160px 0px'})
     visibility.observe(items)
-    window.addEventListener('resize',measure)
     reduced.addEventListener('change',request)
     return ()=>{
       window.removeEventListener('scroll',request)
-      window.removeEventListener('resize',measure)
+      window.removeEventListener('resize',request)
       reduced.removeEventListener('change',request)
       cancelAnimationFrame(frame)
       observer.disconnect()
@@ -93,8 +99,8 @@ export function Timeline(){
   },[])
   return <section id="experience" aria-labelledby="career">
     <picture className="city" aria-hidden="true">
-      <source media="(max-width: 800px)" srcSet={citySmall}/>
-      <img src={city} alt="" loading="lazy" decoding="async"/>
+      <source media="(max-width: 800px)" srcSet={citySmall} width="1250" height="626"/>
+      <img src={city} width="1680" height="840" alt="" loading="lazy" decoding="async"/>
     </picture>
     <div className="wrap split history">
       <div className="employer">

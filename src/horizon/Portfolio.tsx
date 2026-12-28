@@ -68,6 +68,7 @@ function Navigation(){
     let previous=''
     let offsets:number[]=[],bottom=0
     const update = ()=>{
+      if(!offsets.length)return
       const y=scrollY
       const threshold=y+innerHeight*.35
       const current = offsets.findLastIndex(top=>top <= threshold)
@@ -84,7 +85,6 @@ function Navigation(){
     }
     const observer=new ResizeObserver(measure)
     targets.forEach(el=>observer.observe(el))
-    measure()
     addEventListener('scroll',update,{passive:true})
     addEventListener('resize',measure)
     return ()=>{observer.disconnect();removeEventListener('scroll',update);removeEventListener('resize',measure)}

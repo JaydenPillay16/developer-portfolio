@@ -77,16 +77,16 @@ The production build renders the portfolio to HTML and embeds its stylesheet. Vi
 
 ## Lighthouse
 
-Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at commit `d91f02c` on 27 December 2026. These are lab results from Chromium 161 using the default mobile and desktop presets.
+Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at commit `5ed6f0b` on 27 December 2026 (UTC). These are lab results from Chromium 161 using the default mobile and desktop presets.
 
 | Profile | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
-| Mobile, median of three runs | 81 | 100 | 100 | 100 |
-| Desktop, one run | 100 | 100 | 100 | 100 |
+| Mobile, median of three runs | 79 | 100 | 100 | 100 |
+| Desktop, one run | 93 | 100 | 100 | 100 |
 
-Mobile Performance scored 70, 81 and 81. Median Largest Contentful Paint was 1.9 seconds, Total Blocking Time was 770 ms and Cumulative Layout Shift was zero. Reducing layout and main-thread work during startup remains the priority. A separate Edge 159 check scored 70 on mobile and 75 on desktop for Performance, with 100 in the other three categories. Results vary by browser, hardware and network.
+Mobile Performance scored 79, 79 and 78. Median Largest Contentful Paint was 1.8 seconds, Total Blocking Time was 930 ms and Cumulative Layout Shift was zero. Lighthouse reported a slower test CPU than expected on mobile. Scores vary by browser, hardware and network.
 
-The page preloads the distant cloud bank and ridge for the current screen size. The project diagram reserves space in HTML and draws its contours when the visitor approaches Projects.
+The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project diagram and skyline reserve space in HTML. The page waits until their sections approach the viewport to draw the contours and measure the Experience timeline.
 
 To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
 
