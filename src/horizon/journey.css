@@ -308,11 +308,21 @@ footer.wrap {color:var(--color-paper)}
   }
   .cloud::before {animation-name:cloud-rise}
   .cloud::after {animation-name:pass-through}
-  .opening {view-timeline:--opening;view-timeline-inset:0}
+  /* The sticky sky and the copy share the section's untransformed bounds.
+     Stop the zoom before reading starts, then let the sky drift overhead. */
+  .opening {timeline-scope:--dawn}
+  #about {view-timeline:--dawn;view-timeline-inset:0}
   .about-scene::before {
-    animation:backlight linear both;
-    animation-timeline:--opening;
-    animation-range:contain 0% exit 60%;
+    transform-origin:left 54%;
+    animation:dawn-in cubic-bezier(.38,.04,.24,1) both,backlight linear both;
+    animation-timeline:--dawn;
+    animation-range:cover 0px cover 94svh,cover;
+  }
+  .statement {
+    transform-origin:left top;
+    animation:story-in cubic-bezier(.34,.04,.18,1) both;
+    animation-timeline:view(block 0);
+    animation-range:cover 0px cover 52svh;
   }
   .projection {
     animation:project-rise linear both;
@@ -351,8 +361,11 @@ footer.wrap {color:var(--color-paper)}
   }
   @media(max-width:800px) {
     .cloud::after {animation-name:near-mist}
-    .about-scene {view-timeline:--mobile-dawn;view-timeline-inset:0}
-    .about-scene::before {animation-timeline:--mobile-dawn;animation-range:cover}
+    .about-scene::before {
+      width:120%;
+      animation-range:cover 0px cover 63svh,cover 0px cover 125svh;
+    }
+    .statement {transform-origin:center top}
     .city {view-timeline:--mobile-city;view-timeline-inset:0}
     .city img {animation-timeline:--mobile-city}
   }
@@ -362,7 +375,12 @@ footer.wrap {color:var(--color-paper)}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}
 @keyframes near-mist {to {transform:translate(6%,-26%)}}
-@keyframes backlight {from {transform:translateY(6%)} to {transform:translateY(-6%)}}
+@keyframes dawn-in {from {scale:.62;opacity:.32} to {scale:1;opacity:1}}
+@media(max-width:800px) {
+  @keyframes dawn-in {from {scale:.84;opacity:.4} to {scale:1;opacity:1}}
+}
+@keyframes backlight {from {translate:0 6%} to {translate:0 -6%}}
+@keyframes story-in {from {transform:translateY(24px) scale(.8)} to {transform:none}}
 @keyframes drift {from {transform:translateY(10%)} to {transform:translateY(-12%)}}
 @keyframes project-rise {from {transform:translateY(14%) scale(.85);opacity:0} to {transform:none;opacity:1}}
 @keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
@@ -382,16 +400,25 @@ footer.wrap {color:var(--color-paper)}
     animation:draw-rule linear both;
     animation-timeline:scroll(root);
   }
-  .statement h2,.atlas h2,.employer h2,#education h2,.certs h2,#contact h2 {
+  .atlas h2,#education h2,.certs h2,#contact h2 {
     animation:uncover var(--ease-out) both;
     animation-timeline:view();
     animation-range:entry 0% cover 29%;
   }
-  .statement p,.study,.milestone,#contact .social {
+  .statement p,.study,#contact .social {
     animation:arrive ease-out both;
     animation-timeline:view();
     animation-range:entry 0% cover 23%;
   }
+  /* Keep the pins and their measurement points stationary. Each line rises
+     on its own timeline so long descriptions still finish on short screens. */
+  .employer h2,.employer img,.milestone>* {
+    animation:career-rise cubic-bezier(.2,.6,.22,1) both;
+    animation-timeline:view(block 0);
+    animation-range:cover 0% cover 23%;
+  }
+  .milestone .period {animation-range-end:cover 17%}
+  .employer img,.milestone ul {animation-range-end:cover 27%}
   .projects {view-timeline:--work;view-timeline-inset:0}
   .projects>.wrap {
     animation:takeover ease-out both;
@@ -421,6 +448,11 @@ footer.wrap {color:var(--color-paper)}
  }
 }
 @keyframes draw-rule {from {transform:scaleX(0)}}
+@keyframes career-rise {
+  from {opacity:0;transform:translateY(clamp(24px,5svh,54px))}
+  70% {opacity:1}
+  to {opacity:1;transform:none}
+}
 @keyframes uncover {
   from {opacity:.74;transform:translateY(25px)}
   to {opacity:1;transform:none}

@@ -19,7 +19,8 @@ export function useSectionTransitions(){
       event.preventDefault()
       skip()
       const bounds=target.getBoundingClientRect()
-      const mode=['home','about','education','contact'].includes(target.id) ? 'clouds' : 'panel'
+      const mode=target.id==='about' ? 'dawn' :
+        ['home','education','contact'].includes(target.id) ? 'clouds' : 'panel'
       const land=()=>{
         if(location.hash!==link.hash)history.pushState(null,'',link.hash)
         target.scrollIntoView({behavior:'instant',block:'start'})

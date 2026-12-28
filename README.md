@@ -34,7 +34,7 @@ Each screen size loads five AVIF files for the full journey. The hero preloads t
 | Hero ridge and clouds | 24,438 bytes | 73,380 bytes |
 | All five backgrounds, including the hero | 76,140 bytes | 204,421 bytes |
 
-About uses a single sunrise image with a soft fade into navy. The cloud moves vertically as you scroll. On desktop it retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
+As About enters, the sunrise expands from the left and the introduction scales up to full size. The text settles first while the cloud continues to drift. Choosing About from the navigation gives the same zoom through a short view transition. On desktop the cloud retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
 ## Exploring projects
 
@@ -64,7 +64,7 @@ Tap a client or swipe horizontally across the project illustration or text to ch
 
 The Skills illustration sits beside the heading on phones, leaving room for the technology names and logos below. It uses a single lazy-loaded SVG. The symbol transitions only when the selection changes and stays still with reduced motion enabled.
 
-In Experience, the orange line fills as each role comes into view. Only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
+In Experience, the date and role fade up first, followed by the description and tools. The orange line fills independently and only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
 
 Tap a certification to inspect its original artwork. The viewer opens from the bottom in portrait and places the badge beside its details in landscape. The contact form supports autofill, highlights the first invalid field and keeps a draft if sending fails.
 
