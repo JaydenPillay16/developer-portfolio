@@ -111,27 +111,27 @@ The following sizes compare local production builds against [`ecc801c`](https://
 
 ## Lighthouse
 
-Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at [`c380811`](https://github.com/JaydenPillay16/developer-portfolio/commit/c380811) on 28 December 2026 (UTC). The table shows the median of three runs per profile in Chromium 161 using the default mobile and desktop presets.
+Lighthouse 13.7.0 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at [`6303049`](https://github.com/JaydenPillay16/developer-portfolio/commit/6303049) on 28 December 2026 (UTC). Each score is the median of three runs with the standard mobile or desktop preset in headless Chromium 156.
 
 | Profile | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
-| Mobile | 92 | 100 | 100 | 100 |
-| Desktop | 94 | 100 | 100 | 100 |
+| Mobile | 91 | 100 | 100 | 100 |
+| Desktop | 98 | 100 | 100 | 100 |
 
 | Profile | Performance runs | Median Largest Contentful Paint | Median Total Blocking Time | Median Cumulative Layout Shift |
 |:---|:---|---:|---:|---:|
-| Mobile | 88, 92, 92 | 1.7 s | 340 ms | 0 |
-| Desktop | 94, 87, 100 | 0.5 s | 10 ms | 0.001 |
+| Mobile | 82, 91, 99 | 1.8 s | 340 ms | 0 |
+| Desktop | 98, 85, 100 | 0.5 s | 120 ms | 0.001 |
 
-Accessibility and Best Practices scored 100 in all six runs. One desktop SEO run scored 92 when the request for `robots.txt` timed out. The other five scored 100. The site now serves an explicit [robots.txt](public/robots.txt) with no crawl restrictions. Lab scores vary with device speed and network conditions.
+All six runs scored 100 for accessibility, best practices and SEO. Mobile blocking time varied from 70 to 600 ms. These are lab results. The host CPU benchmark changed substantially between the baseline and the deployed runs, so the file sizes above are a more reliable comparison of the cleanup.
 
 The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project illustrations and skyline reserve space in HTML. The page measures the Experience timeline as it approaches the viewport.
 
 To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
 
 ```bash
-npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --output=html --output-path=./mobile.local.html
-npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output-path=./desktop.local.html
+npx lighthouse@13.7.0 https://www.jayden-pillay.co.za/ --output=html --output-path=./mobile.local.html
+npx lighthouse@13.7.0 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output-path=./desktop.local.html
 ```
 
 The initial audits flagged insufficient contrast while the About text appeared. The reveal now starts with more legible text and retains the original upward motion. The automated accessibility score rose from 96 to 100 on both profiles.
