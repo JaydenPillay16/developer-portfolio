@@ -48,6 +48,8 @@ try{
       return panel.getAttribute('aria-hidden')==='false' &&
         Math.abs(panel.getBoundingClientRect().left-rail.getBoundingClientRect().left)<1
     },i,{timeout:3500})
+    const distance=await page.locator('#projects').evaluate(el=>-el.getBoundingClientRect().top)
+    assert(Math.abs(distance-travel*i/2)<1,'A previous horizontal slide must not rewind the page')
     assert(await page.locator('.projects').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<1))
   }
   const before=await metric()
@@ -128,7 +130,22 @@ try{
   const role=await reveal('.milestone h3',.88)
   assert(role[1]>0 && role[2]>0 && role[2]<1,'The role should fade up as it enters')
   assert.deepEqual(await reveal('.milestone h3',.48),[1,0,1])
+  // Measure each column against its own cell. They share a row on desktop
+  // but cross the viewport at different times on a phone.
+  const school=async (i,y)=>page.locator('.study').nth(i).evaluate(async (cell,fraction)=>{
+    scrollBy({top:cell.getBoundingClientRect().top-innerHeight*fraction,behavior:'instant'})
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const content=cell.querySelector('.qualification')
+    return Math.round(content.getBoundingClientRect().left-cell.getBoundingClientRect().left)
+  },y)
+  for(const [i,direction] of [[0,-1],[1,1]]){
+    const midway=await school(i,.88)
+    assert(midway*direction>4,'Education should enter from opposite sides')
+    assert.equal(await school(i,.54),0)
+    assert.equal(await school(i,.88),midway,'Scrolling up should reverse the slide')
+  }
   await page.emulateMedia({reducedMotion:'reduce'})
+  for(const i of [0,1])assert.equal(await school(i,.88),0)
   await page.waitForFunction(()=>document.querySelector('#projects').offsetHeight===document.querySelector('.projects').offsetHeight)
   assert.deepEqual(await reveal('.milestone h3',.88),[1,0,1])
   assert.deepEqual(await reveal('.statement',.68),[1,0,1])

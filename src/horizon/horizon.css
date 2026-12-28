@@ -321,7 +321,14 @@ footer {font-weight:700}
 /* Daylight and the issuer groups */
 #education {background:linear-gradient(var(--aqua),var(--ice));position:relative;isolation:isolate;padding-block:var(--section-gap);overflow:clip}
 .schools {margin-top:clamp(40px,5.6vw,100px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--columns)}
-.study {display:flex;flex-direction:column;border-top:1px solid var(--light-rule);padding-top:clamp(24px,2.25vw,38px)}
+.study {position:relative;display:grid;padding-top:clamp(24px,2.25vw,38px)}
+.study::before {
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(var(--direction,to right),var(--light-rule) calc(100% - 32px),var(--color-accent) 0);
+  transform-origin:left;
+}
+.study:nth-child(even)::before {--direction:to left;transform-origin:right}
+.qualification {display:flex;flex-direction:column;min-width:0}
 .school-id {display:flex;align-items:center;gap:20px;color:var(--ochre)}
 .school-id span {font-size:14px;font-weight:700;letter-spacing:.055em;font-variant-numeric:tabular-nums}
 .school-id img {width:66px;height:66px}

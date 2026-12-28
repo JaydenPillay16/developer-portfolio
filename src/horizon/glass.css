@@ -199,7 +199,25 @@ nav a[aria-current] {color:white}
   [data-crossing=dawn]::view-transition-new(root) {
     animation:story-open 560ms cubic-bezier(.22,.1,.18,1) both;
   }
+  /* An anchor jump skips the scroll range. Give the incoming qualifications
+     their own snapshots so the glass bar and the sky stay in place. */
+  html[data-crossing=education] {--flight:640ms}
+  [data-crossing=education] .study:first-child .qualification {view-transition-name:degree}
+  [data-crossing=education] .study:last-child .qualification {view-transition-name:certificate}
+  [data-crossing=education]::view-transition-group(degree),
+  [data-crossing=education]::view-transition-group(certificate) {animation:none;z-index:1}
+  [data-crossing=education]::view-transition-old(degree),
+  [data-crossing=education]::view-transition-old(certificate) {display:none}
+  [data-crossing=education]::view-transition {background:var(--aqua)}
+  [data-crossing=education]::view-transition-old(root) {animation:daylight 160ms ease-in reverse both}
+  [data-crossing=education]::view-transition-new(root) {animation:daylight 220ms 90ms ease-out both}
+  [data-crossing=education]::view-transition-new(degree),
+  [data-crossing=education]::view-transition-new(certificate) {
+    animation:school-in 520ms cubic-bezier(.2,.65,.18,1) 120ms both;
+  }
+  [data-crossing=education]::view-transition-new(certificate) {--side:1}
 }
+@keyframes daylight {from {opacity:0} to {opacity:1}}
 @keyframes story-open {
   from {opacity:0;transform:scale(.8)}
   65% {opacity:1}

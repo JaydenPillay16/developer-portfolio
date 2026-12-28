@@ -198,7 +198,7 @@
 #education {
   --crossing:clamp(180px,24vw,420px);
   background:linear-gradient(var(--aqua) calc(var(--crossing) * .55),var(--ice));
-  overflow:visible;
+  overflow:clip visible;
   padding-top:clamp(42px,5vw,98px);
 }
 .daybreak {
@@ -410,7 +410,7 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:view();
     animation-range:entry 0% cover 29%;
   }
-  .statement p,.study,#contact .social {
+  .statement p,#contact .social {
     animation:arrive ease-out both;
     animation-timeline:view();
     animation-range:entry 0% cover 23%;
@@ -424,6 +424,24 @@ footer.wrap {color:var(--color-paper)}
   }
   .milestone .period {animation-range-end:cover 17%}
   .employer img,.milestone ul {animation-range-end:cover 27%}
+  /* Each stationary grid cell owns its timeline. The two timelines coincide
+     on desktop and naturally separate when the qualifications stack. */
+  .study {view-timeline:--school;view-timeline-inset:0}
+  .qualification {
+    animation:school-in cubic-bezier(.27,.44,.2,1) both;
+    animation-timeline:--school;
+    animation-range:cover 0px cover min(42svh,440px);
+  }
+  .study:nth-child(even) .qualification {--side:1}
+  .study::before {
+    animation:draw-rule var(--ease-out) both;
+    animation-timeline:--school;
+    animation-range:cover 0px cover min(32svh,350px);
+  }
+  @media(max-width:800px) {
+    .qualification {animation-range-end:cover 33svh}
+    .study::before {animation-range-end:cover 23svh}
+  }
   #projects {view-timeline:--work;view-timeline-inset:0}
   .projects>.wrap {
     animation:takeover ease-out both;
@@ -448,11 +466,16 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:view();
     animation-range:entry 0% cover 18%;
   }
-  .issuer li:nth-child(even),.study:nth-child(even) {animation-range-end:cover 25%}
+  .issuer li:nth-child(even) {animation-range-end:cover 25%}
   .issuer li:focus-within {animation:none}
  }
 }
 @keyframes draw-rule {from {transform:scaleX(0)}}
+@keyframes school-in {
+  from {opacity:0;transform:translateX(calc(var(--side,-1) * min(64%,30vw)))}
+  60% {opacity:1}
+  to {opacity:1;transform:none}
+}
 @keyframes career-rise {
   from {opacity:0;transform:translateY(clamp(24px,5svh,54px))}
   70% {opacity:1}

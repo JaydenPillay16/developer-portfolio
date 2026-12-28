@@ -3,16 +3,19 @@ import {useCallback, useLayoutEffect, useRef, useState} from 'react'
 export function useProjectRail(count:number){
   const section=useRef<HTMLElement>(null)
   const rail=useRef<HTMLDivElement>(null)
+  const manual=useRef(false)
   const [index,setIndex]=useState(0)
 
-  const select=useCallback((i:number,behavior:ScrollBehavior='auto')=>{
+  const select=useCallback((i:number,behavior?:ScrollBehavior)=>{
     const track=rail.current!
-    track.scrollTo({left:(track.scrollWidth-track.clientWidth)*i/(count-1),behavior})
+    manual.current=behavior===undefined
+    track.scrollTo({left:(track.scrollWidth-track.clientWidth)*i/(count-1),behavior:behavior??'auto'})
   },[count])
 
   useLayoutEffect(()=>{
     const root=section.current!
     const frame=root.querySelector<HTMLElement>('.projects')!
+    const tabs=root.querySelector<HTMLElement>('.clients')!
     const track=rail.current!
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     let step=0,stop=0,visible=false
@@ -25,6 +28,7 @@ export function useProjectRail(count:number){
       const position=-root.getBoundingClientRect().top/step
       const next=Math.max(0,Math.min(count-1,Math.round(position)))
       if(event && stop===next)return
+      clearTimeout(settle)
       stop=next
       // Re-entering from a distant anchor should show a settled slide.
       select(next,event?'auto':'instant')
@@ -37,18 +41,23 @@ export function useProjectRail(count:number){
       root.style.setProperty('--travel',step*(count-1)+'px')
       if(visible)advance()
     }
+    function direct(){manual.current=true}
+    function wheel(event:WheelEvent){if(event.deltaX || event.shiftKey)direct()}
     function sync(){
       const offset=track.scrollLeft/(track.scrollWidth-track.clientWidth)
       const progress=Math.max(0,Math.min(1,offset))*(count-1)
       setIndex(Math.round(progress))
-      frame.style.setProperty('--progress',progress.toString())
+      tabs.style.setProperty('--progress',progress.toString())
       clearTimeout(settle)
-      // A direct swipe or tab choice can skip stops. Align the page only
-      // inside the sticky span, where doing so never moves the frame.
+      // Only a deliberate horizontal choice can reposition the sticky span.
+      // A delayed scroll event from the previous slide must never rewind it.
+      if(!manual.current)return
       settle=window.setTimeout(()=>{
-        if(!step || !visible)return
+        if(!manual.current || !step || !visible)return
         const y=-root.getBoundingClientRect().top
         const next=Math.round(progress)
+        if(Math.abs(progress-next)>.005)return
+        manual.current=false
         if(y< -1 || y>step*(count-1)+1 || next===stop)return
         stop=next
         window.scrollBy({top:stop*step-y,behavior:'instant'})
@@ -66,6 +75,9 @@ export function useProjectRail(count:number){
     visibility.observe(root)
     reduced.addEventListener('change',measure)
     window.addEventListener('resize',measure)
+    track.addEventListener('pointerdown',direct)
+    track.addEventListener('wheel',wheel,{passive:true})
+    track.addEventListener('keydown',direct)
     track.addEventListener('scroll',sync,{passive:true})
     measure()
     return ()=>{
@@ -75,6 +87,9 @@ export function useProjectRail(count:number){
       reduced.removeEventListener('change',measure)
       window.removeEventListener('resize',measure)
       window.removeEventListener('scroll',advance)
+      track.removeEventListener('pointerdown',direct)
+      track.removeEventListener('wheel',wheel)
+      track.removeEventListener('keydown',direct)
       track.removeEventListener('scroll',sync)
     }
   },[count,select])

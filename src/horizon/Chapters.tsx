@@ -121,12 +121,14 @@ export function Education(){
       <h2>Education</h2>
       <div className="schools">{education.map(entry=>
         <div className="study" key={entry.institution}>
-          <div className="school-id">
-            <img src={entry.logo} alt="" width="84" height="84" loading="lazy"/>
-            <div><span>{entry.from} – {entry.to}</span><strong>{entry.institution}</strong></div>
+          <div className="qualification">
+            <div className="school-id">
+              <img src={entry.logo} alt="" width="84" height="84" loading="lazy"/>
+              <div><span>{entry.from} – {entry.to}</span><strong>{entry.institution}</strong></div>
+            </div>
+            <h3>{entry.qualification}</h3>
+            <p><MapPin size={17} aria-hidden/>{entry.location}</p>
           </div>
-          <h3>{entry.qualification}</h3>
-          <p><MapPin size={17} aria-hidden/>{entry.location}</p>
         </div>
       )}</div>
     </div>

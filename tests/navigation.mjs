@@ -37,6 +37,12 @@ try {
     new MutationObserver(()=>window.mapWrites++).observe(el,{attributeFilter:['href']})
   })
   await page.locator('.nav').screenshot({path:out+'desktop.png'})
+  await link('education').click()
+  await checkLens('education')
+  assert(await page.locator('.qualification').evaluateAll(items=>items.length===2 &&
+    items.every(el=>Math.abs(el.getBoundingClientRect().left-el.parentElement.getBoundingClientRect().left)<1)))
+  await link('home').click()
+  await checkLens('home')
   const press=async (id,to)=>{
     await page.mouse.move(...await centre(id))
     await page.mouse.down()

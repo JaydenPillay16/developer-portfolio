@@ -40,7 +40,7 @@ As About enters, the sunrise expands from the left and the introduction scales u
 
 When the gallery fits on screen, scrolling down holds the glass stage in place while the project descriptions slide horizontally from ABSA Group to IRIS to AQD. Scrolling back reverses the sequence. Short screens and reduced motion skip the sticky sequence. The client tabs and native horizontal scrolling work in every layout.
 
-Select a client directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Skills keeps its expandable rows with Enter and Space.
+Select a client directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Only a direct horizontal choice realigns the page with a client, so a previous slide cannot pull you back during a fast vertical scroll. Skills keeps its expandable rows with Enter and Space.
 
 Each project has its own glass illustration. A voice waveform represents ABSA Group, an open folder represents IRIS and a connected set of checks represents AQD. As the section enters the viewport, the illustration rises above a shared base. Changing clients leaves the base in place. The artwork uses four lazy-loaded SVGs and stays still with reduced motion enabled.
 
@@ -90,7 +90,11 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 
 The page follows native scrolling and respects reduced motion preferences. The generated cloud and city scenes are illustrative. The original portrait, CV and credential artwork are local assets.
 
-The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls. Education uses aligned qualification and location rows. A vertical rule separates certification issuers from their badges and becomes horizontal when the layout stacks.
+The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls.
+
+In Education, the university degree enters from the left and the school certificate from the right. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation also brings the two qualifications in from opposite sides. Reduced motion keeps the layout still.
+
+A vertical rule separates certification issuers from their badges and becomes horizontal when the layout stacks.
 
 ## Lighthouse
 
