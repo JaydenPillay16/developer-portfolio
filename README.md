@@ -84,6 +84,7 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 | Technology | How it’s used |
 |:---|:---|
 | [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/) | Component-based interface and application code |
+| [Preact](https://preactjs.com/) | React-compatible runtime for the production browser bundle |
 | [Vite](https://vite.dev/) | Local development and production builds |
 | CSS and SVG | Responsive layout, motion and interactive illustrations |
 | [Lucide React](https://lucide.dev/) and React Icons | Interface and technology icons |
@@ -92,7 +93,7 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 
 The page follows native scrolling and respects reduced motion preferences. The generated cloud and city scenes are illustrative. The original portrait, CV and credential artwork are local assets.
 
-The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls. The site uses two local fonts, Archivo and DM Sans. React Icons supplies the social and programming logos, and Lucide supplies interface icons.
+React renders the portfolio to HTML at build time. The page includes its stylesheet so the first frame can paint before JavaScript runs. In production, [Vite](vite.config.ts) maps React imports in the browser bundle to Preact’s compatibility layer. It connects the interactive controls to the existing HTML. Development still uses React Fast Refresh, so run the browser checks against the production build before publishing.
 
 The Education heading moves with the page while the two qualifications ease a short distance inward from opposite sides. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation lands directly on the heading below the glass bar.
 
@@ -102,12 +103,20 @@ Certification badges turn gently into view and face forward on keyboard focus. A
 
 The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
 
-The following sizes compare local production builds against [`ecc801c`](https://github.com/JaydenPillay16/developer-portfolio/commit/ecc801c). These are uncompressed file sizes. The page includes the inlined CSS. The five scenery images are unchanged.
+These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). The five scenery images and the portrait are unchanged.
 
-| File | Before | After |
+| Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 114,010 bytes | 112,093 bytes |
-| Main JavaScript | 281,537 bytes | 276,081 bytes |
+| HTML with styles | 112,093 bytes | 112,379 bytes |
+| Main JavaScript | 276,081 bytes | 77,937 bytes |
+| Initial fonts | 71,860 bytes | 44,660 bytes |
+
+The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
+
+```bash
+pyftsubset public/fonts/archivo-latin-wght-normal.woff2 --unicodes=U+0020-007E,U+00A0,U+2010-2027 --flavor=woff2 --layout-features='*' --output-file=public/fonts/archivo-core.woff2
+pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U+00A0,U+2010-2027 --flavor=woff2 --layout-features='*' --output-file=public/fonts/dm-sans-core.woff2
+```
 
 ## Lighthouse
 
@@ -169,7 +178,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the sunset reveal and reduced motion.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the sunset reveal and reduced motion.
 
 ## Project structure
 

@@ -1,5 +1,8 @@
 @font-face {font-family: Archivo; src:url('/fonts/archivo-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face {font-family: DM; src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+/* Keep the full Latin faces available for names and messages with accented characters. */
+@font-face {font-family: Archivo; src:url('/fonts/archivo-core.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+2010-2027}
+@font-face {font-family: DM; src:url('/fonts/dm-sans-core.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+2010-2027}
 :root {
   --color-paper:#f9f8f2;
   --color-ink:#081930;

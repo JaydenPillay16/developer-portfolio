@@ -26,6 +26,8 @@ export function useProjectRail(count:number){
     // handles the horizontal motion, including trackpads and touch momentum.
     function advance(event?:Event){
       if(!step || !visible)return
+      // A tab can be selected before the entry or resize observer fires.
+      if(!event && manual.current)return
       const position=-root.getBoundingClientRect().top/step
       const next=Math.max(0,Math.min(count-1,Math.round(position)))
       if(event && stop===next)return
@@ -71,7 +73,10 @@ export function useProjectRail(count:number){
       if(visible){
         window.addEventListener('scroll',advance,{passive:true})
         advance()
-      }else window.removeEventListener('scroll',advance)
+      }else {
+        manual.current=false
+        window.removeEventListener('scroll',advance)
+      }
     })
     visibility.observe(root)
     reduced.addEventListener('change',measure)

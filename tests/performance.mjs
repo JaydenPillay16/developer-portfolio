@@ -33,6 +33,11 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   await page.waitForTimeout(2200)
   const start=sum()
+  const initialScripts=[...assets].filter(([path])=>path.endsWith('.js'))
+  const scriptBytes=initialScripts.reduce((sum,[,bytes])=>sum+bytes,0)
+  assert(scriptBytes>0 && scriptBytes<90000,'Check the production renderer and initial script size')
+  assert.deepEqual([...assets.keys()].filter(path=>path.endsWith('.woff2')).sort(),
+    ['/fonts/archivo-core.woff2','/fonts/dm-sans-core.woff2'])
   const metric=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]))
   const go=async id=>{await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await page.waitForTimeout(350)}
   await go('projects')
@@ -65,7 +70,7 @@ try{
   const measures=await page.evaluate(()=>({videos:document.querySelectorAll('video').length,layout:window.layout,overflow:document.documentElement.scrollWidth>innerWidth}))
   const scenes=[...assets.keys()].filter(path=>path.endsWith('.avif'))
   const sceneryBytes=scenes.reduce((bytes,path)=>bytes+assets.get(path),0)
-  const data={width,start,full:sum(),sceneryBytes,projectScriptMs:Math.round((after.ScriptDuration-before.ScriptDuration)*1000),...measures,errors}
+  const data={width,start,full:sum(),scriptBytes,sceneryBytes,projectScriptMs:Math.round((after.ScriptDuration-before.ScriptDuration)*1000),...measures,errors}
   console.log(JSON.stringify(data))
   results.push({...data,assets:Object.fromEntries(assets)})
   assert(!measures.overflow)
@@ -220,6 +225,11 @@ try{
   assert.equal(await dawnScale(),'none')
   await page.evaluate(()=>scrollTo({top:innerHeight*.3,behavior:'instant'}))
   assert.deepEqual(await depths(),[0,0,0])
+  const accent=await page.evaluate(async()=>{
+    const faces=await document.fonts.load('450 16px DM','é')
+    return faces.some(face=>face.status==='loaded')
+  })
+  assert(accent && assets.has('/fonts/dm-sans-latin-wght-normal.woff2'),'Accented text should load the full Latin face')
   assert(await page.locator('.nav .cv').evaluate(cv=>{
     const bar=cv.closest('.nav').getBoundingClientRect()
     const box=cv.getBoundingClientRect()

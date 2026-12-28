@@ -37,6 +37,17 @@ try {
   await desktop.waitForSelector('.project-scene[data-scene="quality"]')
   await desktop.keyboard.press('Home')
   await desktop.waitForSelector('.project-scene[data-scene="voice"]')
+  // Re-enter and select within the same frame, before the visibility callback.
+  await desktop.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  await desktop.waitForTimeout(200)
+  await cases.first().evaluate(tab=>{
+    tab.closest('#projects').scrollIntoView({behavior:'instant'})
+    tab.focus({preventScroll:true})
+    tab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}))
+  })
+  await desktop.waitForSelector('.project-scene[data-scene="records"]')
+  await desktop.waitForTimeout(200)
+  assert.equal(await cases.nth(1).getAttribute('aria-selected'),'true')
   const cloud=desktop.locator('#skills summary').first()
   await cloud.focus()
   await desktop.keyboard.press('Enter')
