@@ -1,48 +1,23 @@
 .short-label, .place svg {display:none}
-.discipline {display:none}
-
-/* Keep the selector anchored when case studies have different lengths. */
-@media (pointer:coarse) {
-  .case {touch-action:pan-y pinch-zoom}
-}
 @media (max-width:800px) {
   #projects,#skills {scroll-margin-top:-30px}
   #experience {scroll-margin-top:-16px}
   #about .split {min-height:0;padding-bottom:56px}
   .statement {font-size:clamp(16px,4.25vw,18px)}
   .projects {min-height:0;align-content:start;padding:52px 0 48px}
-  .projects h2 {margin-bottom:22px;font-size:clamp(33px,10.4vw,64px)}
-  .work {gap:18px}
-  .clients {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}
-  .clients button,.clients button:last-child {
-    justify-content:center;letter-spacing:-.03em;font-size:clamp(16px,4.8vw,21px);
-    border:0;min-height:48px;
-  }
-  .clients button::before {
-    display:block;inset:auto 0 -1px;transform-origin:center;
-    border-radius:1px;transition-duration:.28s;
-  }
-  .clients button:active {background-color:#ffffff0d}
-  .terrain {height:clamp(105px,37vw,210px);max-height:23svh;margin:0 auto 18px}
-  article .discipline {
-    display:flex;align-items:center;gap:10px;margin:0 0 10px;
-    color:var(--color-accent);font-weight:600;font-size:14px;
-  }
-  .discipline::before {content:"";width:26px;height:1px;background:currentColor}
-  article h3 {font-size:clamp(26px,7.4vw,38px);line-height:1.07}
-  article p {margin:14px 0 20px;font-size:16px;line-height:1.55}
-  article ul {gap:9px 17px}
-  article li {border-bottom:1px solid #ff885599;font-size:14px;font-weight:550}
+  .projects h2 {font-size:clamp(30px,9.9vw,58px);flex:none}
+  .project-scene {margin:0 -5% 0 0;width:min(62%,315px);min-width:0}
+  .projects summary span {font-size:clamp(12px,3.5vw,16px)}
+  .projects article h3 {font-size:clamp(21px,5.5vw,26px)}
   .atlas {display:flex;align-items:center;justify-content:space-between}
   .skill-stack {margin:0 -5% 0 0;width:min(66%,315px)}
-  .skill-list details {scroll-margin-top:10px}
-  .skill-list summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px;padding-block:20px}
-  .skill-list summary:active {color:var(--color-accent)}
-  .skill-list li {gap:8px;font-size:15px}
-  .skill-list li span {width:26px;height:26px}
-  .skill-list li :is(svg,img) {height:24px;width:24px}
-  .skill-list ul {gap:16px 12px;padding:18px 0 26px}
-  .skill-list li:last-child:nth-child(odd) {grid-column:1/-1}
+  .explorer summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px;padding-block:20px}
+  .explorer summary:active {color:var(--color-accent)}
+  .explorer li {gap:8px;font-size:15px}
+  .explorer li span {width:26px;height:26px}
+  .explorer li :is(svg,img) {height:24px;width:24px}
+  .explorer ul {gap:16px 12px;padding:18px 0 26px}
+  .explorer li:last-child:nth-child(odd) {grid-column:1/-1}
   .city,.employer {height:clamp(270px,44svh,450px)}
   .employer {padding-top:38px}
   .history ol {padding-left:8px}
@@ -54,17 +29,15 @@
 }
 @media (min-width:801px) and (max-width:1130px) and (max-height:540px) {
   .projects {padding:30px 0 48px;align-content:start}
-  .projects h2 {font-size:40px;margin-bottom:22px}
-  .clients button {font-size:26px;padding-block:16px}
-  .terrain {max-height:24svh;margin-bottom:12px}
+  .projects h2 {font-size:40px}
   .employer {top:calc(var(--nav) + 22px)}
   .employer h2 {font-size:40px}
   .history {padding-block:36px 120px}
 }
 @media (max-width:365px){
-  .skill-list li {font-size:14px;gap:6px}
-  .skill-list ul {gap:14px 8px}
-  .skill-list li span {width:23px}
+  .explorer li {font-size:14px;gap:6px}
+  .explorer ul {gap:14px 8px}
+  .explorer li span {width:23px}
 }
 
 /* Keep the glass and the controls inside the safe area in both orientations. */

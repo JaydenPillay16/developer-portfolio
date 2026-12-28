@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#9cddff"/><stop offset=".12" stop-color="#468cec"/>
+      <stop offset=".38" stop-color="#225cb4" stop-opacity=".91"/><stop offset=".39" stop-color="#164697" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#0a2862" stop-opacity=".91"/><stop offset="1" stop-color="#5598ec"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".25" y2="1">
+      <stop stop-color="#bceeff"/><stop offset=".065" stop-color="#437bd9"/>
+      <stop offset=".18" stop-color="#0c275c"/><stop offset=".72" stop-color="#3272c9"/>
+      <stop offset=".82" stop-color="#91deff"/><stop offset=".91" stop-color="#16357a"/><stop offset="1" stop-color="#071b42"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#f6ffff"/><stop offset=".42" stop-color="#75bcff"/><stop offset=".78" stop-color="#cdeaff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="amber" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffd797"/><stop offset=".3" stop-color="#ff8131"/><stop offset=".8" stop-color="#ff500c"/><stop offset="1" stop-color="#ffac45"/>
+    </linearGradient>
+    <path id="bubble" d="M-115-89H115Q150-89 150-54V54Q150 89 115 89H-38L-92 127Q-101 132-101 120V89H-115Q-150 89-150 54V-54Q-150-89-115-89Z"/>
+    <path id="audio" d="M-108-4V4m18-24V20m18-59V39m18-62V23m18-33V10m18-42V32M0-57V57m18-98V41m18-63V22m18-37V15m18-47V32m18-49V17m18-21V4" stroke-linecap="round"/>
+  </defs>
+  <g transform="translate(329 166) skewY(-17)">
+    <use href="#bubble" x="-30" y="-22" fill="url(#edge)" stroke="url(#rim)" stroke-width="2"/>
+    <use href="#bubble" x="-24" y="-18" fill="url(#edge)" stroke="#a5dfff"/>
+    <use href="#bubble" x="-18" y="-13" fill="url(#amber)" stroke="#ffebbd" stroke-width="2"/>
+    <use href="#bubble" x="-11" y="-8" fill="url(#edge)" stroke="#ffb565" stroke-width="2"/>
+    <use href="#bubble" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.6"/>
+    <use href="#bubble" transform="scale(.944 .917)" stroke="#bfecff" opacity=".73"/>
+    <use href="#audio" y="4" stroke="#03153a" stroke-width="11" opacity=".55"/>
+    <use href="#audio" stroke="#ff7428" stroke-width="15" opacity=".32"/>
+    <use href="#audio" stroke="url(#amber)" stroke-width="10"/>
+    <use href="#audio" stroke="#fff3cf" stroke-width="5"/>
+  </g>
+</svg>

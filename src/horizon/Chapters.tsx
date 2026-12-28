@@ -1,12 +1,13 @@
 import {useEffect, useRef, useState} from 'react'
 import {Layers, MapPin, Minus, Plus, X, ZoomIn} from 'lucide-react'
 import {experiences, issuers, education, skillGroups} from './record'
+import {useExplorer} from './useExplorer'
 import city from './dusk.avif'
 import citySmall from './dusk-small.avif'
 import stack from './stack.svg'
 
 export function Skills(){
-  const [active,setActive]=useState(0)
+  const {active,row}=useExplorer('skill-groups')
   const group=skillGroups[active]
   return <section id="skills">
     <div className="wrap split">
@@ -17,21 +18,8 @@ export function Skills(){
           <div className="etching" key={group?.id}>{group?.icon ?? <Layers/>}</div>
         </div>
       </div>
-      <div className="skill-list">{skillGroups.map((g,i)=>
-        <details key={g.id} name="skill-groups" open={active===i}
-          onToggle={event=>{
-            const item=event.currentTarget
-            if(!item.open){
-              setActive(current=>current===i ? -1 : current)
-              return
-            }
-            if(i===active)return
-            setActive(i)
-            // A preceding disclosure can collapse above the tapped heading.
-            if(matchMedia('(max-width:800px)').matches &&
-              item.getBoundingClientRect().top<document.querySelector('header')!.offsetHeight)
-              item.scrollIntoView({block:'start',behavior:'instant'})
-          }}>
+      <div className="explorer">{skillGroups.map((g,i)=>
+        <details key={g.id} {...row(i)}>
           <summary>{g.title}{active===i ? <Minus aria-hidden/> : <Plus aria-hidden/>}</summary>
           <p>{g.description}</p>
           <ul>{g.skills.map(skill=><li key={skill.name}><span aria-hidden>{skill.icon}</span>{skill.name}</li>)}</ul>

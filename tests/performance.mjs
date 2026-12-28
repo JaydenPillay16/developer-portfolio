@@ -38,7 +38,8 @@ try{
   await go('projects')
   const before=await metric()
   for(const i of [1,2,0]){
-    await page.locator('.clients button').nth(i).click()
+    await page.locator('#projects summary').nth(i).click()
+    await page.waitForSelector('#projects details:nth-child('+(i+1)+')[open]')
     await page.waitForTimeout(850)
   }
   const after=await metric()

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#9cddff"/><stop offset=".12" stop-color="#468cec"/>
+      <stop offset=".38" stop-color="#225cb4" stop-opacity=".91"/><stop offset=".39" stop-color="#164697" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#0a2862" stop-opacity=".91"/><stop offset="1" stop-color="#5598ec"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".25" y2="1">
+      <stop stop-color="#bceeff"/><stop offset=".065" stop-color="#437bd9"/>
+      <stop offset=".18" stop-color="#0c275c"/><stop offset=".72" stop-color="#3272c9"/>
+      <stop offset=".82" stop-color="#91deff"/><stop offset=".91" stop-color="#16357a"/><stop offset="1" stop-color="#071b42"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#f6ffff"/><stop offset=".42" stop-color="#75bcff"/><stop offset=".78" stop-color="#cdeaff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="amber" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffd797"/><stop offset=".3" stop-color="#ff8131"/><stop offset=".8" stop-color="#ff500c"/><stop offset="1" stop-color="#ffac45"/>
+    </linearGradient>
+    <path id="folder" d="M-145 68V-80Q-145-96-129-96H-50L-24-70H112Q132-70 132-50V68Q132 88 112 88H-125Q-145 88-145 68Z"/>
+    <path id="page" d="M-113 55V-119Q-113-133-99-133H63L102-94V55Z"/>
+    <path id="front" d="M-130 87Q-145 87-142 69L-123-38Q-121-54-104-54H142Q160-54 157-36L137 70Q134 87 118 87Z"/>
+  </defs>
+  <g transform="translate(321 186) skewY(-16)" stroke-width="2">
+    <use href="#folder" x="-15" y="-13" fill="url(#edge)" stroke="url(#rim)"/>
+    <use href="#folder" x="-8" y="-6" fill="url(#glass)" stroke="url(#rim)"/>
+    <use href="#folder" fill="url(#amber)" stroke="#ffe6b2"/>
+    <use href="#page" x="-5" y="-4" fill="#3878c1" stroke="#acdeff"/>
+    <use href="#page" fill="url(#glass)" stroke="url(#rim)"/>
+    <path d="M63-133V-104Q63-94 73-94H102Z" fill="#92ceff" stroke="#dcfcff"/>
+    <path d="M-90-107H-10M-90-86H46" stroke="#d5f5ff" stroke-width="7" stroke-linecap="round"/>
+    <use href="#front" x="-6" y="-5" fill="url(#edge)" stroke="#fcffff"/>
+    <use href="#front" fill="url(#glass)" stroke="url(#rim)"/>
+    <use href="#front" transform="translate(0 1) scale(.94 .88)" stroke="url(#rim)" stroke-width="1"/>
+    <g transform="translate(8 16) skewX(-10)">
+      <rect x="-51" y="-18" width="102" height="36" rx="9" fill="#051942" stroke="url(#rim)"/>
+      <rect x="-44" y="-12" width="88" height="24" rx="6" fill="url(#amber)" stroke="#ffdf99"/>
+      <path d="M-27 0H27" stroke="#fff4d1" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

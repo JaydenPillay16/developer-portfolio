@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#9cddff"/><stop offset=".12" stop-color="#468cec"/>
+      <stop offset=".38" stop-color="#225cb4" stop-opacity=".91"/><stop offset=".39" stop-color="#164697" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#0a2862" stop-opacity=".91"/><stop offset="1" stop-color="#5598ec"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".25" y2="1">
+      <stop stop-color="#bceeff"/><stop offset=".065" stop-color="#437bd9"/>
+      <stop offset=".18" stop-color="#0c275c"/><stop offset=".72" stop-color="#3272c9"/>
+      <stop offset=".82" stop-color="#91deff"/><stop offset=".91" stop-color="#16357a"/><stop offset="1" stop-color="#071b42"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#f6ffff"/><stop offset=".42" stop-color="#75bcff"/><stop offset=".78" stop-color="#cdeaff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="amber" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffd797"/><stop offset=".3" stop-color="#ff8131"/><stop offset=".8" stop-color="#ff500c"/><stop offset="1" stop-color="#ffac45"/>
+    </linearGradient>
+    <g id="tile" stroke="url(#rim)" stroke-width="2.1">
+      <rect x="-80" y="-78" width="132" height="132" rx="26" fill="url(#edge)"/>
+      <rect x="-74" y="-73" width="132" height="132" rx="26" fill="url(#amber)" stroke="#fff2c4"/>
+      <rect x="-70" y="-70" width="132" height="132" rx="26" fill="url(#edge)"/>
+      <rect x="-64" y="-65" width="132" height="132" rx="26" fill="url(#glass)"/>
+      <rect x="-57" y="-58" width="118" height="118" rx="21" stroke-width="1"/>
+    </g>
+    <path id="route" d="M-117 24V-12Q-117-37-92-37H-32M117-45V-18Q117 7 92 7H48"/>
+  </defs>
+  <g transform="translate(320 176) skewY(-15)" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#route" stroke="#ff690f" stroke-width="15"/>
+    <use href="#route" stroke="#fff1ac" stroke-width="5"/>
+    <g transform="translate(-117 57) scale(.68)">
+      <use href="#tile"/>
+      <path d="M-25-20H25M-25 0H25M-25 20H6" stroke="#d6f6ff" stroke-width="9"/>
+    </g>
+    <g transform="translate(117 -60) scale(.68)">
+      <use href="#tile"/>
+      <path d="M-29 1-8 22 31-19" stroke="white" stroke-width="12"/>
+    </g>
+    <g transform="translate(0 -12) scale(1.1)">
+      <use href="#tile"/>
+      <path d="M0-40 38-25Q39 22 0 42Q-39 22-38-25Z" stroke="#ffecc8" stroke-width="2" fill="url(#amber)"/>
+      <path d="M-17-3-5 10 19-14" stroke="white" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

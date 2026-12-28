@@ -27,6 +27,14 @@ try {
   assert.notEqual(cursors[0],cursors[1])
   assert.equal(cursors[1],cursors[3])
   assert.equal(cursors[2],'text')
+  const cases=desktop.locator('#projects summary')
+  await cases.nth(1).focus()
+  await desktop.keyboard.press('Enter')
+  await desktop.waitForSelector('.project-scene[data-scene="records"]')
+  await desktop.keyboard.press('Space')
+  await desktop.waitForSelector('#projects details[open]',{state:'detached'})
+  await cases.first().press('Enter')
+  await desktop.waitForSelector('.project-scene[data-scene="voice"]')
   const cloud=desktop.locator('#skills summary').first()
   await cloud.focus()
   await desktop.keyboard.press('Enter')
@@ -64,6 +72,9 @@ try {
     await page.waitForFunction(()=>location.hash==='#projects'&&!document.documentElement.dataset.crossing)
     assert.equal(await page.locator('.location').textContent(),'Projects')
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    const title=page.locator('#projects h2')
+    assert(await title.evaluate(el=>el.clientHeight<=parseFloat(getComputedStyle(el).lineHeight)+1),'Projects should fit on one line')
+    await page.locator('.project-scene img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
     await shot('projects')
     if([320,390,844].includes(width)){
       const go=async id=>{
@@ -79,18 +90,18 @@ try {
       const groups=['cloud','programming','automation','devops']
       const counts=[5,8,4,5]
       for(const index of [1,2,3,0]){
-        const heading=page.locator('summary').nth(index)
+        const heading=page.locator('#skills summary').nth(index)
         // Keep the tap clear of the fixed header as the previous panel collapses.
         await heading.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
         await heading.tap()
-        await page.waitForFunction(i=>document.querySelectorAll('details')[i].open,index)
+        await page.waitForFunction(i=>document.querySelectorAll('#skills details')[i].open,index)
         await page.waitForTimeout(350)
-        assert.equal(await page.locator('details[open]').count(),1)
-        assert.equal(await page.locator('details[open] li').count(),counts[index])
+        assert.equal(await page.locator('#skills details[open]').count(),1)
+        assert.equal(await page.locator('#skills details[open] li').count(),counts[index])
         assert.equal(await stack.getAttribute('data-group'),groups[index])
         assert.equal(await stack.locator('.etching svg').count(),1)
-        assert(await page.locator('details[open] li').evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)))
+        assert(await page.locator('#skills details[open] li').evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)))
       }
       await go('experience')
       for(let i=0;i<4;i++){
@@ -146,18 +157,30 @@ try {
       await page.locator(width===390?'footer .wordmark':'footer .top').tap()
       await page.waitForFunction(()=>scrollY<2 && !document.documentElement.dataset.crossing)
       await go('projects')
+      for(const [index,scene] of [[1,'records'],[2,'quality'],[0,'voice']]){
+        const project=page.locator('#projects details').nth(index)
+        const heading=project.locator('summary')
+        await heading.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+        await heading.tap({position:{x:32,y:32}})
+        await page.waitForSelector('.project-scene[data-scene="'+scene+'"]')
+        assert.equal(await page.locator('#projects details[open]').count(),1)
+        assert.equal(await project.locator('li span > *').count(),index===0?6:4)
+        assert(await project.locator('li').evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)))
+        assert(await project.evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('header').getBoundingClientRect().bottom-1))
+      }
       const cdp=await page.context().newCDPSession(page)
-      await page.locator('.terrain').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+      await page.locator('.project-scene').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
       const swipe=async (a,b)=>{
-        const rect=await page.locator('.terrain').boundingBox()
+        const rect=await page.locator('.project-scene').boundingBox()
         const y=Math.min(height-12,rect.y+rect.height/2)
         for(const [type,x] of [['touchStart',rect.x+rect.width*a],['touchMove',rect.x+rect.width*b],['touchEnd',null]])
           await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
       }
       await swipe(.72,.25)
-      await page.waitForSelector('.clients button:nth-child(2)[aria-pressed=true]')
+      await page.waitForSelector('#projects details:nth-child(2)[open]')
       await swipe(.25,.72)
-      await page.waitForSelector('.clients button:first-child[aria-pressed=true]')
+      await page.waitForSelector('#projects details:first-child[open]')
       await cdp.detach()
     }
     console.log(width,'checked')

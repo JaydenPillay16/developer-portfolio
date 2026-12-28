@@ -15,7 +15,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 - **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
 - **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
 - **Experience:** A timeline of my professional work.
-- **Projects:** Selected technical work and systems.
+- **[Projects](https://jayden-pillay.co.za/#projects)** covers my work on ABSA Group’s cloud contact centre, IRIS records management and AQD quality documentation.
 - **Education and certifications:** My academic background and professional development.
 - **Contact:** An EmailJS form and professional links.
 
@@ -26,6 +26,12 @@ The landscape opens on a ridge inspired by the Drakensberg. As you scroll, the m
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
 The ridge and both transparent cloud layers use **29 KB on mobile** and **86 KB on desktop**, down from 48 KB and 130 KB. The site reuses the same cloud files throughout the page. These are rounded image file sizes, excluding the portrait and page code.
+
+## Exploring projects
+
+Open a client row to see what I worked on and the tools I used. Projects and Skills share the same keyboard controls. Tab moves between headings and Enter or Space opens or closes a row.
+
+Each project has its own glass illustration. A voice waveform represents ABSA Group, an open folder represents IRIS and a connected set of checks represents AQD. As the section enters the viewport, the illustration rises above a shared base. Changing clients leaves the base in place. The artwork uses four lazy-loaded SVGs and stays still with reduced motion enabled.
 
 ## Liquid glass navigation
 
@@ -56,7 +62,7 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 <p>
   <img src="docs/screenshots/horizon-phone.jpg" width="24%" alt="Portrait and project links on a phone" />
   <img src="docs/screenshots/horizon-phone-menu.jpg" width="24%" alt="Glass menu with Education selected" />
-  <img src="docs/screenshots/horizon-phone-projects.jpg" width="24%" alt="Mobile case study and project selector" />
+  <img src="docs/screenshots/horizon-phone-projects.jpg" width="24%" alt="ABSA Group project with a glass waveform and the contact centre technology list" />
   <img src="docs/screenshots/horizon-phone-experience.jpg" width="24%" alt="Mobile work history with the Johannesburg skyline" />
 </p>
 
@@ -91,7 +97,7 @@ Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.
 
 Accessibility and Best Practices scored 100 in all six runs. One desktop SEO run scored 92 when the request for `robots.txt` timed out. The other five scored 100. The site now serves an explicit [robots.txt](public/robots.txt) with no crawl restrictions. Lab scores vary with device speed and network conditions.
 
-The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project diagram and skyline reserve space in HTML. The page waits until their sections approach the viewport to draw the contours and measure the Experience timeline.
+The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project illustrations and skyline reserve space in HTML. The page measures the Experience timeline as it approaches the viewport.
 
 To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
 
@@ -134,7 +140,7 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core development dependency installed by `npm ci`. Each starts a local server for the production build and writes its results to the ignored `tests/results.local/` directory.
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
-- `npm run test:mobile` checks navigation, touch gestures, the timeline, certification viewer and contact form. EmailJS responses are simulated.
+- `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
 - `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, duplicate scenery downloads and the correct image sizes. It also measures the movement of all three hero layers and checks that they stop when reduced motion is enabled.
 
 ## Project structure

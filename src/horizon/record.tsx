@@ -12,7 +12,7 @@ import {
   SiCss,
 } from "@icons-pack/react-simple-icons";
 
-import { Cloud, Code2, GitBranch, Workflow } from "lucide-react";
+import { Cloud, Code2, GitBranch, Workflow, Braces, Files } from "lucide-react";
 
 type Skill = {
   name: string;
@@ -262,13 +262,28 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+const technologyIcons = new Map(skillGroups.flatMap(group =>
+  group.skills.map(({name, icon}) => [name, icon] as const)
+))
+technologyIcons.set("JSON", <Braces />)
+technologyIcons.set("Workflow Automation", <Workflow />)
+technologyIcons.set("Enterprise Workflows", <Workflow />)
+technologyIcons.set("Document Management", <Files />)
+
+export function projectIcon(name: string) {
+  const key = name === "SharePoint" ? "SharePoint Online"
+    : name === "Power Automate" ? "Power Automate RPA" : name
+  return technologyIcons.get(key)
+}
+
 export const projects = [
   {
+    illustration: "voice",
     category: "Cloud engineering",
-    title: "Amazon Connect Contact Centre Solution",
+    title: "Amazon Connect contact centre",
     client: "ABSA Group",
     description:
-      "I contribute to contact flows, conversational experiences, and infrastructure configuration for ABSA Group’s cloud contact centre.",
+      "I build call flows in Amazon Connect, use Amazon Lex to understand what callers need and help configure the infrastructure behind ABSA’s contact centre.",
     technologies: [
       "Amazon Connect",
       "Amazon Lex",
@@ -280,11 +295,12 @@ export const projects = [
     featured: true,
   },
   {
+    illustration: "records",
     category: "Enterprise software",
-    title: "Internal Document & Records Management System",
+    title: "Internal document and records management",
     client: "IRIS",
     description:
-      "I supported the organisation of business records and the digital document workflows used to manage them.",
+      "I helped organise business records in SharePoint and supported the workflows staff use to manage documents in Microsoft Power Platform.",
     technologies: [
       "SharePoint",
       "Microsoft Power Platform",
@@ -293,11 +309,12 @@ export const projects = [
     ],
   },
   {
+    illustration: "quality",
     category: "Process automation",
-    title: "Automated Quality Documentation",
+    title: "Automated quality documentation",
     client: "AQD",
     description:
-      "I worked on automating quality documentation workflows to reduce manual document handling.",
+      "I used Power Automate and SharePoint to automate parts of the quality documentation process so teams could handle fewer documents by hand.",
     technologies: [
       "Power Automate",
       "SharePoint",

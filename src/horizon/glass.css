@@ -227,8 +227,6 @@ nav a[aria-current] {color:white}
 }
 :is(.issuer button,.close) svg {transition:transform .2s var(--ease-out),color .18s ease}
 .close {border-radius:50%;transition:background-color .18s ease}
-.clients button:focus-visible {outline-offset:4px}
-.clients button[aria-pressed=true] {cursor:default}
 .p-form label:focus-within span {color:var(--color-accent)}
 .p-form input:focus,.p-form textarea:focus {border-color:var(--color-accent)}
 .p-form [aria-invalid=true] {border-color:var(--color-error)}
@@ -246,14 +244,12 @@ nav a[aria-current] {color:white}
 @media(hover:hover) and (pointer:fine) {
   .p-form button:enabled:hover::before,.button:hover::before {transform:none}
   .button:hover,.p-form button:enabled:hover,.social a:hover {transform:translateY(-2px)}
-  .clients button:not([aria-pressed=true]):hover::before {transform:scaleX(.2)}
   .issuer button:hover::before {opacity:1}
   .issuer button:hover svg,.close:hover svg {transform:scale(1.14);color:var(--ochre)}
   .close:hover {background:#08193012}
   .toggle:hover {background:#ffffff14}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .terrain g {animation:resolve .25s ease-out}
   @keyframes resolve {from {opacity:.28}to {opacity:1}}
   .button:active,.p-form button:enabled:active,.social a:active,.top:active {transform:translateY(1px) scale(.975)}
 }

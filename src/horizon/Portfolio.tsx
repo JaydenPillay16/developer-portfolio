@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Timeline, Skills, Education, Credentials } from './Chapters'
-import { Check, FileText, MapPin } from 'lucide-react'
+import { useExplorer } from './useExplorer'
+import { Check, FileText, MapPin, Minus, Plus } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
-import { projects } from './record'
+import { projects, projectIcon } from './record'
+import stage from './project-stage.svg?no-inline'
+import voice from './voice.svg?no-inline'
+import records from './records.svg?no-inline'
+import quality from './quality.svg?no-inline'
 import { linkedin } from './delivery'
 import { ContactForm } from './shared'
 import sunset from './afterglow-1680.avif'
@@ -149,50 +154,8 @@ function Hero(){
   </section>
 }
 
-// Sample a profile only when selected, then reuse it on subsequent visits.
-const profiles = new Map<number,string[]>()
-function profile(index:number){
-  const lines=Array.from({length:30},(_,i)=>{
-    const f=i/29
-    let d=''
-    for(let k=0;k<=96;k++){
-      const u=k/96,p=Math.PI*(u-.5)
-      const wave=index===0 ? Math.sin(p*6+3*f)*Math.cos(p*1.7)
-        : index===1 ? 1-2*Math.min(1,Math.abs(u-.48+.16*f)*3)
-        : Math.cos(p*4-f*5)*Math.sin(p*1.7)
-      const y=110+f*145-Math.cos(p)**2*(65+85*wave)
-      d+=(k?'L':'M')+k*7.5+' '+y.toFixed(1)
-    }
-    return d
-  })
-  profiles.set(index,lines)
-  return lines
-}
+const illustrations:Record<string,string>={voice,records,quality}
 
-function Terrain({index}:{index:number}){
-  const drawing=useRef<SVGSVGElement>(null)
-  const [ready,setReady]=useState(false)
-  useEffect(()=>{
-    if(!('IntersectionObserver' in window)){
-      const frame=requestAnimationFrame(()=>setReady(true))
-      return ()=>cancelAnimationFrame(frame)
-    }
-    const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)return
-      observer.disconnect()
-      setReady(true)
-    },{rootMargin:'600px'})
-    observer.observe(drawing.current!)
-    return ()=>observer.disconnect()
-  },[])
-  // Keep the viewBox in the static HTML to reserve space for the paths.
-  const lines=ready ? profiles.get(index)??profile(index) : []
-  return <svg ref={drawing} className="terrain" aria-hidden viewBox="0 -40 720 320" fill="none" stroke="currentColor">
-    <g key={index}>{lines.map((d,i)=><path d={d} key={i} opacity={.43+i*.019}/>)}</g>
-  </svg>
-}
-
-// The last clouds of the opening scene pick up the linework of the project terrain.
 function Contours(){
   return <svg className="contours" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
     {Array.from({length:22},(_,i)=>{
@@ -203,37 +166,53 @@ function Contours(){
 }
 
 function Projects(){
-  const [current,set]=useState(0)
+  const {index,active,row,select}=useExplorer('projects')
   const gesture=useRef<{x:number,y:number}|null>(null)
-  const project=projects[current]
+  const swipe={
+    onPointerDown(event:React.PointerEvent){
+      gesture.current=event.isPrimary && event.pointerType==='touch'
+        ? {x:event.clientX,y:event.clientY} : null
+    },
+    onPointerCancel(){gesture.current=null},
+    onPointerUp(event:React.PointerEvent){
+      const start=gesture.current
+      gesture.current=null
+      if(!start || event.pointerType!=='touch')return
+      const dx=event.clientX-start.x
+      if(Math.abs(dx)<48 || Math.abs(dx)<1.6*Math.abs(event.clientY-start.y))return
+      select({index:(index+(dx<0?1:-1)+projects.length)%projects.length,expanded:true})
+    }
+  }
+  const scene=projects[index].illustration
   return <section id="projects" className="projects">
     <Contours/>
-    <div className="wrap">
-      <h2>Selected projects</h2>
-      <div className="work">
-        <div className="clients" role="group" aria-label="Choose a project">
-          {projects.map((p,i)=><button key={p.client} aria-pressed={current===i} aria-controls="case-study" onClick={()=>set(i)}>{p.client}</button>)}
-        </div>
-        <div className="case" onPointerDown={event=>{
-          gesture.current=event.isPrimary && event.pointerType==='touch'
-            ? {x:event.clientX,y:event.clientY} : null
-        }} onPointerCancel={()=>{gesture.current=null}} onPointerUp={event=>{
-          const start=gesture.current
-          gesture.current=null
-          if(!start || event.pointerType!=='touch')return
-          const dx=event.clientX-start.x
-          if(Math.abs(dx)<48 || Math.abs(dx)<1.6*Math.abs(event.clientY-start.y))return
-          set(prev=>(prev+(dx<0?1:-1)+projects.length)%projects.length)
-        }}>
-          <Terrain index={current}/>
-          <div id="case-study" aria-live="polite"><article key={project.client}>
-            <p className="discipline">{project.category}</p>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <ul>{project.technologies.map(t=><li key={t}>{t}</li>)}</ul>
-          </article></div>
+    <div className="wrap split">
+      <div className="atlas">
+        <h2>Projects</h2>
+        <div className="project-scene" aria-hidden="true" data-scene={scene} {...swipe}>
+          <img width="640" height="460" src={stage} alt="" loading="lazy" decoding="async"/>
+          <div className="projection">
+            {projects.map(({illustration})=>
+              <img key={illustration} width="640" height="460" src={illustrations[illustration]}
+                data-current={illustration===scene} alt="" loading="lazy" decoding="async"/>
+            )}
+          </div>
         </div>
       </div>
+      <div className="explorer">{projects.map((project,i)=>
+        <details key={project.client} {...row(i)}>
+          <summary>
+            {project.client}
+            <span>{project.category}</span>
+            {active===i ? <Minus aria-hidden/> : <Plus aria-hidden/>}
+          </summary>
+          <article {...swipe}>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <ul>{project.technologies.map(t=><li key={t}><span aria-hidden>{projectIcon(t)}</span>{t}</li>)}</ul>
+          </article>
+        </details>
+      )}</div>
     </div>
   </section>
 }

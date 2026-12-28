@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 20 40 0 80 20 40 40Z" stroke="#86bdff" stroke-opacity=".26"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="320" cy="284" rx="320" ry="178" fill="url(#fade)"/></mask>
+    <linearGradient id="metal">
+      <stop stop-color="#80d5ff"/><stop offset=".018" stop-color="#2053ae"/><stop offset=".12" stop-color="#0a2863"/>
+      <stop offset=".25" stop-color="#478ae1"/><stop offset=".28" stop-color="#addbff"/><stop offset=".31" stop-color="#417cc2"/>
+      <stop offset=".49" stop-color="#133b81"/><stop offset=".66" stop-color="#031537"/><stop offset=".84" stop-color="#184093"/>
+      <stop offset=".93" stop-color="#568fd8"/><stop offset=".99" stop-color="#123886"/><stop offset="1" stop-color="#afedff"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#ebffff"/><stop offset=".23" stop-color="#558de3"/>
+      <stop offset=".38" stop-color="#d1fcff"/><stop offset=".64" stop-color="#4d89e1"/><stop offset="1" stop-color="#efffff"/></linearGradient>
+    <radialGradient id="heat">
+      <stop stop-color="#fff6bc"/><stop offset=".22" stop-color="#ffb25e"/><stop offset=".54" stop-color="#ff5a10" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#ff3700" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#328cff" stop-opacity="0"/><stop offset=".75" stop-color="#57a4ff" stop-opacity=".16"/><stop offset="1" stop-color="#ff9650" stop-opacity=".48"/>
+    </linearGradient>
+    <g id="tracks" stroke="#8bcbff" opacity=".55">
+      <path d="M-24 120 154 209 98 237 229 302M0 168 108 222 74 239 208 306M15 320 91 282 199 336 63 404M32 416 167 349 83 307 4 347"/>
+      <path stroke="#ff9552" stroke-width="2" d="M0 147 127 211 78 235 209 301M24 401 147 339 97 314 67 329"/>
+    </g>
+    <g id="deck">
+      <path d="M-209 0a209 76 0 1 0 418 0v18a209 76 0 1 1-418 0Z" fill="url(#metal)" stroke="url(#rim)"/>
+      <ellipse rx="209" ry="76" fill="#09214a" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M-209 5a209 76 0 0 0 418 0" stroke="#d6fcff" opacity=".54"/>
+      <path d="M-209 13a209 76 0 0 0 418 0" stroke="#000e34" opacity=".64"/>
+    </g>
+  </defs>
+  <g mask="url(#field)">
+    <path d="M0 0H640V460H0Z" fill="url(#grid)"/>
+    <use href="#tracks"/><use href="#tracks" transform="translate(640) scale(-1 1)"/>
+  </g>
+  <g transform="translate(320 305)">
+    <ellipse cy="52" rx="207" ry="80" fill="#000c24" opacity=".7"/>
+    <use href="#deck" y="29"/>
+    <ellipse cy="25" rx="190" ry="72" fill="#ff5311" stroke="#ff974a" stroke-width="6"/>
+    <ellipse cy="24" rx="190" ry="72" stroke="#fff3c5" stroke-width="2"/>
+    <use href="#deck"/>
+    <ellipse rx="198" ry="71" fill="#153779" stroke="#7fbfff"/>
+    <ellipse rx="184" ry="66" stroke="#b3e1ff" stroke-dasharray="1 5" stroke-width="6"/>
+    <ellipse rx="167" ry="60" fill="#041639" stroke="url(#rim)" stroke-width="2"/>
+    <ellipse rx="152" ry="54" stroke="#fc8730" stroke-width="2"/>
+    <ellipse rx="129" ry="45" stroke="#ffd098" stroke-dasharray="42 9 2 9"/>
+    <ellipse rx="145" ry="53" fill="url(#heat)"/>
+    <path d="M-100 0 -186-232H186L100 0a100 32 0 0 1-200 0" fill="url(#beam)"/>
+    <ellipse rx="85" ry="20" fill="url(#heat)"/>
+  </g>
+</svg>

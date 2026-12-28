@@ -6,6 +6,6 @@
     cursor:var(--ring),auto;
   }
   dialog,dialog::backdrop {cursor:var(--ring),auto}
-  html :is(a,summary,button:not(:disabled),.clients button[aria-pressed=true]) {cursor:var(--active-ring),pointer}
+  html :is(a,summary,button:not(:disabled)) {cursor:var(--active-ring),pointer}
   input,textarea,[contenteditable] {cursor:text}
 }
