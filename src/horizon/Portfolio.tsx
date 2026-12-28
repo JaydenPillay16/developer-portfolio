@@ -86,8 +86,8 @@ function Navigation(){
     const measure=()=>{
       offsets=targets.map(el=>{
         const top=el.getBoundingClientRect().top+scrollY
-        if(el.id!=='contact')return top
-        // Switch within the sky, before the last issuer leaves the viewport.
+        if(el.id!=='contact' && el.id!=='education')return top
+        // Change chapters as the sky clears the previous section.
         const bank=el.querySelector<HTMLElement>('.wrap')!.offsetTop
         return top+Math.min(bank/2,innerHeight*.2)
       })

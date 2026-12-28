@@ -118,8 +118,7 @@ export function Timeline(){
 export function Education(){
   return <section id="education">
     <div className="daybreak" aria-hidden="true">
-      <div className="mist"/>
-      <div className="billow"/>
+      <div className="daybreak-bank"/>
     </div>
     <div className="wrap">
       <h2>Education</h2>

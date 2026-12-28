@@ -138,6 +138,29 @@ try{
   const role=await reveal('.milestone h3',.88)
   assert(role[1]>0 && role[2]>0 && role[2]<1,'The role should fade up as it enters')
   assert.deepEqual(await reveal('.milestone h3',.48),[1,0,1])
+  // Scrub the skyline in both directions. The bank and light share a
+  // stationary frame so neither should depend on elapsed time.
+  const daybreak=position=>page.locator('.daybreak').evaluate(async (sky,y)=>{
+    scrollBy({top:sky.getBoundingClientRect().top-innerHeight*y,behavior:'instant'})
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const bank=sky.querySelector('.daybreak-bank').getBoundingClientRect()
+    const frame=sky.getBoundingClientRect()
+    return {
+      ratio:bank.width/bank.height,
+      offset:Math.round(bank.top-frame.top),
+      light:Number(getComputedStyle(sky,'::before').opacity),
+      clear:frame.top>=document.querySelector('.history ol').getBoundingClientRect().bottom-1
+    }
+  },position)
+  const night=await daybreak(.76)
+  const morning=await daybreak(.08)
+  assert(night.clear && Math.abs(night.ratio-2)<.01,'The bank should keep its shape and clear the last job')
+  assert(morning.offset<night.offset && morning.light>night.light,'The clouds should rise as the light grows')
+  assert.deepEqual(await daybreak(.76),night)
+  await go('education')
+  assert.equal(await page.locator('header').getAttribute('data-section'),'Education')
+  assert(await page.locator('#education h2').evaluate(title=>
+    title.getBoundingClientRect().top>document.querySelector('header').getBoundingClientRect().bottom))
   // Measure each column against its own cell. They share a row on desktop
   // but cross the viewport at different times on a phone.
   const school=async (i,y)=>page.locator('.study').nth(i).evaluate(async (cell,fraction)=>{
@@ -185,6 +208,7 @@ try{
   await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1)
   assert(Math.abs(1-await aperture())<.01,'The sunset should be fully visible above the footer')
   await page.emulateMedia({reducedMotion:'reduce'})
+  assert.deepEqual(await daybreak(.76),await daybreak(.08))
   assert.equal((await contactBank()).drift,0)
   assert.equal(await aperture(),0)
   assert.deepEqual(await reveal('.issuer button img',.9),[1,0,1])

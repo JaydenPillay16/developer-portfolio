@@ -23,7 +23,9 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
-Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline and reappear above Education. At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
+Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline. Below the last role in Experience, one cloud bank rises across the city lights as the sky brightens behind it. The scene reuses the hero’s transparent AVIF at its original 2:1 proportions. CSS ties both movements to scroll position so they reverse together. Reduced motion and browsers without scroll timelines show a still sunrise.
+
+At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
@@ -92,7 +94,7 @@ The page follows native scrolling and respects reduced motion preferences. The g
 
 The production build renders the portfolio to HTML and embeds its stylesheet. Visitors can read the page while React loads and connects the interactive controls.
 
-In Education, the university degree enters from the left and the school certificate from the right. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation also brings the two qualifications in from opposite sides. Reduced motion keeps the layout still.
+The Education heading moves with the page while the two qualifications ease a short distance inward from opposite sides. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation lands directly on the heading below the glass bar.
 
 Certification badges turn gently into view and face forward on keyboard focus. A vertical line draws down between each issuer and its badges on desktop. The divider runs horizontally on smaller screens.
 

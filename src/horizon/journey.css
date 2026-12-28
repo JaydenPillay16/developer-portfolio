@@ -161,7 +161,6 @@
   pointer-events:none;
   opacity:.19;
 }
-#experience {padding-bottom:clamp(12px,3vw,56px)}
 .city {mask-image:linear-gradient(transparent 5%,black 26% 87%,transparent)}
 .city::before {z-index:1}
 @media(min-width:801px) {
@@ -193,36 +192,52 @@
   pointer-events:none;
 }
 
-/* Two banks at different distances rise across the skyline. The lower
-   gradient always meets the same daylight colour, even with motion disabled. */
+/* Let the last city lights show through the transparent crest. Limit the
+   overlap to the space below the last role, even on short landscape screens. */
 #education {
-  --crossing:clamp(180px,24vw,420px);
-  background:linear-gradient(var(--aqua) calc(var(--crossing) * .55),var(--ice));
+  --crossing:max(34vw,min(55vw,260px));
+  --overlap:min(16vw,22svh,260px);
+  --daylight:calc(var(--crossing) - var(--overlap));
+  --title-offset:calc(var(--crossing) * .87 - var(--overlap));
+  background:linear-gradient(var(--night),var(--aqua) var(--daylight),var(--ice));
   overflow:clip visible;
-  padding-top:clamp(42px,5vw,98px);
+  padding-top:var(--title-offset);
+  scroll-margin-top:calc(44px - var(--title-offset));
 }
 .daybreak {
   position:absolute;
   z-index:-1;
-  inset:calc(var(--crossing) * -.45) 0 auto;
+  inset:calc(-1 * var(--overlap)) 0 auto;
   height:var(--crossing);
   overflow:clip;
-  mask-image:linear-gradient(transparent,black 30% 85%,transparent 98%);
-  background:linear-gradient(transparent,var(--night) 27%,#234573 47%,#82accb 65%,var(--aqua) 95%);
+  background:linear-gradient(transparent 6%,#23467350 29%,#5488c5 49%,#ffcca5 62%,var(--aqua) 94%);
   pointer-events:none;
 }
-.mist,.billow {position:absolute;inset:0 -4% -19%;background:var(--mist-bank) center 17%/cover no-repeat}
-.mist {scale:-1 1}
-.billow {
-  inset:10% -9% -40%;
-  background-position:center 56%;
-  mask-image:linear-gradient(transparent 32%,black 58%);
+.daybreak::before {
+  content:"";
+  position:absolute;
+  /* Keep the glow inside its own edges as it expands beneath the highway. */
+  inset:0 7% 0 -21%;
+  background:radial-gradient(ellipse 50% 49% at 50% 60%,#fff4c9 4%,#ff985b95 40%,transparent 100%);
+  transform-origin:50% 60%;
+}
+.daybreak-bank {
+  position:absolute;
+  width:122%;
+  aspect-ratio:2;
+  left:-18%;
+  top:calc(58% - 33vw);
+  transform-origin:50% 24%;
+  background:var(--mist-bank) center/contain no-repeat;
+  mask-image:linear-gradient(black 92%,transparent);
 }
 .daybreak::after {
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(transparent 39%,var(--aqua) 89%);
+  background:
+    radial-gradient(ellipse 76% 42% at 15% 100%,var(--aqua) 24%,transparent),
+    linear-gradient(transparent 58%,var(--aqua) 98%);
 }
 #education .wrap {position:relative}
 .certs {padding-bottom:clamp(60px,6vw,100px);box-shadow:0 -3px var(--ice)}
@@ -303,8 +318,7 @@ footer.wrap {color:var(--color-paper)}
     opacity:.34;
   }
   #skills::before {background:radial-gradient(ellipse 68% 38% at 76% 18%,#0e3370,transparent)}
-  .mist {background-position:87% top}
-  .billow {inset-inline:-17%}
+  #education {--overlap:min(15vw,80px)}
   .panorama {--view-height:clamp(305px,40svh,410px)}
   .panorama img {object-position:76% center}
 }
@@ -380,12 +394,16 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:--city;
   }
   .daybreak {view-timeline:--daybreak;view-timeline-inset:0}
-  .mist,.billow {
-    animation:cloud-rise linear both;
+  .daybreak::before {
+    animation:first-light linear both;
     animation-timeline:--daybreak;
-    animation-range:entry 0% cover 84%;
+    animation-range:cover 8% cover 70%;
   }
-  .billow {animation-name:pass-through}
+  .daybreak-bank {
+    animation:daybreak-drift linear both;
+    animation-timeline:--daybreak;
+    animation-range:cover 0% cover 100%;
+  }
   #contact {view-timeline:--return;view-timeline-inset:0}
   #contact::before {
     animation:cloud-descent linear both;
@@ -430,6 +448,14 @@ footer.wrap {color:var(--color-paper)}
 }
 @keyframes ridge-drift {to {transform:translateY(22%)}}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
+@keyframes first-light {
+  from {transform:scale(.72);opacity:.4}
+  to {transform:scale(1.16);opacity:1}
+}
+@keyframes daybreak-drift {
+  from {transform:translate(2%,7%)}
+  to {transform:translate(-3%,-1%) scale(1.04)}
+}
 @keyframes cloud-descent {from {transform:translate(-1%,4%)} to {transform:translate(1%,-2%)}}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}
 @keyframes near-mist {to {transform:translate(6%,-26%)}}
@@ -465,7 +491,7 @@ footer.wrap {color:var(--color-paper)}
     animation:draw-rule linear both;
     animation-timeline:scroll(root);
   }
-  .atlas h2,#education h2,.certs h2,#contact h2 {
+  .atlas h2,.certs h2,#contact h2 {
     animation:uncover var(--ease-out) both;
     animation-timeline:view();
     animation-range:entry 0% cover 29%;
@@ -553,8 +579,8 @@ footer.wrap {color:var(--color-paper)}
   to {transform:none}
 }
 @keyframes school-in {
-  from {opacity:0;transform:translateX(calc(var(--side,-1) * min(64%,30vw)))}
-  60% {opacity:1}
+  from {opacity:.25;transform:translateX(calc(var(--side,-1) * min(10vw,84px)))}
+  76% {opacity:1}
   to {opacity:1;transform:none}
 }
 @keyframes career-rise {
