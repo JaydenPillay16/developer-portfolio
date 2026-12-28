@@ -59,24 +59,33 @@
       <path d="M-144 28v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9m8-5v9"/>
     </g>
   </defs>
-  <!-- The traces dissolve into the same navy as the section, at any width. -->
-  <g mask="url(#field)">
-    <path fill="url(#grid)" d="M0 0H640V460H0Z"/>
-    <g opacity=".43">
-      <use xlink:href="#traces"/><use xlink:href="#traces" transform="translate(640) scale(-1 1)"/>
+  <!-- The SVG still renders as a whole without a fragment. Each fragment
+       isolates one plane, sharing the same paths, lighting and download. -->
+  <style>
+    #base:target ~ g:not(.base),
+    #core:target ~ g:not(.core),
+    #cover:target ~ g:not(.cover) { display:none }
+  </style>
+  <g id="base"/><g id="core"/><g id="cover"/>
+  <g class="base">
+    <g mask="url(#field)">
+      <path fill="url(#grid)" d="M0 0H640V460H0Z"/>
+      <g opacity=".43">
+        <use xlink:href="#traces"/><use xlink:href="#traces" transform="translate(640) scale(-1 1)"/>
+      </g>
+      <path stroke="#ff8242" stroke-width="1.7" d="M9 133 134 196 94 216 219 279M115 402 204 357 160 335 237 296M403 290 529 353 587 324 639 350M508 220 562 193 531 177 625 130"/>
     </g>
-    <path stroke="#ff8242" stroke-width="1.7" d="M9 133 134 196 94 216 219 279M115 402 204 357 160 335 237 296M403 290 529 353 587 324 639 350M508 220 562 193 531 177 625 130"/>
+    <ellipse cx="320" cy="337" rx="238" ry="122" fill="url(#shadow)"/>
+    <g transform="translate(320 298)">
+      <use xlink:href="#slab"/>
+      <use xlink:href="#lip" y="15" stroke="#b3dfff" stroke-width="1.5" opacity=".5"/>
+      <use xlink:href="#plate" transform="scale(.77)" fill="#081735" stroke="#6695d0"/>
+      <use xlink:href="#plate" transform="scale(.64)" fill="url(#copper)" stroke="#ffe7b8" stroke-width="2"/>
+      <ellipse rx="195" ry="92" fill="url(#heat)" opacity=".75"/>
+    </g>
+    <use xlink:href="#rails" opacity=".78"/>
   </g>
-  <ellipse cx="320" cy="337" rx="238" ry="122" fill="url(#shadow)"/>
-  <g transform="translate(320 298)">
-    <use xlink:href="#slab"/>
-    <use xlink:href="#lip" y="15" stroke="#b3dfff" stroke-width="1.5" opacity=".5"/>
-    <use xlink:href="#plate" transform="scale(.77)" fill="#081735" stroke="#6695d0"/>
-    <use xlink:href="#plate" transform="scale(.64)" fill="url(#copper)" stroke="#ffe7b8" stroke-width="2"/>
-    <ellipse rx="195" ry="92" fill="url(#heat)" opacity=".75"/>
-  </g>
-  <use xlink:href="#rails" opacity=".78"/>
-  <g transform="translate(320 245)">
+  <g class="core" transform="translate(320 245)">
     <use xlink:href="#slab" opacity=".9"/>
     <use xlink:href="#lip" y="8" stroke="url(#copper)" stroke-width="3"/>
     <use xlink:href="#lip" y="8" stroke="#fff1c6" stroke-width=".8"/>
@@ -90,7 +99,7 @@
       <use xlink:href="#plate" transform="scale(.9)" fill="#ffb461" stroke="#fff4cf"/>
     </g>
   </g>
-  <g transform="translate(320 130)">
+  <g class="cover" transform="translate(320 130)">
     <use xlink:href="#edge" fill="url(#side)" stroke="url(#rim)" opacity=".9"/>
     <use xlink:href="#lip" y="17" stroke="#c7edff" opacity=".67"/>
     <use xlink:href="#plate" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>

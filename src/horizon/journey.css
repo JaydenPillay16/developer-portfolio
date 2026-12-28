@@ -329,6 +329,12 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:view(block 0);
     animation-range:cover 0px cover 52svh;
   }
+  .contours {
+    transform-origin:left center;
+    animation:trace-ridge linear both;
+    animation-timeline:view(block 0);
+    animation-range:entry 0% cover 56%;
+  }
   .projection {
     animation:project-rise linear both;
     animation-timeline:--work;
@@ -340,6 +346,17 @@ footer.wrap {color:var(--color-paper)}
   }
   #skills {view-timeline:--skills}
   #skills::after {animation:drift linear both;animation-timeline:--skills}
+  /* The icon rides the glass plate. All three planes converge on the
+     original illustration before the visitor starts exploring a skill. */
+  .skill-stack {view-timeline:--assembly;view-timeline-inset:0}
+  .skill-stack>* {
+    animation:assemble cubic-bezier(.34,.05,.35,1) both;
+    animation-timeline:--assembly;
+    animation-range:cover 5svh cover min(60svh,570px);
+  }
+  .skill-stack>img:first-child {--offset:30%}
+  .skill-stack>img+img {--offset:11%}
+  .glass-plate {--offset:-9%}
   #experience {view-timeline:--city;view-timeline-inset:0}
   .city img {
     animation:skyline linear both;
@@ -364,6 +381,24 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:--sunset;
     animation-range:entry 0% entry 100%;
   }
+  /* Two soft edges open around the sun. The picture and form keep their
+     original dimensions and the edges clear before the footer arrives. */
+  .panorama::before,.panorama::after {
+    content:"";position:absolute;z-index:1;inset:0 auto 0 -1%;
+    width:55%;pointer-events:none;
+    background:linear-gradient(to right,var(--deep) 61%,transparent);
+    animation:open-sky cubic-bezier(.42,.06,.25,1) both;
+    animation-timeline:--sunset;
+    animation-range:entry 0% entry 82%;
+  }
+  .panorama::after {left:auto;right:-1%;scale:-1 1}
+  footer.wrap {position:relative;border-top-color:transparent;view-timeline:--closing;view-timeline-inset:0}
+  footer.wrap::before {
+    content:"";position:absolute;inset:-1px 0 auto;height:1px;background:#c7deff2b;
+    animation:draw-rule ease-out both;
+    animation-timeline:--closing;
+    animation-range:entry 0% entry 85%;
+  }
   @media(max-width:800px) {
     .cloud::after {animation-name:near-mist}
     .about-scene::before {
@@ -387,6 +422,13 @@ footer.wrap {color:var(--color-paper)}
 @keyframes backlight {from {translate:0 6%} to {translate:0 -6%}}
 @keyframes story-in {from {transform:translateY(24px) scale(.8)} to {transform:none}}
 @keyframes drift {from {transform:translateY(10%)} to {transform:translateY(-12%)}}
+@keyframes trace-ridge {
+  from {opacity:0;transform:scale(.68,.32)}
+  44% {opacity:.56;transform:scale(.92,1)}
+  to {opacity:.32;transform:scale(1.06,.82)}
+}
+@keyframes assemble {from {transform:translateY(var(--offset));opacity:.35} to {transform:none;opacity:1}}
+@keyframes open-sky {from {transform:none} to {transform:translateX(-100%)}}
 @keyframes project-rise {from {transform:translateY(14%) scale(.85);opacity:0} to {transform:none;opacity:1}}
 @keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
 @keyframes skyline {from {transform:translateY(5%)} to {transform:none}}
@@ -467,10 +509,31 @@ footer.wrap {color:var(--color-paper)}
     animation-range:entry 0% cover 18%;
   }
   .issuer li:nth-child(even) {animation-range-end:cover 25%}
+  .issuer button img {
+    animation:badge-turn ease-out both;
+    animation-timeline:view(block 0);
+    animation-range:cover 0px cover 26svh;
+  }
+  .issuer li:nth-child(even) img {--angle:32deg}
+  @media(min-width:1121px) {
+    .issuer ul {view-timeline:--credentials;view-timeline-inset:0}
+    .issuer ul::before {
+      transform-origin:top;
+      animation:draw-divider ease-out both;
+      animation-timeline:--credentials;
+      animation-range:entry 0% entry 100%;
+    }
+  }
   .issuer li:focus-within {animation:none}
+  .issuer li:focus-within img {animation:none}
  }
 }
 @keyframes draw-rule {from {transform:scaleX(0)}}
+@keyframes draw-divider {from {transform:scaleY(0)}}
+@keyframes badge-turn {
+  from {transform:perspective(480px) rotateY(var(--angle,-32deg)) scale(.87)}
+  to {transform:none}
+}
 @keyframes school-in {
   from {opacity:0;transform:translateX(calc(var(--side,-1) * min(64%,30vw)))}
   60% {opacity:1}

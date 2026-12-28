@@ -14,8 +14,12 @@ export function Skills(){
       <div className="atlas">
         <h2>Skills</h2>
         <div className="skill-stack" aria-hidden="true" data-group={group?.id}>
-          <img width="640" height="460" src={stack} alt="" loading="lazy" decoding="async"/>
-          <div className="etching" key={group?.id}>{group?.icon ?? <Layers/>}</div>
+          <img width="640" height="460" src={stack+'#base'} alt="" loading="lazy" decoding="async"/>
+          <img width="640" height="460" src={stack+'#core'} alt="" loading="lazy" decoding="async"/>
+          <div className="glass-plate">
+            <img width="640" height="460" src={stack+'#cover'} alt="" loading="lazy" decoding="async"/>
+            <div className="etching" key={group?.id}>{group?.icon ?? <Layers/>}</div>
+          </div>
         </div>
       </div>
       <div className="explorer">{skillGroups.map((g,i)=>

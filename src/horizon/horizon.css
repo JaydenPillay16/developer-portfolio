@@ -248,6 +248,7 @@ footer {font-weight:700}
   pointer-events:none;
 }
 .skill-stack img {width:100%;height:auto}
+.skill-stack>img+img,.glass-plate {position:absolute;inset:0}
 .etching {
   position:absolute;
   top:28.26%;

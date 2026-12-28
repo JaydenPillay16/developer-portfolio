@@ -23,7 +23,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
-Projects frames the glass illustrations against the ridge. Clouds carry Skills into the Johannesburg skyline, then return at the transitions into Education and Contact. The city lights and the sunset valley move vertically without zooming or adding a haze over the details.
+Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline, then return at the transitions into Education and Contact. At the bottom of the page the sunset opens from the centre and a line extends across the footer. The form fields and buttons stay in place throughout.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
@@ -64,7 +64,7 @@ The mobile menu numbers its eight sections. The page uses plain headings and a t
 
 Tap a client or swipe horizontally across the project illustration or text to change projects. Vertical scrolling and pinch zoom stay available. Each project includes its engineering focus, a description and the technologies used.
 
-The Skills illustration sits beside the heading on phones, leaving room for the technology names and logos below. It uses a single lazy-loaded SVG. The symbol transitions only when the selection changes and stays still with reduced motion enabled.
+The Skills illustration sits beside the heading on phones, leaving room for the technology names and logos below. The base, copper core and glass cover assemble as you scroll. All three layers share one lazy-loaded SVG. The selected category icon moves with the cover.
 
 In Experience, the date and role fade up first, followed by the description and tools. The orange line fills independently and only the current timeline marker pulses. With reduced motion enabled, the full timeline stays visible and still.
 
@@ -94,7 +94,7 @@ The production build renders the portfolio to HTML and embeds its stylesheet. Vi
 
 In Education, the university degree enters from the left and the school certificate from the right. Two fine lines draw toward the centre. On phones the qualifications stack and each reveal follows its own position in the viewport. Choosing Education from the navigation also brings the two qualifications in from opposite sides. Reduced motion keeps the layout still.
 
-A vertical rule separates certification issuers from their badges and becomes horizontal when the layout stacks.
+Certification badges turn gently into view and face forward on keyboard focus. A vertical line draws down between each issuer and its badges on desktop. The divider runs horizontally on smaller screens.
 
 ## Lighthouse
 
@@ -156,7 +156,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the separate About text and sunrise scales mid-scroll, horizontal movement in both directions through Projects, the Experience fade and the reduced motion alternatives.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the sunset reveal and reduced motion.
 
 ## Project structure
 

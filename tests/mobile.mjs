@@ -90,7 +90,7 @@ try {
       await go('about')
       await go('skills')
       const stack=page.locator('.skill-stack')
-      await stack.locator('img').evaluate(img=>img.decode())
+      await stack.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
       assert.equal(await stack.getAttribute('data-group'),'cloud')
       const groups=['cloud','programming','automation','devops']
       const counts=[5,8,4,5]
