@@ -314,7 +314,12 @@ footer.wrap {color:var(--color-paper)}
   #about {view-timeline:--dawn;view-timeline-inset:0}
   .about-scene::before {
     transform-origin:left 54%;
-    animation:dawn-in cubic-bezier(.38,.04,.24,1) both,backlight linear both;
+    /* Keep both durations automatic through CSS minification. An explicit
+       zero duration jumps straight to the last frame on a scroll timeline. */
+    animation-name:dawn-in,backlight;
+    animation-duration:auto;
+    animation-timing-function:cubic-bezier(.38,.04,.24,1),linear;
+    animation-fill-mode:both;
     animation-timeline:--dawn;
     animation-range:cover 0px cover 94svh,cover;
   }

@@ -152,7 +152,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, horizontal movement in both directions through Projects, the Experience fade and the reduced motion alternatives.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the separate About text and sunrise scales mid-scroll, horizontal movement in both directions through Projects, the Experience fade and the reduced motion alternatives.
 
 ## Project structure
 
