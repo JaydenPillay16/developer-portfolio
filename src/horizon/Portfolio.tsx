@@ -10,8 +10,8 @@ import records from './records.svg?no-inline'
 import quality from './quality.svg?no-inline'
 import { linkedin } from './delivery'
 import { ContactForm } from './shared'
-import sunset from './afterglow-1680.avif'
-import sunsetSmall from './afterglow-864.avif'
+import sunset from './afterglow-wide.avif'
+import sunsetSmall from './afterglow-small.avif'
 import { useInitialSection, useLens, useSectionTransitions } from './navigation'
 import { GlassFilter } from './GlassFilter'
 import './horizon.css'
@@ -249,8 +249,8 @@ export default function Portfolio(){
           <ContactForm/>
         </div>
         <picture className="panorama" aria-hidden="true">
-          <source media="(max-width: 800px)" srcSet={sunsetSmall}/>
-          <img src={sunset} width="1680" height="840" loading="lazy" decoding="async" alt=""/>
+          <source media="(max-width: 800px)" srcSet={sunsetSmall} width="960" height="480"/>
+          <img src={sunset} width="1774" height="887" loading="lazy" decoding="async" alt=""/>
         </picture>
       </section>
     </main>

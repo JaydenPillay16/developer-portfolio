@@ -89,13 +89,19 @@
   }
   .stage {min-height:0;height:var(--frame)}
   .sky {height:calc(var(--skyline) + 5vw)}
-  .sky::before {background-size:121% 100%}
+  .sky::before {width:130%;left:-15%;top:50%}
   h1 {top:4%;font-size:18cqw;letter-spacing:-.064em}
   h1 b {transform:scaleX(.695)}
   h1 span+span b {transform:scaleX(.676)}
   .portrait {inset:calc(4% + 15cqw) -6% -5%}
   .portrait img {height:min(121%,145vw)}
-  .cloud {inset:calc(var(--skyline) - var(--frame) * .61) -23% auto;height:calc(var(--frame) * .8)}
+  .cloud {inset:calc(var(--skyline) - var(--frame) * .61) -13% auto;height:calc(var(--frame) * .8)}
+  .cloud::before {
+    inset:50% 0 auto;
+    translate:0 -55%;
+    aspect-ratio:2;
+    mask-image:linear-gradient(black 68%,transparent 98%);
+  }
   .ground {
     display:grid;grid-template-columns:1fr auto;gap:18px 12px;
     padding:0 0 30px;align-items:center;

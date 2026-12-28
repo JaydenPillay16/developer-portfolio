@@ -72,9 +72,8 @@ header :focus-visible,#home :focus-visible,#contact :focus-visible,.projects :fo
 /* A continuous foreground runs in front of the figure */
 #home {position:relative;isolation:isolate;overflow:clip;color:var(--color-paper);background:var(--deep);height:clamp(700px,100svh,1160px)}
 .sky,.cloud,.stage,#home::after,.ground {position:absolute;inset:0;pointer-events:none}
-.sky {inset:-2% -3% 0;background:var(--sky)}
-.sky::before {content:"";position:absolute;inset:0;background:var(--ridge) center bottom/100% 100% no-repeat}
-.cloud {inset:46% -5% -23%}
+.sky {background:linear-gradient(#093477,#1264b5 37%,#36567e 62%,var(--deep) 88%)}
+.cloud {inset:46% -3% -23%}
 #home::after {content:"";background:linear-gradient(0deg,var(--deep),transparent 24%),radial-gradient(ellipse 47% 53% at 0% 87%,var(--shade) 39%,transparent),radial-gradient(ellipse 44% 43% at 100% 94%,var(--shade) 42%,transparent)}
 .stage {container-type:inline-size;top:var(--nav)}
 h1 {font-weight:900;position:absolute;inset:6% 0 auto;display:flex;justify-content:space-between;white-space:nowrap;line-height:1.02;font-size:16.7cqw;letter-spacing:-.071em;text-transform:uppercase;pointer-events:auto}
@@ -142,7 +141,6 @@ footer {font-weight:700}
   #home {height:auto;min-height:0;padding-top:var(--nav)}
   .stage {position:relative;top:auto;height:min(109vw,60svh);min-height:328px}
   .sky {bottom:auto;height:calc(var(--nav) + min(109vw,60svh) + 80px);mask-image:linear-gradient(currentColor 82%,transparent)}
-  .sky::before {background-size:106% 100%}
   h1 {inset:4% 0 auto;font-size:19cqw}
   h1 span {width:53%}
   h1 span+span b {transform:scaleX(.655)}
@@ -191,7 +189,6 @@ footer {font-weight:700}
 .statement p:not(.lead)+p {margin-top:1em}
 .top {display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid;border-radius:32px;font-size:15px}
 .projects {position:relative;isolation:isolate;color:var(--color-paper);background:var(--deep)}
-.projects::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--deep),transparent 40% 55%,var(--deep)),var(--ridge) center 82%/cover;opacity:.19}
 
 /* Projects and Skills share a stage and a list of expandable rows. */
 .projects .atlas {align-self:center}
@@ -256,7 +253,7 @@ footer {font-weight:700}
 /* The skyline stays anchored while the four roles cross it. */
 #experience {display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow:clip;background:var(--night);isolation:isolate;color:var(--color-paper)}
 .city {grid-area:1/1;align-self:start;height:var(--city-height);position:sticky;top:0;z-index:-1;overflow:clip;pointer-events:none}
-.city img {width:100%;height:100%;object-fit:cover;object-position:left center}
+.city img {width:100%;height:100%;object-fit:cover;object-position:left 52%}
 .city::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 27%,var(--twilight) 52%,var(--night));mask-image:linear-gradient(transparent,currentColor 22%)}
 .history {grid-area:1/1;padding-block:clamp(96px,14svh,172px) clamp(116px,22svh,260px)}
 .employer {position:sticky;align-self:start;top:calc(var(--nav) + 8svh)}
@@ -345,7 +342,7 @@ dialog::backdrop {background:var(--twilight);backdrop-filter:blur(4px)}
  .issuer h3 .aws {width:52px;height:40px}
  .issuer h3 img {width:40px;height:40px}
  .issuer button img {width:90px}
- .city img {object-position:12% center}
+ .city img {object-position:6% center}
  .history ol>li {padding-left:32px}
  .school-id {gap:16px}
 }

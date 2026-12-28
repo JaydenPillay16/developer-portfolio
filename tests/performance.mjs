@@ -47,19 +47,34 @@ try{
   await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
   await page.waitForTimeout(1800)
   const measures=await page.evaluate(()=>({videos:document.querySelectorAll('video').length,layout:window.layout,overflow:document.documentElement.scrollWidth>innerWidth}))
-  const data={width,start,full:sum(),projectScriptMs:Math.round((after.ScriptDuration-before.ScriptDuration)*1000),...measures,errors}
+  const scenes=[...assets.keys()].filter(path=>path.endsWith('.avif'))
+  const sceneryBytes=scenes.reduce((bytes,path)=>bytes+assets.get(path),0)
+  const data={width,start,full:sum(),sceneryBytes,projectScriptMs:Math.round((after.ScriptDuration-before.ScriptDuration)*1000),...measures,errors}
   console.log(JSON.stringify(data))
   results.push({...data,assets:Object.fromEntries(assets)})
   assert(!measures.overflow)
   assert.deepEqual(errors,[])
-  // A duplicate responsive download would cancel out much of the AVIF saving.
-  const scenes=[...assets.keys()].filter(path=>path.endsWith('.avif'))
-  for(const name of ['ridge','mist','vapor','dawn','dusk','afterglow']){
+  // Stay inside the previous six-image payload on each profile.
+  assert(sceneryBytes<=(width<=800?76456:207308),'Scenery exceeded its byte budget')
+  assert.equal(scenes.length,5,'The two parallax clouds should share a single download')
+  for(const name of ['ridge','mist','dawn','dusk','afterglow']){
     const files=scenes.filter(path=>path.startsWith('/assets/'+name+'-'))
     assert.equal(files.length,1,name+' must load once')
     if(name==='dawn')assert.equal(files[0].includes('dawn-wide-'),width>800,files[0])
     else assert.equal(/-(small|864)-/.test(files[0]),width<=800,files[0])
   }
+  const landscape=await page.evaluate(()=>{
+    const layer=pseudo=>getComputedStyle(document.querySelector('.cloud'),pseudo).backgroundImage
+    const ridge=getComputedStyle(document.querySelector('.sky'),'::before')
+    return {
+      ridgeRatio:parseFloat(ridge.width)/parseFloat(ridge.height),
+      sharedCloud:layer('::before')===layer('::after') && layer('::before')!=='none',
+      photos:[...document.querySelectorAll('.city img,.panorama img')].map(img=>img.naturalWidth)
+    }
+  })
+  assert(Math.abs(landscape.ridgeRatio-2)<.01,'Avoid stretching the hero ridge')
+  assert(landscape.sharedCloud)
+  assert.deepEqual(landscape.photos,width<=800?[1250,960]:[1774,1774])
   const about=await page.locator('.about-scene').evaluate(el=>{
     const cloud=getComputedStyle(el,'::before')
     return {width:parseFloat(cloud.width),height:parseFloat(cloud.height),overlay:getComputedStyle(el,'::after').content}

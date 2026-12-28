@@ -21,11 +21,18 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 ## From sunrise to sunset
 
-The landscape opens on a ridge inspired by the Drakensberg. As you scroll, the mountains recede, the high clouds rise and the softer foreground mist moves past the portrait. The same layers drift across the Johannesburg skyline into Education. The last frame returns to the valley at sunset.
+The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
+
+Projects frames the glass illustrations against the ridge. Clouds carry Skills into the Johannesburg skyline, then return at the transitions into Education and Contact. The city lights and the sunset valley move vertically without zooming or adding a haze over the details.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
-The ridge and both transparent cloud layers use **29 KB on mobile** and **86 KB on desktop**, down from 48 KB and 130 KB. These are rounded image file sizes, excluding the portrait and page code.
+Each screen size loads five AVIF files for the full journey. The hero preloads the ridge and a single transparent cloud bank. The skyline and sunset load lazily. These are image file sizes, excluding the portrait, illustrations and page code.
+
+| Scenery | Up to 800 px | Above 800 px |
+|:---|---:|---:|
+| Hero ridge and clouds | 24,438 bytes | 73,380 bytes |
+| All five backgrounds, including the hero | 76,140 bytes | 204,421 bytes |
 
 About uses a single sunrise image with a soft fade into navy. The cloud moves vertically as you scroll. On desktop it retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
@@ -143,7 +150,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, duplicate scenery downloads and the correct image sizes. It also measures the movement of all three hero layers and checks that they stop when reduced motion is enabled.
+- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It also measures the movement of all three hero layers and checks that they stop when reduced motion is enabled.
 
 ## Project structure
 

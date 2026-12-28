@@ -70,6 +70,9 @@ try {
     if(small.length)errors.push([width,small])
     await page.locator('nav a[href="#projects"]').tap()
     await page.waitForFunction(()=>location.hash==='#projects'&&!document.documentElement.dataset.crossing)
+    // With reduced motion, native anchor navigation changes the hash before
+    // the scroll listener has updated the header in the next render.
+    await page.locator('header[data-section="Projects"]').waitFor()
     assert.equal(await page.locator('.location').textContent(),'Projects')
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     const title=page.locator('#projects h2')

@@ -88,7 +88,7 @@ export function Timeline(){
   return <section id="experience" aria-labelledby="career">
     <picture className="city" aria-hidden="true">
       <source media="(max-width: 800px)" srcSet={citySmall} width="1250" height="626"/>
-      <img src={city} width="1680" height="840" alt="" loading="lazy" decoding="async"/>
+      <img src={city} width="1774" height="887" alt="" loading="lazy" decoding="async"/>
     </picture>
     <div className="wrap split history">
       <div className="employer">
