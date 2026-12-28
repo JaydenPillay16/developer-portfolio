@@ -155,6 +155,25 @@ try{
   const badge=await reveal('.issuer button img',.9)
   assert(badge[0]<1,'The badge should turn as it enters')
   assert.deepEqual(await reveal('.issuer button img',.45),[1,0,1])
+  const contactBank=()=>page.locator('#contact').evaluate(section=>{
+    const bank=getComputedStyle(section,'::before')
+    return {
+      ratio:parseFloat(bank.width)/parseFloat(bank.height),
+      drift:bank.transform==='none'?0:new DOMMatrixReadOnly(bank.transform).m42,
+      top:section.querySelector('h2').getBoundingClientRect().top,
+      header:document.querySelector('header').getBoundingClientRect().bottom
+    }
+  })
+  await page.locator('#contact').evaluate(el=>scrollBy({
+    top:el.getBoundingClientRect().top-innerHeight*.52,behavior:'instant'
+  }))
+  await page.waitForTimeout(180)
+  const beforeContact=await contactBank()
+  assert(Math.abs(beforeContact.ratio-2)<.01,'The contact clouds should retain their natural proportions')
+  await go('contact')
+  const landed=await contactBank()
+  assert(landed.drift<beforeContact.drift && landed.top>landed.header,'Contact must land clear of the navigation')
+  assert.equal(await page.locator('header').getAttribute('data-section'),'Contact')
   const aperture=()=>page.locator('.panorama').evaluate(el=>{
     const style=getComputedStyle(el,'::before')
     return style.transform==='none'?0:-new DOMMatrixReadOnly(style.transform).m41/parseFloat(style.width)
@@ -166,6 +185,7 @@ try{
   await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1)
   assert(Math.abs(1-await aperture())<.01,'The sunset should be fully visible above the footer')
   await page.emulateMedia({reducedMotion:'reduce'})
+  assert.equal((await contactBank()).drift,0)
   assert.equal(await aperture(),0)
   assert.deepEqual(await reveal('.issuer button img',.9),[1,0,1])
   assert.deepEqual(await reveal('.glass-plate',.72),[1,0,1])

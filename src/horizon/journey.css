@@ -226,25 +226,42 @@
 }
 #education .wrap {position:relative}
 .certs {padding-bottom:clamp(60px,6vw,100px);box-shadow:0 -3px var(--ice)}
-/* Look back over the original valley as the light fades. */
+/* Keep the transparent cloud tops intact. Align the low point of the bank
+   with the warm horizon, independently of the space reserved for the form. */
 #contact {
-  --return-height:clamp(135px,15vw,240px);
+  --return-height:max(30vw,min(48vw,238px));
+  --horizon:calc(var(--return-height) * .59);
   padding-block:calc(var(--return-height) + 14px) 0;
   scroll-margin-top:calc(32px - var(--return-height));
   overflow:clip;
   /* Cover subpixel rounding between the paper and the top of the sky. */
   box-shadow:0 -3px var(--color-paper);
-  background:linear-gradient(var(--color-paper) 4px,#d5e4f0 calc(var(--return-height) * .28),var(--deep) calc(var(--return-height) * .86));
+  background:
+    radial-gradient(circle at 50% var(--horizon),#fffef0 1.14vw,#ffecae 1.27vw,#ffba5755 2.1vw,transparent 8vw),
+    radial-gradient(ellipse 32% calc(var(--return-height) * .47) at 50% var(--horizon),#ffdb86 2%,#ffac5e80 23%,transparent 98%),
+    linear-gradient(var(--color-paper) 4px,#dae9f8 calc(var(--horizon) * .52),#ffab76 var(--horizon),#ff995f calc(var(--return-height) * .72),var(--deep) var(--return-height));
 }
 #contact::before {
   content:"";
   position:absolute;
   z-index:-1;
-  inset:0 -4% auto;
-  height:var(--return-height);
-  background:var(--mist-bank) center 68%/cover no-repeat;
-  mask-image:linear-gradient(transparent 14%,black 48% 56%,transparent 99%);
-  scale:-1 1;
+  width:104%;
+  aspect-ratio:2;
+  left:-2%;
+  top:calc(var(--horizon) - 28.4vw);
+  background:var(--mist-bank) center/contain no-repeat;
+  mask-image:linear-gradient(black 94%,transparent);
+  pointer-events:none;
+}
+#contact::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  height:calc(var(--return-height) * 1.46);
+  background:
+    radial-gradient(ellipse 65% 34% at 50% 78%,var(--deep) 38%,transparent),
+    linear-gradient(transparent 45%,rgb(3 19 40/.35) 54%,var(--deep) 75%);
   pointer-events:none;
 }
 .panorama {
@@ -371,9 +388,9 @@ footer.wrap {color:var(--color-paper)}
   .billow {animation-name:pass-through}
   #contact {view-timeline:--return;view-timeline-inset:0}
   #contact::before {
-    animation:cloud-rise linear both;
+    animation:cloud-descent linear both;
     animation-timeline:--return;
-    animation-range:entry 0% entry 100%;
+    animation-range:entry 0% cover 68%;
   }
   .panorama {view-timeline:--sunset;view-timeline-inset:0}
   .panorama img {
@@ -413,6 +430,7 @@ footer.wrap {color:var(--color-paper)}
 }
 @keyframes ridge-drift {to {transform:translateY(22%)}}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
+@keyframes cloud-descent {from {transform:translate(-1%,4%)} to {transform:translate(1%,-2%)}}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}
 @keyframes near-mist {to {transform:translate(6%,-26%)}}
 @keyframes dawn-in {from {scale:.62;opacity:.32} to {scale:1;opacity:1}}

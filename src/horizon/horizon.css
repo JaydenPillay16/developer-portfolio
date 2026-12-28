@@ -88,6 +88,7 @@ h1 span+span b {transform-origin:right;transform:scaleX(.718);margin-right:.07em
 .intro {max-width:27%;font-size:clamp(17px,1.4vw,22px);font-weight:500;line-height:1.4}
 .intro strong {display:block;max-width:8ch;font:750 clamp(42px,4.4vw,75px)/.94 var(--font-display);letter-spacing:-.065em;margin-bottom:16px}
 .intro p {text-shadow:0 2px 14px var(--shadow);max-width:28ch}
+.intro p span {white-space:nowrap}
 
 .intro .button {margin-top:24px}
 .meta {display:grid;gap:24px;justify-items:end;text-align:right;font-size:clamp(16px,1.3vw,20px);font-weight:650}

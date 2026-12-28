@@ -281,9 +281,9 @@ export const projects = [
     illustration: "voice",
     category: "Cloud engineering",
     title: "Amazon Connect contact centre",
-    client: "ABSA Group",
+    client: "Connect",
     description:
-      "I build call flows in Amazon Connect, use Amazon Lex to understand what callers need and help configure the infrastructure behind ABSA’s contact centre.",
+      "I worked on call flows in Amazon Connect, used Amazon Lex to understand what callers needed and helped configure the cloud infrastructure behind the service.",
     technologies: [
       "Amazon Connect",
       "Amazon Lex",

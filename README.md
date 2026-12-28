@@ -1,6 +1,6 @@
 # Jayden Pillay | Software Engineer
 
-I’m a software engineer at NTT DATA, based in Johannesburg, South Africa. I build and support cloud solutions, enterprise applications, and automation workflows, with experience across AWS, Amazon Connect, Terraform, CI/CD, and Microsoft Power Platform.
+I’m Jayden Pillay, a software engineer at NTT DATA in Johannesburg, South Africa. My work spans business applications, cloud systems and workflow automation.
 
 This repository contains the source for my portfolio, including my experience, projects, skills, education, certifications, and ways to get in touch.
 
@@ -15,7 +15,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 - **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
 - **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
 - **Experience:** A timeline of my professional work.
-- **[Projects](https://jayden-pillay.co.za/#projects)** covers my work on ABSA Group’s cloud contact centre, IRIS records management and AQD quality documentation.
+- **[Projects](https://jayden-pillay.co.za/#projects)** covers Amazon Connect call flows, IRIS records management and AQD quality documentation.
 - **Education and certifications:** My academic background and professional development.
 - **Contact:** An EmailJS form and professional links.
 
@@ -23,7 +23,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
-Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline, then return at the transitions into Education and Contact. At the bottom of the page the sunset opens from the centre and a line extends across the footer. The form fields and buttons stay in place throughout.
+Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline and reappear above Education. At Contact the transparent cloud bank moves across a warm horizon. The peaks keep their natural outlines as the sky fades into the navy behind the form. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
@@ -38,11 +38,11 @@ As About enters, the sunrise expands from the left and the introduction scales u
 
 ## Exploring projects
 
-When the gallery fits on screen, scrolling down holds the glass stage in place while the project descriptions slide horizontally from ABSA Group to IRIS to AQD. Scrolling back reverses the sequence. Short screens and reduced motion skip the sticky sequence. The client tabs and native horizontal scrolling work in every layout.
+When the gallery fits on screen, scrolling down holds the glass stage in place while the project descriptions slide horizontally from Connect to IRIS to AQD. Scrolling back reverses the sequence. Short screens and reduced motion skip the sticky sequence. The project tabs and native horizontal scrolling work in every layout.
 
-Select a client directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Only a direct horizontal choice realigns the page with a client, so a previous slide cannot pull you back during a fast vertical scroll. Skills keeps its expandable rows with Enter and Space.
+Select a project directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Only a direct horizontal choice realigns the page with a project, so a previous slide cannot pull you back during a fast vertical scroll. Skills keeps its expandable rows with Enter and Space.
 
-Each project has its own glass illustration. A voice waveform represents ABSA Group, an open folder represents IRIS and a connected set of checks represents AQD. As the section enters the viewport, the illustration rises above a shared base. Changing clients leaves the base in place. The artwork uses four lazy-loaded SVGs and stays still with reduced motion enabled.
+Each project has its own glass illustration. A voice waveform represents Connect, an open folder represents IRIS and a connected set of checks represents AQD. As the section enters the viewport, the illustration rises above a shared base. Changing projects leaves the base in place. The artwork uses four lazy-loaded SVGs and stays still with reduced motion enabled.
 
 ## Liquid glass navigation
 
@@ -62,7 +62,7 @@ The glass navigation shows the current section, keeps the CV within reach and re
 
 The mobile menu numbers its eight sections. The page uses plain headings and a thin progress line. On desktop, a single circular cursor tightens and turns orange over controls. Text fields retain the standard text cursor.
 
-Tap a client or swipe horizontally across the project illustration or text to change projects. Vertical scrolling and pinch zoom stay available. Each project includes its engineering focus, a description and the technologies used.
+Tap a project tab or swipe horizontally across the illustration or text to change projects. Vertical scrolling and pinch zoom stay available. Each project includes its engineering focus, a description and the technologies used.
 
 The Skills illustration sits beside the heading on phones, leaving room for the technology names and logos below. The base, copper core and glass cover assemble as you scroll. All three layers share one lazy-loaded SVG. The selected category icon moves with the cover.
 
@@ -73,7 +73,7 @@ Tap a certification to inspect its original artwork. The viewer opens from the b
 <p>
   <img src="docs/screenshots/horizon-phone.jpg" width="24%" alt="Portrait and project links on a phone" />
   <img src="docs/screenshots/horizon-phone-menu.jpg" width="24%" alt="Glass menu with Education selected" />
-  <img src="docs/screenshots/horizon-phone-projects.jpg" width="24%" alt="ABSA Group project with a glass waveform and the contact centre technology list" />
+  <img src="docs/screenshots/horizon-phone-projects.jpg" width="24%" alt="Amazon Connect project with a glass waveform and the contact centre technology list" />
   <img src="docs/screenshots/horizon-phone-experience.jpg" width="24%" alt="Mobile work history with the Johannesburg skyline" />
 </p>
 

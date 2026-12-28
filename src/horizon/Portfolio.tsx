@@ -84,7 +84,11 @@ function Navigation(){
       }
     }
     const measure=()=>{
-      offsets=targets.map(el=>el.getBoundingClientRect().top+scrollY)
+      offsets=targets.map(el=>{
+        // The cloud bank leads into Contact. Mark it active when the form arrives.
+        const start=el.id==='contact' ? el.querySelector('.wrap')! : el
+        return start.getBoundingClientRect().top+scrollY
+      })
       bottom=document.documentElement.scrollHeight-innerHeight-4
       update()
     }
@@ -143,7 +147,7 @@ function Hero(){
     <div className="cloud" aria-hidden="true"/>
     <div className="wrap ground">
       <div className="intro">
-        <p><strong>Software Engineer</strong> I build cloud systems and automate workflows at NTT DATA.</p>
+        <p><strong>Software Engineer</strong> Cloud systems and automation <span>at NTT DATA.</span></p>
         <a href="#projects" className="button">View projects</a>
       </div>
       <div className="meta">
@@ -211,7 +215,7 @@ function Projects(){
           </div>
         </div>
         <div className="explorer" style={{'--clients':projects.length} as React.CSSProperties}>
-          <div className="clients" role="tablist" aria-label="Projects by client">
+          <div className="clients" role="tablist" aria-label="Featured projects">
             {projects.map(({client},i)=>
               <button key={client} id={'client-'+i} role="tab" aria-selected={i===index}
                 aria-controls={'work-'+i} tabIndex={i===index?0:-1}
@@ -248,8 +252,8 @@ export default function Portfolio(){
           <div className="wrap split">
             <div className="statement">
               <h2>About me</h2>
-              <p className="lead">Why should a caller have to explain the same thing <em>twice?</em></p>
-              <p>I’m Jayden, a software engineer at NTT DATA in Johannesburg. I work on ABSA Group’s cloud contact centre, designing how callers find answers and reach the right person.</p>
+              <p className="lead">Where does a simple task <em>get complicated?</em></p>
+              <p>I’m Jayden Pillay, a software engineer at NTT&nbsp;DATA in Johannesburg. I develop business applications, connect cloud services and automate the repetitive parts of people’s jobs.</p>
               <p>I joined NTT DATA as a graduate intern in 2023. Since then, I’ve gone from automating document workflows to supporting deployments in DevOps and building conversational bots with Amazon Lex.</p>
               <p>My favourite part of engineering is the detective work. When someone walks me through their day, I’m listening for the steps they repeat, the clever workarounds they’ve invented and the things they wish they could skip.</p>
             </div>
