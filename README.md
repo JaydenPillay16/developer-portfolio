@@ -38,7 +38,9 @@ As About enters, the sunrise expands from the left and the introduction scales u
 
 ## Exploring projects
 
-Open a client row to see what I worked on and the tools I used. Projects and Skills share the same keyboard controls. Tab moves between headings and Enter or Space opens or closes a row.
+When the gallery fits on screen, scrolling down holds the glass stage in place while the project descriptions slide horizontally from ABSA Group to IRIS to AQD. Scrolling back reverses the sequence. Short screens and reduced motion skip the sticky sequence. The client tabs and native horizontal scrolling work in every layout.
+
+Select a client directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Skills keeps its expandable rows with Enter and Space.
 
 Each project has its own glass illustration. A voice waveform represents ABSA Group, an open folder represents IRIS and a connected set of checks represents AQD. As the section enters the viewport, the illustration rises above a shared base. Changing clients leaves the base in place. The artwork uses four lazy-loaded SVGs and stays still with reduced motion enabled.
 
@@ -150,7 +152,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It also measures the movement of all three hero layers and checks that they stop when reduced motion is enabled.
+- `npm run test:performance` checks desktop and phone layouts under fourfold CPU throttling. It checks for overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, horizontal movement in both directions through Projects, the Experience fade and the reduced motion alternatives.
 
 ## Project structure
 

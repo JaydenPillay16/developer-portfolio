@@ -419,7 +419,7 @@ footer.wrap {color:var(--color-paper)}
   }
   .milestone .period {animation-range-end:cover 17%}
   .employer img,.milestone ul {animation-range-end:cover 27%}
-  .projects {view-timeline:--work;view-timeline-inset:0}
+  #projects {view-timeline:--work;view-timeline-inset:0}
   .projects>.wrap {
     animation:takeover ease-out both;
     animation-timeline:--work;

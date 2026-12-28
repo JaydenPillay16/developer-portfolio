@@ -36,10 +36,24 @@ try{
   const metric=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]))
   const go=async id=>{await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await page.waitForTimeout(350)}
   await go('projects')
+  const travel=await page.locator('#projects').evaluate(el=>el.offsetHeight-el.querySelector('.projects').offsetHeight)
+  assert(travel>height,'Projects should have room to move horizontally')
+  for(const i of [1,2,1,0]){
+    await page.locator('#projects').evaluate((el,y)=>{
+      scrollBy({top:el.getBoundingClientRect().top+y,behavior:'instant'})
+    },travel*i/2)
+    await page.waitForFunction(i=>{
+      const rail=document.querySelector('.project-rail')
+      const panel=rail.children[i]
+      return panel.getAttribute('aria-hidden')==='false' &&
+        Math.abs(panel.getBoundingClientRect().left-rail.getBoundingClientRect().left)<1
+    },i,{timeout:3500})
+    assert(await page.locator('.projects').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<1))
+  }
   const before=await metric()
   for(const i of [1,2,0]){
-    await page.locator('#projects summary').nth(i).click()
-    await page.waitForSelector('#projects details:nth-child('+(i+1)+')[open]')
+    await page.locator('#client-'+i).click()
+    await page.waitForSelector('#client-'+i+'[aria-selected=true]')
     await page.waitForTimeout(850)
   }
   const after=await metric()
@@ -111,6 +125,7 @@ try{
   assert(role[1]>0 && role[2]>0 && role[2]<1,'The role should fade up as it enters')
   assert.deepEqual(await reveal('.milestone h3',.48),[1,0,1])
   await page.emulateMedia({reducedMotion:'reduce'})
+  await page.waitForFunction(()=>document.querySelector('#projects').offsetHeight===document.querySelector('.projects').offsetHeight)
   assert.deepEqual(await reveal('.milestone h3',.88),[1,0,1])
   assert.deepEqual(await reveal('.statement',.68),[1,0,1])
   await page.evaluate(()=>scrollTo({top:innerHeight*.3,behavior:'instant'}))

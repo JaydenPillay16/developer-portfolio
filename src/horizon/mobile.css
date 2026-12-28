@@ -1,14 +1,15 @@
 .short-label, .place svg {display:none}
 @media (max-width:800px) {
-  #projects,#skills {scroll-margin-top:-30px}
+  #skills {scroll-margin-top:-30px}
   #experience {scroll-margin-top:-16px}
   #about .split {min-height:0;padding-bottom:56px}
   .statement {font-size:clamp(16px,4.25vw,18px)}
-  .projects {min-height:0;align-content:start;padding:52px 0 48px}
+  .projects {padding:var(--nav) 0 12px}
   .projects h2 {font-size:clamp(30px,9.9vw,58px);flex:none}
   .project-scene {margin:0 -5% 0 0;width:min(62%,315px);min-width:0}
-  .projects summary span {font-size:clamp(12px,3.5vw,16px)}
-  .projects article h3 {font-size:clamp(21px,5.5vw,26px)}
+  .clients button {font-size:clamp(14px,4.25vw,21px);padding:12px 0}
+  .discipline {font-size:14px;margin:22px 0 8px}
+  .projects article h3 {font-size:clamp(25px,7vw,34px);margin-bottom:12px}
   .atlas {display:flex;align-items:center;justify-content:space-between}
   .skill-stack {margin:0 -5% 0 0;width:min(66%,315px)}
   .explorer summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px;padding-block:20px}
@@ -28,7 +29,7 @@
   .history ol>li:not(:last-child) {padding-bottom:clamp(44px,7svh,72px)}
 }
 @media (min-width:801px) and (max-width:1130px) and (max-height:540px) {
-  .projects {padding:30px 0 48px;align-content:start}
+  .projects {padding:var(--nav) 0 48px;align-content:start}
   .projects h2 {font-size:40px}
   .employer {top:calc(var(--nav) + 22px)}
   .employer h2 {font-size:40px}

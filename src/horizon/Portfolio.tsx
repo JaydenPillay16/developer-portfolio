@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Timeline, Skills, Education, Credentials } from './Chapters'
-import { useExplorer } from './useExplorer'
-import { Check, FileText, MapPin, Minus, Plus } from 'lucide-react'
+import { useProjectRail } from './useProjectRail'
+import { Check, FileText, MapPin } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { projects, projectIcon } from './record'
 import stage from './project-stage.svg?no-inline'
@@ -166,7 +166,17 @@ function Contours(){
 }
 
 function Projects(){
-  const {index,active,row,select}=useExplorer('projects')
+  const {section,rail,index,select}=useProjectRail(projects.length)
+  function navigate(event:React.KeyboardEvent<HTMLButtonElement>,i:number){
+    const last=projects.length-1
+    const next=event.key==='ArrowRight' ? (i+1)%projects.length :
+      event.key==='ArrowLeft' ? (i+last)%projects.length :
+      event.key==='Home' ? 0 : event.key==='End' ? last : -1
+    if(next<0)return
+    event.preventDefault()
+    document.getElementById('client-'+next)?.focus({preventScroll:true})
+    select(next)
+  }
   const gesture=useRef<{x:number,y:number}|null>(null)
   const swipe={
     onPointerDown(event:React.PointerEvent){
@@ -180,39 +190,47 @@ function Projects(){
       if(!start || event.pointerType!=='touch')return
       const dx=event.clientX-start.x
       if(Math.abs(dx)<48 || Math.abs(dx)<1.6*Math.abs(event.clientY-start.y))return
-      select({index:(index+(dx<0?1:-1)+projects.length)%projects.length,expanded:true})
+      select((index+(dx<0?1:-1)+projects.length)%projects.length)
     }
   }
   const scene=projects[index].illustration
-  return <section id="projects" className="projects">
+  return <section id="projects" ref={section} aria-labelledby="work-title">
     <Contours/>
-    <div className="wrap split">
-      <div className="atlas">
-        <h2>Projects</h2>
-        <div className="project-scene" aria-hidden="true" data-scene={scene} {...swipe}>
-          <img width="640" height="460" src={stage} alt="" loading="lazy" decoding="async"/>
-          <div className="projection">
-            {projects.map(({illustration})=>
-              <img key={illustration} width="640" height="460" src={illustrations[illustration]}
-                data-current={illustration===scene} alt="" loading="lazy" decoding="async"/>
+    <div className="projects">
+      <div className="wrap split">
+        <div className="atlas">
+          <h2 id="work-title">Projects</h2>
+          <div className="project-scene" aria-hidden="true" data-scene={scene} {...swipe}>
+            <img width="640" height="460" src={stage} alt="" loading="lazy" decoding="async"/>
+            <div className="projection">
+              {projects.map(({illustration})=>
+                <img key={illustration} width="640" height="460" src={illustrations[illustration]}
+                  data-current={illustration===scene} alt="" loading="lazy" decoding="async"/>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="explorer" style={{'--clients':projects.length} as React.CSSProperties}>
+          <div className="clients" role="tablist" aria-label="Projects by client">
+            {projects.map(({client},i)=>
+              <button key={client} id={'client-'+i} role="tab" aria-selected={i===index}
+                aria-controls={'work-'+i} tabIndex={i===index?0:-1}
+                onClick={()=>select(i)} onKeyDown={e=>navigate(e,i)}>{client}</button>
+            )}
+          </div>
+          <div className="project-rail" ref={rail} tabIndex={-1}>
+            {projects.map((project,i)=>
+              <article key={project.client} id={'work-'+i} role="tabpanel" aria-labelledby={'client-'+i}
+                tabIndex={i===index?0:-1} aria-hidden={i!==index}>
+                <div className="discipline">{project.category}</div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul>{project.technologies.map(t=><li key={t}><span aria-hidden>{projectIcon(t)}</span>{t}</li>)}</ul>
+              </article>
             )}
           </div>
         </div>
       </div>
-      <div className="explorer">{projects.map((project,i)=>
-        <details key={project.client} {...row(i)}>
-          <summary>
-            {project.client}
-            <span>{project.category}</span>
-            {active===i ? <Minus aria-hidden/> : <Plus aria-hidden/>}
-          </summary>
-          <article {...swipe}>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <ul>{project.technologies.map(t=><li key={t}><span aria-hidden>{projectIcon(t)}</span>{t}</li>)}</ul>
-          </article>
-        </details>
-      )}</div>
     </div>
   </section>
 }

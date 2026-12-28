@@ -1,7 +1,7 @@
 import {useState} from 'react'
 
-// Native grouped disclosures work before hydration. Keep the illustration in
-// sync with the last opened row, including when a swipe changes the selection.
+// Native grouped disclosures work before hydration. Keep the Skills
+// illustration in sync with the expanded row.
 export function useExplorer(name:string){
   const [selection,select]=useState({index:0,expanded:true})
   const {index,expanded}=selection
@@ -22,5 +22,5 @@ export function useExplorer(name:string){
       }
     }
   }
-  return {index,active:expanded ? index : -1,row,select}
+  return {active:expanded ? index : -1,row}
 }
