@@ -77,14 +77,19 @@ The production build renders the portfolio to HTML and embeds its stylesheet. Vi
 
 ## Lighthouse
 
-Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at commit `5ed6f0b` on 27 December 2026 (UTC). These are lab results from Chromium 161 using the default mobile and desktop presets.
+Lighthouse 13.9.1 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at [`c380811`](https://github.com/JaydenPillay16/developer-portfolio/commit/c380811) on 28 December 2026 (UTC). The table shows the median of three runs per profile in Chromium 161 using the default mobile and desktop presets.
 
 | Profile | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
-| Mobile, median of three runs | 79 | 100 | 100 | 100 |
-| Desktop, one run | 93 | 100 | 100 | 100 |
+| Mobile | 92 | 100 | 100 | 100 |
+| Desktop | 94 | 100 | 100 | 100 |
 
-Mobile Performance scored 79, 79 and 78. Median Largest Contentful Paint was 1.8 seconds, Total Blocking Time was 930 ms and Cumulative Layout Shift was zero. Lighthouse reported a slower test CPU than expected on mobile. Scores vary by browser, hardware and network.
+| Profile | Performance runs | Median Largest Contentful Paint | Median Total Blocking Time | Median Cumulative Layout Shift |
+|:---|:---|---:|---:|---:|
+| Mobile | 88, 92, 92 | 1.7 s | 340 ms | 0 |
+| Desktop | 94, 87, 100 | 0.5 s | 10 ms | 0.001 |
+
+Accessibility and Best Practices scored 100 in all six runs. One desktop SEO run scored 92 when the request for `robots.txt` timed out. The other five scored 100. The site now serves an explicit [robots.txt](public/robots.txt) with no crawl restrictions. Lab scores vary with device speed and network conditions.
 
 The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project diagram and skyline reserve space in HTML. The page waits until their sections approach the viewport to draw the contours and measure the Experience timeline.
 
