@@ -101,14 +101,14 @@ Certification badges turn gently into view and face forward on keyboard focus. A
 
 ## Rendering and interaction costs
 
-The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
+The glass lens and project gallery take their first measurements from ResizeObserver after layout. The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
 
 These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). The five scenery images and the portrait are unchanged.
 
 | Resource | Before | After |
 |:---|---:|---:|
 | HTML with styles | 112,093 bytes | 112,379 bytes |
-| Main JavaScript | 276,081 bytes | 77,937 bytes |
+| Main JavaScript | 276,081 bytes | 77,942 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.

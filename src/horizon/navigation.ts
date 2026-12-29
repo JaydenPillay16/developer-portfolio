@@ -83,7 +83,7 @@ export function useLens(active:string){
       marker.style.width=link.offsetWidth+'px'
       marker.style.translate=left+'px'
     }
-    align.current=()=>{
+    function positionLens(){
       if(!press && marker.offsetHeight)place(current())
     }
     function down(e:PointerEvent){
@@ -144,7 +144,11 @@ export function useLens(active:string){
     window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel()},options)
     nav.addEventListener('dragstart',e=>{if(press)e.preventDefault()},options)
     nav.addEventListener('click',select,{...options,capture:true})
-    const size=new ResizeObserver(align.current)
+    // Wait for the first layout before reading the lens or link dimensions.
+    const size=new ResizeObserver(()=>{
+      align.current=positionLens
+      positionLens()
+    })
     size.observe(nav)
     links.forEach(link=>size.observe(link))
     return ()=>{

@@ -66,6 +66,7 @@ export function useProjectRail(count:number){
         window.scrollBy({top:stop*step-y,behavior:'instant'})
       },120)
     }
+    // ResizeObserver supplies the initial height without forcing layout during hydration.
     const size=new ResizeObserver(measure)
     size.observe(frame)
     const visibility=new IntersectionObserver(([entry])=>{
@@ -85,7 +86,6 @@ export function useProjectRail(count:number){
     track.addEventListener('wheel',wheel,{passive:true})
     track.addEventListener('keydown',direct)
     track.addEventListener('scroll',sync,{passive:true})
-    measure()
     return ()=>{
       clearTimeout(settle)
       size.disconnect()
