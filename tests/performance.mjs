@@ -148,10 +148,13 @@ try{
   const daybreak=position=>page.locator('.daybreak').evaluate(async (sky,y)=>{
     scrollBy({top:sky.getBoundingClientRect().top-innerHeight*y,behavior:'instant'})
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const arc=sky.querySelector('.daybreak-arc').getBoundingClientRect()
     const bank=sky.querySelector('.daybreak-bank').getBoundingClientRect()
     const frame=sky.getBoundingClientRect()
     return {
       ratio:bank.width/bank.height,
+      crest:Math.round(arc.top-frame.top),
+      span:Math.round(arc.width),
       offset:Math.round(bank.top-frame.top),
       light:Number(getComputedStyle(sky,'::before').opacity),
       clear:frame.top>=document.querySelector('.history ol').getBoundingClientRect().bottom-1
@@ -160,6 +163,8 @@ try{
   const night=await daybreak(.76)
   const morning=await daybreak(.08)
   assert(night.clear && Math.abs(night.ratio-2)<.01,'The bank should keep its shape and clear the last job')
+  assert(morning.crest<night.crest && morning.span>night.span && night.span>width,
+    'The glowing curve should rise and broaden across the full viewport')
   assert(morning.offset<night.offset && morning.light>night.light,'The clouds should rise as the light grows')
   assert.deepEqual(await daybreak(.76),night)
   await go('education')

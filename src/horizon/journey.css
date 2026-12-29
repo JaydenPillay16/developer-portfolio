@@ -217,14 +217,13 @@
   pointer-events:none;
 }
 
-/* Let the last city lights show through the transparent crest. Limit the
-   overlap to the space below the last role, even on short landscape screens. */
+/* The sky overlaps only the empty space after the last role. */
 #education {
-  --crossing:max(34vw,min(55vw,260px));
+  --crossing:clamp(280px,34vw,680px);
   --overlap:min(16vw,22svh,260px);
-  --daylight:calc(var(--crossing) - var(--overlap));
+  --daylight:calc(var(--crossing) - var(--overlap) - 2px);
   --title-offset:calc(var(--crossing) * .87 - var(--overlap));
-  background:linear-gradient(var(--night),var(--aqua) var(--daylight),var(--ice));
+  background:linear-gradient(var(--night) var(--daylight),var(--aqua) var(--daylight),var(--ice));
   overflow:clip visible;
   padding-top:var(--title-offset);
   scroll-margin-top:calc(44px - var(--title-offset));
@@ -235,34 +234,53 @@
   inset:calc(-1 * var(--overlap)) 0 auto;
   height:var(--crossing);
   overflow:clip;
-  background:linear-gradient(transparent 6%,#23467350 29%,#5488c5 49%,#ffcca5 62%,var(--aqua) 94%);
   pointer-events:none;
 }
 .daybreak::before {
   content:"";
   position:absolute;
-  /* Keep the glow inside its own edges as it expands beneath the highway. */
-  inset:0 7% 0 -21%;
-  background:radial-gradient(ellipse 50% 49% at 50% 60%,#fff4c9 4%,#ff985b95 40%,transparent 100%);
-  transform-origin:50% 60%;
+  inset:0;
+  background:
+    radial-gradient(ellipse 54% 48% at 31% 48%,#ff7535b8,transparent),
+    radial-gradient(ellipse 56% 55% at 82% 60%,#586fff80,transparent);
+}
+/* The feather and the illuminated rim share an ellipse. Move the whole
+   surface on scroll so the browser never has to animate a blur radius. */
+.daybreak-arc {
+  --bow:ellipse 50% 90% at 50% 120%;
+  position:absolute;
+  inset:0 -20% -25%;
+  transform-origin:50% 100%;
+  mask-image:radial-gradient(var(--bow),black 100%,#000b 104%,#0005 109%,#0001 116%,transparent 120%);
+  background:
+    radial-gradient(ellipse 25% 36% at 41% 60%,#fff5cb 2%,#ffca83 48%,transparent),
+    linear-gradient(135deg,#ff7336 27%,#ff9661 48%,#c898b4 63%,#6798dc 79%);
+}
+.daybreak-arc::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(var(--bow),
+    transparent 74%,#fff1d649 83%,#ffe8c6d9 93%,#fff8dc 97%,
+    #fff6d8 99%,#ffda97 102%,#ff9c58 107%,#f65b2e 115%);
 }
 .daybreak-bank {
   position:absolute;
-  width:122%;
+  width:max(80%,430px);
   aspect-ratio:2;
-  left:-18%;
-  top:calc(58% - 33vw);
-  transform-origin:50% 24%;
+  left:50%;
+  translate:-50%;
+  top:calc(47% - 28vw);
   background:var(--mist-bank) center/contain no-repeat;
-  mask-image:linear-gradient(black 92%,transparent);
+  mask-image:linear-gradient(transparent 16%,black 49% 88%,transparent);
 }
 .daybreak::after {
   content:"";
   position:absolute;
   inset:0;
   background:
-    radial-gradient(ellipse 76% 42% at 15% 100%,var(--aqua) 24%,transparent),
-    linear-gradient(transparent 58%,var(--aqua) 98%);
+    radial-gradient(ellipse 74% 34% at 12% 100%,var(--aqua) 28%,transparent),
+    linear-gradient(transparent 64%,var(--aqua) 98%);
 }
 #education .wrap {position:relative}
 .certs {padding-bottom:clamp(60px,6vw,100px);box-shadow:0 -3px var(--ice)}
@@ -440,6 +458,11 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:--daybreak;
     animation-range:cover 8% cover 70%;
   }
+  .daybreak-arc {
+    animation:daybreak-rise cubic-bezier(.24,.52,.42,1) both;
+    animation-timeline:--daybreak;
+    animation-range:cover 0% cover 78%;
+  }
   .daybreak-bank {
     animation:daybreak-drift linear both;
     animation-timeline:--daybreak;
@@ -480,12 +503,16 @@ footer.wrap {color:var(--color-paper)}
 @keyframes ridge-drift {to {transform:translateY(22%)}}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
 @keyframes first-light {
-  from {transform:scale(.72);opacity:.4}
-  to {transform:scale(1.16);opacity:1}
+  from {opacity:.2}
+  to {opacity:1}
+}
+@keyframes daybreak-rise {
+  from {transform:translateY(10%) scale(.92)}
+  to {transform:scale(1.13)}
 }
 @keyframes daybreak-drift {
-  from {transform:translate(2%,7%)}
-  to {transform:translate(-3%,-1%) scale(1.04)}
+  from {transform:translate(2%,5%)}
+  to {transform:translate(-2%,-2%)}
 }
 @keyframes cloud-descent {from {transform:translate(-1%,4%)} to {transform:translate(1%,-2%)}}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}

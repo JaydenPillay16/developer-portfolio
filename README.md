@@ -23,7 +23,9 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
-Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline. Below the last role in Experience, one cloud bank rises across the city lights as the sky brightens behind it. The scene reuses the hero’s transparent AVIF at its original 2:1 proportions. CSS ties both movements to scroll position so they reverse together. Reduced motion and browsers without scroll timelines show a still sunrise.
+Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline.
+
+Between Experience and Education, a glowing arc rises from the centre and widens across the city. Amber light from the highway fades into the cooler sky above the qualifications. A soft elliptical mask shapes the edge while the hero’s cloud bank drifts beneath it at its original 2:1 proportions. The browser animates only transforms and opacity for this transition. It reuses the existing images.
 
 At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. Below the form, a view of southern Africa from orbit rises into frame. A separate [star field](src/horizon/stars.svg) drifts behind the controls as the coastline and city lights come into view. The illustration has a dedicated phone crop and a shorter frame for landscape phones.
 
@@ -110,8 +112,8 @@ These uncompressed sizes compare local production builds against [`74c7ea1`](htt
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 114,272 bytes |
-| Main JavaScript | 276,081 bytes | 78,020 bytes |
+| HTML with styles | 112,093 bytes | 115,091 bytes |
+| Main JavaScript | 276,081 bytes | 78,065 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -123,7 +125,7 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 
 ## Lighthouse
 
-Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). These reports predate the orbital background. They show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
+Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). These reports predate the orbital background and the glowing transition into Education. They show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
 
 | Google report | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
