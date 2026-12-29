@@ -253,6 +253,7 @@
   transform-origin:50% 100%;
   mask-image:radial-gradient(var(--bow),black 100%,#000b 104%,#0005 109%,#0001 116%,transparent 120%);
   background:
+    radial-gradient(var(--bow),transparent 76%,#a446546b 90%,#ff7036 97%,#ffaf4e 100%,#e54618 104%,#88204e 115%),
     radial-gradient(ellipse 25% 36% at 41% 60%,#fff5cb 2%,#ffca83 48%,transparent),
     linear-gradient(135deg,#ff7336 27%,#ff9661 48%,#c898b4 63%,#6798dc 79%);
 }
@@ -452,22 +453,31 @@ footer.wrap {color:var(--color-paper)}
     animation:skyline linear both;
     animation-timeline:--city;
   }
-  .daybreak {view-timeline:--daybreak;view-timeline-inset:0}
-  .daybreak::before {
-    animation:first-light linear both;
-    animation-timeline:--daybreak;
-    animation-range:cover 8% cover 70%;
+  .daybreak {
+    view-timeline:--daybreak;
+    view-timeline-inset:0;
   }
-  .daybreak-arc {
-    animation:daybreak-rise cubic-bezier(.24,.52,.42,1) both;
+  /* Follow the visible crest, about a third of the way down the sky.
+     Use the same travel on phones and wide screens, independent of scroll speed. */
+  .daybreak::before,.daybreak-arc,.daybreak-arc::before,.daybreak-arc::after,.daybreak-bank {
     animation-timeline:--daybreak;
-    animation-range:cover 0% cover 78%;
+    animation-range:cover calc(var(--crossing) * .34) cover calc(100% - var(--crossing) * .66);
+    animation-duration:auto;
+    animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.37,0,.63,1);
   }
-  .daybreak-bank {
-    animation:daybreak-drift linear both;
-    animation-timeline:--daybreak;
-    animation-range:cover 0% cover 100%;
+  .daybreak::before {animation-name:first-light}
+  .daybreak-arc {animation-name:daybreak-rise}
+  .daybreak-arc::after {animation-name:rim-light}
+  .daybreak-arc::before {
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:9% 15% 47%;
+    background:radial-gradient(ellipse closest-side,#fff,#ffedbc 18%,#ffb04891 46%,transparent);
+    animation-name:sun-spill;
   }
+  .daybreak-bank {animation-name:daybreak-drift}
   #contact {view-timeline:--return;view-timeline-inset:0}
   #contact::before {
     animation:cloud-descent linear both;
@@ -503,16 +513,28 @@ footer.wrap {color:var(--color-paper)}
 @keyframes ridge-drift {to {transform:translateY(22%)}}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
 @keyframes first-light {
-  from {opacity:.2}
-  to {opacity:1}
+  from {opacity:.06}
+  54% {opacity:1}
+  to {opacity:.45}
 }
 @keyframes daybreak-rise {
-  from {transform:translateY(10%) scale(.92)}
-  to {transform:scale(1.13)}
+  from {transform:scale(.98);opacity:.38}
+  52% {opacity:1}
+  to {transform:scale(1.13);opacity:1}
+}
+@keyframes rim-light {
+  from {opacity:0}
+  60% {opacity:1}
+  to {opacity:.68}
+}
+@keyframes sun-spill {
+  from {transform:scale(.16,.5);opacity:0}
+  57% {opacity:1}
+  to {transform:scale(1.55,1);opacity:0}
 }
 @keyframes daybreak-drift {
-  from {transform:translate(2%,5%)}
-  to {transform:translate(-2%,-2%)}
+  from {transform:translate(1.5%,3%)}
+  to {transform:translate(-1.5%,-1%)}
 }
 @keyframes cloud-descent {from {transform:translate(-1%,4%)} to {transform:translate(1%,-2%)}}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}

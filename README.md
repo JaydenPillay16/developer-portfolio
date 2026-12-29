@@ -25,7 +25,7 @@ The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 
 
 Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline.
 
-Between Experience and Education, a glowing arc rises from the centre and widens across the city. Amber light from the highway fades into the cooler sky above the qualifications. A soft elliptical mask shapes the edge while the hero’s cloud bank drifts beneath it at its original 2:1 proportions. The browser animates only transforms and opacity for this transition. It reuses the existing images.
+Between Experience and Education, the orange light from the highway carries into a dim, curved horizon. As the horizon rises, a warm glow spreads from the centre, the rim brightens to gold and the clouds drift beneath it. The light peaks just above the middle of the screen and softens as the qualifications come into view. Scroll back up to dim it, or pause anywhere to hold the light in place. The effect reuses the hero’s cloud image and animates only transforms and opacity.
 
 At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. Below the form, a view of southern Africa from orbit rises into frame. A separate [star field](src/horizon/stars.svg) drifts behind the controls as the coastline and city lights come into view. The illustration has a dedicated phone crop and a shorter frame for landscape phones.
 
@@ -112,7 +112,7 @@ These uncompressed sizes compare local production builds against [`74c7ea1`](htt
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 115,091 bytes |
+| HTML with styles | 112,093 bytes | 115,744 bytes |
 | Main JavaScript | 276,081 bytes | 78,065 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
