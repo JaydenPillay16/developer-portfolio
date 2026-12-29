@@ -39,11 +39,15 @@ Each screen size loads five AVIF files for the full journey. The hero preloads t
 | Orbital panorama | 23,024 bytes | 58,684 bytes |
 | All five backgrounds, including the hero | 75,416 bytes | 202,813 bytes |
 
-As About enters, the sunrise expands from the left and the introduction scales up to full size. The text settles first while the cloud continues to drift. Choosing About from the navigation gives the same zoom through a short view transition. On desktop the cloud retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
+As About enters, the sunrise expands from the left and the introduction scales up to full size. The text settles first while the cloud continues to drift. On desktop the cloud retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
 ## Exploring projects
 
 When the gallery fits on screen, scrolling down holds the glass stage in place while the project descriptions slide horizontally from Connect to IRIS to AQD. Scrolling back reverses the sequence. Short screens and reduced motion skip the sticky sequence. The project tabs and native horizontal scrolling work in every layout.
+
+The mountain light shifts from blue for Connect through teal for IRIS to a copper sunset for AQD. The colours follow the horizontal position, including when a swipe changes direction halfway through. As Skills rises over the gallery, the last project dims and recedes to 90% of its size. Tab back to a project and the overlap clears so the focused item stays visible.
+
+Both effects use [CSS scroll timelines](src/horizon/journey.css). They add no scroll handlers or video downloads. Visitors with reduced motion get a stationary backdrop and the two sections in normal page order.
 
 Select a project directly or use the left and right arrow keys on the tabs. Home and End select the first and last projects. The orange underline follows the horizontal scroll position. Only a direct horizontal choice realigns the page with a project, so a previous slide cannot pull you back during a fast vertical scroll. Skills keeps its expandable rows with Enter and Space.
 
@@ -54,6 +58,8 @@ Each project has its own glass illustration. A voice waveform represents Connect
 ![Overpass, section links and the CV button in the desktop navigation](docs/screenshots/horizon-navigation.png)
 
 On desktop, the selected section sits under a glass lens. Click a section or drag the lens across the bar and release to jump there. Press Escape or release outside the bar to cancel. Pressing Enter on a section link moves focus straight to the section and skips the animated page transition.
+
+Click or tap a section link to reveal the destination through a soft smoke edge that spreads from your pointer. The glass bar stays in place. [Navigation](src/horizon/navigation.ts) measures the distance to the farthest corner, and [the transition](src/horizon/glass.css) expands a 2.6 KiB [WebP mask](src/horizon/plume.webp) over 567 ms. Scrolling, swiping or pressing a key interrupts the reveal. Links still work with reduced motion or without browser support for View Transitions.
 
 The outer edge bends the scenery behind it while a navy tint keeps the labels readable. A narrow reflection follows the mouse. The [rim filter](src/horizon/GlassFilter.tsx) draws a small displacement map when the bar changes size. Scrolling and dragging reuse the same map. The [liquid glass navigation demo](https://github.com/pokhrelsamir/liquid_glass_navbar) inspired the edge effect.
 
@@ -112,8 +118,8 @@ These uncompressed sizes compare local production builds against [`74c7ea1`](htt
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 115,744 bytes |
-| Main JavaScript | 276,081 bytes | 78,065 bytes |
+| HTML with styles | 112,093 bytes | 122,170 bytes |
+| Main JavaScript | 276,081 bytes | 78,327 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -190,9 +196,9 @@ Open the local address printed by Vite, usually `http://localhost:5173`.
 
 Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core development dependency installed by `npm ci`. Each starts a local server for the production build and writes its results to the ignored `tests/results.local/` directory.
 
-- `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
+- `npm run test:navigation` checks the smoke origin and interruption, lens alignment, dragging, keyboard focus across stacked sections, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the orbital reveal in both directions and reduced motion.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, project colours and stacking in both directions, the Skills layers, the Experience fade, the Education reveal, badge rotation, the orbital reveal and reduced motion.
 
 ## Project structure
 

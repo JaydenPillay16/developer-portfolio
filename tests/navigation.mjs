@@ -37,8 +37,18 @@ try {
     new MutationObserver(()=>window.mapWrites++).observe(el,{attributeFilter:['href']})
   })
   await page.locator('.nav').screenshot({path:out+'desktop.png'})
+  // Freeze the reveal long enough to check its origin and interrupt it.
+  const pause=await page.addStyleTag({content:'[data-crossing]::view-transition-new(root){animation-play-state:paused!important}'})
+  const origin=await centre('education')
   await link('education').click()
+  await page.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='smoke-reveal'))
+  const point=await page.evaluate(()=>['x','y'].map(axis=>
+    parseFloat(document.documentElement.style.getPropertyValue('--plume-'+axis))))
+  assert(point.every((value,i)=>Math.abs(value-origin[i])<2),'The reveal should start at the click')
+  await page.evaluate(()=>window.dispatchEvent(new WheelEvent('wheel')))
   await checkLens('education')
+  await pause.evaluate(el=>el.remove())
+  assert.equal(await page.evaluate(()=>document.documentElement.style.getPropertyValue('--plume-radius')),'')
   assert(await page.locator('.qualification').evaluateAll(items=>items.length===2 &&
     items.every(el=>Math.abs(el.getBoundingClientRect().left-el.parentElement.getBoundingClientRect().left)<1)))
   for(const [position,active] of [[.48,'certifications'],[.07,'contact'],[.48,'certifications']]){
@@ -93,6 +103,19 @@ try {
         bar.scrollWidth<=bar.clientWidth+1
     }),'Controls overlap at '+width)
   }
+  await page.locator('#skills').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+  await checkLens('skills')
+  await page.waitForFunction(()=>{
+    const rail=document.querySelector('.project-rail')
+    return rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1
+  })
+  await page.locator('#skills summary').first().focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.waitForFunction(()=>{
+    const item=document.activeElement
+    const box=item.getBoundingClientRect()
+    return item.matches('[role=tabpanel]') && item.contains(document.elementFromPoint(box.x+5,box.y+5))
+  })
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.waitForFunction(()=>!document.querySelector('.glass-surface').style.getPropertyValue('--refraction'))
   await link('skills').click()

@@ -205,6 +205,7 @@ function Projects(){
   return <section id="projects" ref={section} aria-labelledby="work-title">
     <Contours/>
     <div className="projects">
+      <div className="project-light" aria-hidden="true"/>
       <div className="wrap split">
         <div className="atlas">
           <h2 id="work-title">Projects</h2>

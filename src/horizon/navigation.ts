@@ -19,8 +19,6 @@ export function useSectionTransitions(){
       event.preventDefault()
       skip()
       const bounds=target.getBoundingClientRect()
-      const mode=target.id==='about' ? 'dawn' : target.id==='education' ? 'education' :
-        ['home','contact'].includes(target.id) ? 'clouds' : 'panel'
       const land=()=>{
         // pushState doesn't set :target. Resolve distant heights before the cut.
         document.querySelector('main')!.classList.add('navigated')
@@ -35,15 +33,22 @@ export function useSectionTransitions(){
         land()
         return
       }
-      root.dataset.crossing=mode
-      root.dataset.direction=bounds.top<0 ? 'up' : 'down'
+      // The solid core of the plume reaches 60% of the mask's radius.
+      const {clientX:x,clientY:y}=event
+      const reach=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))/.6
+      root.style.setProperty('--plume-x',x+'px')
+      root.style.setProperty('--plume-y',y+'px')
+      root.style.setProperty('--plume-radius',reach+'px')
+      root.dataset.crossing='smoke'
       const transition=document.startViewTransition(land)
       running=transition
       const finish=()=>{
         if(running!==transition)return
         running=undefined
         delete root.dataset.crossing
-        delete root.dataset.direction
+        root.style.removeProperty('--plume-x')
+        root.style.removeProperty('--plume-y')
+        root.style.removeProperty('--plume-radius')
       }
       transition.finished.then(finish,finish)
     }
@@ -133,7 +138,9 @@ export function useLens(active:string){
       if(link===undefined || !e.detail || e.target===link)return
       e.preventDefault()
       e.stopPropagation()
-      link?.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:e.detail}))
+      link?.dispatchEvent(new MouseEvent('click',{
+        bubbles:true,cancelable:true,detail:e.detail,clientX:e.clientX,clientY:e.clientY
+      }))
     }
     const listeners=new AbortController()
     const options={signal:listeners.signal}

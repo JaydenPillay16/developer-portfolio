@@ -168,8 +168,9 @@
   position:absolute;
   inset:0;
   z-index:-1;
-  background:linear-gradient(90deg,transparent 25%,var(--deep) 72%),var(--ridge) left 60%/cover no-repeat;
-  mask-image:linear-gradient(transparent 12%,black 55% 68%,transparent 94%);
+  background:var(--ridge) left 60%/cover no-repeat;
+  mask-image:linear-gradient(transparent 12%,black 55% 68%,transparent 94%),linear-gradient(90deg,black 25%,transparent 72%);
+  mask-composite:intersect;
   opacity:.36;
 }
 #skills::before {
@@ -608,7 +609,50 @@ footer.wrap {color:var(--color-paper)}
     .qualification {animation-range-end:cover 33svh}
     .study::before {animation-range-end:cover 23svh}
   }
-  #projects {view-timeline:--work;view-timeline-inset:0}
+  #projects {view-timeline:--work;view-timeline-inset:0;background:#01050e}
+  /* Follow the actual rail, including a swipe that turns back mid-slide.
+     Crossfade the light behind the mountain without filtering the type. */
+  @supports (timeline-scope:--rail) {
+    .projects {timeline-scope:--rail}
+    .project-rail {scroll-timeline:--rail inline}
+    .clients [aria-selected=true] {color:#ffbd90}
+    .project-light {
+      position:absolute;inset:0;z-index:-2;pointer-events:none;
+      background:radial-gradient(ellipse at 22% 60%,#103f86,transparent 67%);
+      mask-image:linear-gradient(transparent,#000 20% 85%,transparent);
+    }
+    .project-light::before,.project-light::after {
+      content:"";position:absolute;inset:0;
+      animation:light-shift linear both;
+      animation-timeline:--rail;
+    }
+    .project-light::before {
+      background:radial-gradient(ellipse at 30% 59%,#055b61,#032532 72%);
+      animation-range:16% 45%;
+    }
+    .project-light::after {
+      background:radial-gradient(ellipse at 26% 62%,#90391f,#472238 42%,#20172c 78%);
+      animation-range:66% 95%;
+    }
+  }
+  /* The section itself stays in flow. After the last slide, counter the
+     viewport's movement so the next chapter can travel over the gallery. */
+  .contours {z-index:1}
+  .projects {
+    background:var(--deep);
+    overflow:clip;
+    transform-origin:50% calc(100% - 50dvh);
+    animation:stack-away linear both;
+    animation-timeline:--work;
+    animation-range:exit 0% exit 100%;
+  }
+  /* Shift+Tab from Skills must scroll to the real panel, clear of the overlap. */
+  .projects:has(:focus-visible) {animation:none}
+  #skills {
+    --corner:clamp(18px,2.25vw,36px);
+    border-radius:var(--corner) var(--corner) 0 0;
+    box-shadow:0 -12px 40px #01040b66,inset 0 1px #bedeff45;
+  }
   .projects>.wrap {
     animation:takeover ease-out both;
     animation-timeline:--work;
@@ -657,6 +701,16 @@ footer.wrap {color:var(--color-paper)}
 @keyframes badge-turn {
   from {transform:perspective(480px) rotateY(var(--angle,-32deg)) scale(.87)}
   to {transform:none}
+}
+@keyframes light-shift {
+  from {opacity:0}
+  12% {opacity:.05}
+  84% {opacity:.94}
+  to {opacity:1}
+}
+@keyframes stack-away {
+  from {transform:none;opacity:1;border-radius:0}
+  to {transform:translateY(100dvh) scale(.9);opacity:.49;border-radius:32px}
 }
 @keyframes school-in {
   from {opacity:.25;transform:translateX(calc(var(--side,-1) * min(10vw,84px)))}

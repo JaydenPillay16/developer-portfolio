@@ -56,7 +56,25 @@ try{
     const distance=await page.locator('#projects').evaluate(el=>-el.getBoundingClientRect().top)
     assert(Math.abs(distance-travel*i/2)<1,'A previous horizontal slide must not rewind the page')
     assert(await page.locator('.projects').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<1))
+    const lights=await page.locator('.project-light').evaluate(el=>
+      ['::before','::after'].map(layer=>Number(getComputedStyle(el,layer).opacity)))
+    assert.deepEqual(lights,[Number(i>=1),Number(i===2)],'Project lighting lost sync with the rail')
   }
+  const stack=progress=>page.locator('#skills').evaluate(async (skills,p)=>{
+    scrollBy({top:skills.getBoundingClientRect().top-innerHeight*(1-p),behavior:'instant'})
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const projects=document.querySelector('.projects')
+    const box=projects.getBoundingClientRect()
+    return {scale:box.width/innerWidth,opacity:Number(getComputedStyle(projects).opacity),
+      centre:(box.top+box.bottom)/2,front:document.elementFromPoint(innerWidth/2,innerHeight*.75)?.closest('section')?.id}
+  },progress)
+  const half=await stack(.5)
+  assert(Math.abs(half.scale-.95)<.002 && Math.abs(half.centre-height/2)<1 && half.front==='skills',
+    'Skills should cover the centred, receding gallery')
+  assert((await stack(.8)).opacity<half.opacity && half.opacity<1)
+  assert.deepEqual(await stack(.5),half,'The stack should follow reverse scrolling')
+  await go('projects')
+  await page.waitForSelector('#client-0[aria-selected=true]')
   const before=await metric()
   for(const i of [1,2,0]){
     await page.locator('#client-'+i).click()
@@ -225,6 +243,8 @@ try{
   assert(orbit[0]>1 && orbit[1]>0 && orbit[2]<1 && (await stars())<0,'Earth and stars should move at different depths')
   await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
   await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1)
+  // Scroll position updates before the compositor samples the view timeline.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
   assert.equal(await stars(),0)
   assert(await page.locator('.panorama img').evaluate(img=>{
     const box=img.getBoundingClientRect()
@@ -232,6 +252,9 @@ try{
   }),'The horizon should settle above the footer')
   assert.deepEqual(await reveal('.panorama img',.88),orbit,'The horizon should retrace its path on reverse scroll')
   await page.emulateMedia({reducedMotion:'reduce'})
+  const still=await stack(.5)
+  assert(still.scale===1 && still.opacity===1)
+  assert(await page.locator('.project-light').evaluate(el=>!el.getAnimations({subtree:true}).length))
   assert.deepEqual(await daybreak(.76),await daybreak(.08))
   assert.equal((await contactBank()).drift,0)
   assert.equal(await stars(),0)
