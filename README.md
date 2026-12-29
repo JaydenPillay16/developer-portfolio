@@ -21,13 +21,15 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 ## From the Drakensberg to orbit
 
-The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
+The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the two halves of my name part and the portrait moves forward. Clouds rise past the portrait at different speeds. A closer layer on wide screens carries the light into About while the links stay in place.
 
-Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline.
+A streak of light follows a ridge between About and Projects. The copper lines open into a blue wave as the first project appears. The same paths return as a fine, mirrored engraving above the certifications.
+
+Below Skills, the mist lifts over Johannesburg. Two SVG paths follow the visible highway bends in the photo. As the roles pass, headlights trace the road and disappear behind the trees. The [skyline and its light trails](src/horizon/Chapters.tsx) share the same crop so they stay aligned when the phone rotates.
 
 Between Experience and Education, the orange light from the highway carries into a dim, curved horizon. As the horizon rises, a warm glow spreads from the centre, the rim brightens to gold and the clouds drift beneath it. The light peaks just above the middle of the screen and softens as the qualifications come into view. Scroll back up to dim it, or pause anywhere to hold the light in place. The effect reuses the hero’s cloud image and animates only transforms and opacity.
 
-At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. Below the form, a view of southern Africa from orbit rises into frame. A separate [star field](src/horizon/stars.svg) drifts behind the controls as the coastline and city lights come into view. The illustration has a dedicated phone crop and a shorter frame for landscape phones.
+The sun sinks behind the cloud bank above Contact. The rays turn and fade as the clouds lift. The navigation switches to Contact as that sky reaches the top of the screen. Below the form, the light returns on the rim of Earth as southern Africa rises into view. A separate [star field](src/horizon/stars.svg) drifts behind the controls. The panorama and its highlight share a focal point on desktop, portrait phones and short landscape screens.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
@@ -118,8 +120,8 @@ These uncompressed sizes compare local production builds against [`74c7ea1`](htt
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 122,170 bytes |
-| Main JavaScript | 276,081 bytes | 78,327 bytes |
+| HTML with styles | 112,093 bytes | 128,302 bytes |
+| Main JavaScript | 276,081 bytes | 79,357 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -198,7 +200,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks the smoke origin and interruption, lens alignment, dragging, keyboard focus across stacked sections, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, project colours and stacking in both directions, the Skills layers, the Experience fade, the Education reveal, badge rotation, the orbital reveal and reduced motion.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It samples the portrait, ridge highlight, project colours and stacking, Skills layers, highway lights, qualifications, engraving, badges, sunset and orbital flare, including reverse scrolling and reduced motion.
 
 ## Project structure
 

@@ -164,10 +164,24 @@ const illustrations:Record<string,string>={voice,records,quality}
 
 function Contours(){
   return <svg className="contours" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
-    {Array.from({length:22},(_,i)=>{
-      const y=i*4
-      return <path key={i} pathLength="1" d={`M-12 ${95+y} C170 ${156+y},230 ${-77+y*2},450 ${48+y} S790 ${232-y},980 ${115-y*.4} S1310 ${20+y},1460 ${66+y}`}/>
-    })}
+    <defs>
+      <linearGradient id="ridge-light">
+        <stop stopColor="#ff7437"/>
+        <stop offset=".41" stopColor="#ffb274"/>
+        <stop offset=".65" stopColor="#96cbff"/>
+        <stop offset="1" stopColor="#438afa"/>
+      </linearGradient>
+      <g id="relief">
+        {Array.from({length:22},(_,i)=>{
+          const y=i*4
+          return <path key={i} id={i===0?'crest':undefined} pathLength="1"
+            d={`M-12 ${95+y} C170 ${156+y},230 ${-77+y*2},450 ${48+y} S790 ${232-y},980 ${115-y*.4} S1310 ${20+y},1460 ${66+y}`}/>
+        })}
+      </g>
+    </defs>
+    <use href="#relief" stroke="url(#ridge-light)"/>
+    <use className="crest-halo" href="#crest"/>
+    <use className="crest-light" href="#crest"/>
   </svg>
 }
 
@@ -272,6 +286,7 @@ export default function Portfolio(){
       <Education/>
       <Credentials/>
       <section id="contact">
+        <div className="sundown" aria-hidden="true"/>
         <div className="wrap split">
           <div><h2>Get in touch</h2><p>Have a role or project in mind? Send me a message here or on LinkedIn.</p><Links/></div>
           <ContactForm/>

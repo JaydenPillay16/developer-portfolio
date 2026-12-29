@@ -89,10 +89,19 @@ export function Timeline(){
     }
   },[])
   return <section id="experience" aria-labelledby="career">
-    <picture className="city" aria-hidden="true">
-      <source media="(max-width: 800px)" srcSet={citySmall} width="1250" height="626"/>
-      <img src={city} width="1774" height="887" alt="" loading="lazy" decoding="async"/>
-    </picture>
+    <div className="city" aria-hidden="true">
+      <div className="city-scene">
+        <picture>
+          <source media="(max-width: 800px)" srcSet={citySmall} width="1250" height="626"/>
+          <img src={city} width="1774" height="887" alt="" loading="lazy" decoding="async"/>
+        </picture>
+        {/* The image and the road share a left-aligned 2:1 crop at every size. */}
+        <svg className="headlights" viewBox="0 0 740 370" preserveAspectRatio="xMinYMid slice" fill="none">
+          <path pathLength="1" d="M197 320 C122 304 89.5 296 89.5 285 S117 272 141 268"/>
+          <path pathLength="1" d="M178 242 C201 246 238 249 237 254 C237 257 224 259 201 261"/>
+        </svg>
+      </div>
+    </div>
     <div className="wrap split history">
       <div className="employer">
         <h2 id="career">Experience</h2>
@@ -145,6 +154,10 @@ export function Credentials(){
   const [selection,select]=useState<{issuer:string,id:string,badge:Badge}>()
   useEffect(()=>{if(selection)modal.current?.showModal()},[selection])
   return <section id="certifications" className="certs">
+    <svg className="engraving" aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
+      <use href="#relief"/>
+      <use href="#relief"/>
+    </svg>
     <div className="wrap">
       <h2>Certifications</h2>
       {issuers.map(g=><div className="issuer" role="group" key={g.id} aria-labelledby={g.id+'-heading'}>

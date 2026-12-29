@@ -138,6 +138,39 @@ try{
   await page.waitForTimeout(300)
   const [ridge,high,low]=await depths()
   assert(ridge>0 && low<high && high<0,'Expected independent foreground and ridge motion')
+  const portraitScale=()=>page.locator('.portrait').evaluate(el=>{
+    const transform=getComputedStyle(el).transform
+    return transform==='none'?1:new DOMMatrixReadOnly(transform).a
+  })
+  assert(await portraitScale()>1,'The portrait should move forward as the title parts')
+  // Sample the same scroll positions in both directions. Use the stationary
+  // section for positioning rather than the moving element itself.
+  const cue=(anchor,position,selector,pseudo=null)=>page.locator(anchor).evaluate(async (section,args)=>{
+    scrollBy({top:section.getBoundingClientRect().top-innerHeight*args.position,behavior:'instant'})
+    const el=section.querySelector(args.selector)
+    // Large jumps can reactivate a content-visibility:auto chapter. Wait
+    // for layout to resume before sampling the next scroll timeline frame.
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+    for(let i=0;i<30;i++){
+      await frame()
+      if(el.checkVisibility({contentVisibilityAuto:true}))break
+    }
+    await frame()
+    await frame()
+    const style=getComputedStyle(el,args.pseudo)
+    const y=style.transform==='none'?0:new DOMMatrixReadOnly(style.transform).m42
+    return {opacity:Number(style.opacity),stroke:parseFloat(style.strokeDashoffset),y}
+  },{position,selector,pseudo})
+  const crest=position=>cue('#projects',position,'.crest-light')
+  const leading=await crest(.72)
+  assert((await crest(.35)).stroke<leading.stroke,'The highlight should follow the contour')
+  assert.deepEqual(await crest(.72),leading)
+  const lane=position=>cue('#experience',position,'.headlights path')
+  const arriving=await lane(.28)
+  assert((await lane(-.28)).stroke<arriving.stroke,'Traffic must follow the visible stretch of road')
+  assert.deepEqual(await lane(.28),arriving)
+  assert((await cue('#certifications',.74,'.engraving use')).opacity<
+    (await cue('#certifications',.28,'.engraving use')).opacity,'The engraving should unfold')
   const reveal=async (selector,position)=>page.locator(selector).first().evaluate(async (el,y)=>{
     const boundary=el.closest('.milestone,#about,.skill-stack,.issuer li,.panorama')
     scrollBy({top:boundary.getBoundingClientRect().top-innerHeight*y,behavior:'instant'})
@@ -225,6 +258,11 @@ try{
       header:document.querySelector('header').getBoundingClientRect().bottom
     }
   })
+  const sun=position=>cue('#contact',position,'.sundown')
+  const highSun=await sun(.56)
+  const lowSun=await sun(.04)
+  assert(lowSun.y>highSun.y,'The sun should sink as the clouds lift')
+  assert.deepEqual(await sun(.56),highSun)
   await page.locator('#contact').evaluate(el=>scrollBy({
     top:el.getBoundingClientRect().top-innerHeight*.52,behavior:'instant'
   }))
@@ -240,18 +278,25 @@ try{
     return t==='none'?0:new DOMMatrixReadOnly(t).m42
   })
   const orbit=await reveal('.panorama img',.88)
+  const flare=()=>page.locator('.panorama').evaluate(el=>Number(getComputedStyle(el,'::after').opacity))
+  const incomingFlare=await flare()
   assert(orbit[0]>1 && orbit[1]>0 && orbit[2]<1 && (await stars())<0,'Earth and stars should move at different depths')
   await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
   await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1)
   // Scroll position updates before the compositor samples the view timeline.
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
   assert.equal(await stars(),0)
+  assert(incomingFlare>await flare(),'The flare should soften above the footer')
   assert(await page.locator('.panorama img').evaluate(img=>{
     const box=img.getBoundingClientRect()
     return getComputedStyle(img).opacity==='1' && box.bottom<=document.querySelector('footer').getBoundingClientRect().top+1
   }),'The horizon should settle above the footer')
   assert.deepEqual(await reveal('.panorama img',.88),orbit,'The horizon should retrace its path on reverse scroll')
   await page.emulateMedia({reducedMotion:'reduce'})
+  assert.equal(await portraitScale(),1)
+  assert.equal((await sun(.56)).y,0)
+  assert(await page.locator('.headlights,.crest-light').evaluateAll(items=>
+    items.every(el=>getComputedStyle(el).display==='none')))
   const still=await stack(.5)
   assert(still.scale===1 && still.opacity===1)
   assert(await page.locator('.project-light').evaluate(el=>!el.getAnimations({subtree:true}).length))

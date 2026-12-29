@@ -268,7 +268,8 @@ h1 span+span b {transform-origin:right;transform:scaleX(.718);margin-right:.07em
 /* The skyline stays anchored while the four roles cross it. */
 #experience {display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow:clip;background:var(--night);isolation:isolate;color:var(--color-paper)}
 .city {grid-area:1/1;align-self:start;height:var(--city-height);position:sticky;top:0;z-index:-1;overflow:clip;pointer-events:none}
-.city img {width:100%;height:100%;object-fit:cover;object-position:left 52%}
+.city-scene,.city img {width:100%;height:100%}
+.city img {object-fit:cover;object-position:left center}
 .city::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 27%,var(--twilight) 52%,var(--night));mask-image:linear-gradient(transparent,currentColor 22%)}
 .history {grid-area:1/1;padding-block:clamp(96px,14svh,172px) clamp(116px,22svh,260px)}
 .employer {position:sticky;align-self:start;top:calc(var(--nav) + 8svh)}

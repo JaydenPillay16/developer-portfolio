@@ -151,12 +151,17 @@
   width:100%;
   height:clamp(82px,14vw,210px);
   bottom:calc(100% - clamp(48px,6vw,96px));
-  stroke:var(--color-accent);
   stroke-width:.95;
-  opacity:.56;
+  stroke-linecap:round;
+  background:
+    radial-gradient(ellipse 31% 49% at 23% 44%,#ff69172b,transparent),
+    radial-gradient(ellipse 36% 48% at 78% 48%,#357eff40,transparent);
+  opacity:.52;
   pointer-events:none;
-  mask-image:linear-gradient(90deg,transparent,#000 14%,#0009 55%,#0003);
+  mask-image:linear-gradient(90deg,transparent,#000 16% 84%,transparent);
 }
+.contours use:first-of-type {stroke-opacity:.54}
+.crest-halo,.crest-light,.headlights {display:none}
 .projects {
   min-height:100svh;
   display:grid;
@@ -187,14 +192,15 @@
   pointer-events:none;
   opacity:.19;
 }
-.city {mask-image:linear-gradient(transparent 5%,black 26% 87%,transparent)}
+.city {mask-image:linear-gradient(transparent,black 26% 87%,transparent)}
+.city-scene {position:relative}
 .city::before {z-index:1}
 @media(min-width:801px) {
   .city {
     width:min(100%,1774px);
     mask-image:linear-gradient(90deg,black 65%,transparent);
   }
-  .city img {
+  .city-scene {
     position:absolute;
     bottom:0;
     height:min(100%,887px);
@@ -285,7 +291,22 @@
     linear-gradient(transparent 64%,var(--aqua) 98%);
 }
 #education .wrap {position:relative}
-.certs {padding-bottom:clamp(60px,6vw,100px);box-shadow:0 -3px var(--ice)}
+.certs {position:relative;padding-bottom:clamp(60px,6vw,100px);box-shadow:0 -3px var(--ice)}
+.certs .wrap {position:relative}
+/* The fine engraving reuses the mountain paths, reflected across the fold. */
+.engraving {
+  position:absolute;
+  top:0;
+  right:0;
+  width:56%;
+  height:clamp(130px,15vw,238px);
+  stroke:#296398;
+  stroke-opacity:.32;
+  pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 40% 86%,transparent);
+}
+.engraving use {transform-origin:50% 50%}
+.engraving use+use {scale:1 -1;stroke:#b46138;stroke-opacity:.25}
 /* Keep the transparent cloud tops intact. Align the low point of the bank
    with the warm horizon, independently of the space reserved for the form. */
 #contact {
@@ -296,10 +317,18 @@
   overflow:clip;
   /* Cover subpixel rounding between the paper and the top of the sky. */
   box-shadow:0 -3px var(--color-paper);
+  background:linear-gradient(var(--color-paper) 4px,#dae9f8 calc(var(--horizon) * .52),#ffab76 var(--horizon),#ff995f calc(var(--return-height) * .72),var(--deep) var(--return-height));
+}
+.sundown {
+  --sun:max(1.14vw,6px);
+  position:absolute;
+  z-index:-2;
+  inset:0 0 auto;
+  height:var(--return-height);
+  pointer-events:none;
   background:
-    radial-gradient(circle at 50% var(--horizon),#fffef0 1.14vw,#ffecae 1.27vw,#ffba5755 2.1vw,transparent 8vw),
-    radial-gradient(ellipse 32% calc(var(--return-height) * .47) at 50% var(--horizon),#ffdb86 2%,#ffac5e80 23%,transparent 98%),
-    linear-gradient(var(--color-paper) 4px,#dae9f8 calc(var(--horizon) * .52),#ffab76 var(--horizon),#ff995f calc(var(--return-height) * .72),var(--deep) var(--return-height));
+    radial-gradient(circle at 50% 59%,#fffef0 var(--sun),#ffecae calc(var(--sun) * 1.1),#ffba5770 calc(var(--sun) * 2),transparent 9vw),
+    radial-gradient(ellipse 32% 47% at 50% 59%,#ffdb86 2%,#ffac5e80 23%,transparent 98%);
 }
 #contact::before {
   content:"";
@@ -348,7 +377,7 @@
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 60%;
+  object-position:55% 37%;
   mask-image:linear-gradient(transparent,#000 26% 78%,transparent);
 }
 body:has(#contact) {background:var(--deep)}
@@ -374,14 +403,18 @@ footer.wrap {color:var(--color-paper)}
     opacity:.34;
   }
   #skills::before {background:radial-gradient(ellipse 68% 38% at 76% 18%,#0e3370,transparent)}
+  .engraving {
+    width:100%;
+    height:88px;
+    stroke-width:1.5;
+    mask-image:linear-gradient(170deg,#0007,#0001 45%,transparent 67%),linear-gradient(90deg,transparent 57%,#000a);
+  }
   #education {--overlap:min(15vw,80px)}
   .panorama {height:clamp(238px,62vw,330px);margin-top:-26px}
   .panorama::before {top:-100px;mask-image:linear-gradient(transparent 35%,#000 77%,transparent)}
-  .panorama img {object-position:52% center}
 }
 @media(max-height:500px) and (orientation:landscape) {
   .panorama {height:clamp(138px,100svh - 248px,225px);margin-top:-28px}
-  .panorama img {object-position:50% 41%}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -393,6 +426,24 @@ footer.wrap {color:var(--color-paper)}
 @media(prefers-reduced-motion:no-preference) {
  @supports (animation-timeline:view()) and (animation-range:exit-crossing 0% exit-crossing 100%) {
   #home {view-timeline:--summit;view-timeline-inset:0}
+  /* Move through the title, past the portrait and into the cloud bank.
+     The ground layer (including the links) stays on the page plane. */
+  #home h1 span,.portrait,.cloud {
+    animation:part-title linear both;
+    animation-timeline:--summit;
+    animation-range:exit 0% exit 44%;
+  }
+  #home h1 span+span {--out:12%}
+  .portrait {
+    transform-origin:50% 25%;
+    animation-name:portrait-depth;
+    animation-range-end:exit 76%;
+  }
+  .cloud {
+    transform-origin:50% 48%;
+    animation-name:cross-cloud;
+    animation-range-end:exit 84%;
+  }
   .sky::before,.cloud::before,.cloud::after {
     animation:ridge-drift linear both;
     animation-timeline:--summit;
@@ -404,6 +455,22 @@ footer.wrap {color:var(--color-paper)}
      Stop the zoom before reading starts, then let the sky drift overhead. */
   .opening {timeline-scope:--dawn}
   #about {view-timeline:--dawn;view-timeline-inset:0}
+  @media(min-width:801px) {
+    .opening::after {
+      content:"";
+      position:absolute;
+      grid-area:2/1;
+      inset:0 0 auto;
+      height:clamp(200px,28vw,500px);
+      translate:0 -70%;
+      background:var(--mist-bank) right 48% / 76% auto no-repeat;
+      mask-image:radial-gradient(ellipse 30% 48% at 51% 51%,black 25%,transparent);
+      pointer-events:none;
+      animation:mist-pass ease-in-out both;
+      animation-timeline:--dawn;
+      animation-range:cover 0px cover 83svh;
+    }
+  }
   .about-scene::before {
     transform-origin:left 54%;
     /* Keep both durations automatic through CSS minification. An explicit
@@ -422,10 +489,25 @@ footer.wrap {color:var(--color-paper)}
     animation-range:cover 0px cover 52svh;
   }
   .contours {
-    transform-origin:left center;
+    view-timeline:--ridge-line;
+    view-timeline-inset:0;
     animation:trace-ridge linear both;
-    animation-timeline:view(block 0);
-    animation-range:entry 0% cover 56%;
+    animation-timeline:--ridge-line;
+  }
+  .crest-halo,.crest-light {
+    display:block;
+    stroke:#fff2d7;
+    stroke-width:2.5;
+    stroke-dasharray:.18 1;
+    animation:light-run cubic-bezier(.35,.06,.56,.97) both;
+    animation-timeline:--ridge-line;
+    animation-range:cover 10% cover 86%;
+  }
+  .crest-halo {
+    stroke:#ff712b;
+    stroke-width:12;
+    filter:blur(6px);
+    stroke-dasharray:.24 1;
   }
   .projection {
     animation:project-rise linear both;
@@ -437,7 +519,12 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:--work;
   }
   #skills {view-timeline:--skills}
-  #skills::after {animation:drift linear both;animation-timeline:--skills}
+  #skills::after {
+    animation:drift linear both;
+    animation-timeline:--skills;
+    animation-range:exit 0% exit 100%;
+    transform-origin:50% 80%;
+  }
   /* The icon rides the glass plate. All three planes converge on the
      original illustration before the visitor starts exploring a skill. */
   .skill-stack {view-timeline:--assembly;view-timeline-inset:0}
@@ -450,9 +537,44 @@ footer.wrap {color:var(--color-paper)}
   .skill-stack>img+img {--offset:11%}
   .glass-plate {--offset:-9%}
   #experience {view-timeline:--city;view-timeline-inset:0}
-  .city img {
+  .city-scene {
     animation:skyline linear both;
     animation-timeline:--city;
+    transform-origin:25% 64%;
+  }
+  /* Both lanes follow the bends in the photograph. The light crosses the
+     road once as the roles pass, at the visitor's own scrolling speed. */
+  .headlights {
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    stroke-linecap:round;
+  }
+  .headlights path {
+    stroke:#fff5c7;
+    stroke-width:1.25;
+    stroke-dasharray:.21 1;
+    animation:light-run linear both;
+    animation-timeline:--city;
+    animation-range:cover 66svh cover 77%;
+  }
+  .headlights path+path {
+    stroke:#ffcd83;
+    stroke-width:1;
+    stroke-dasharray:.25 1;
+    animation-range:cover 100svh cover 87%;
+  }
+  .city::after {
+    content:"";
+    position:absolute;
+    inset:0 0 26%;
+    background:var(--mist-bank) 92% 68% / max(154%,130svh) auto no-repeat;
+    mask-image:linear-gradient(transparent,#000 41%,transparent 91%);
+    animation:lift-fog ease-in-out both;
+    animation-timeline:--city;
+    animation-range:cover 0px cover 115svh;
   }
   .daybreak {
     view-timeline:--daybreak;
@@ -479,19 +601,53 @@ footer.wrap {color:var(--color-paper)}
     animation-name:sun-spill;
   }
   .daybreak-bank {animation-name:daybreak-drift}
+  .engraving {view-timeline:--paper;view-timeline-inset:0}
+  .engraving use {
+    animation:unfold cubic-bezier(.26,.06,.24,1) both;
+    animation-timeline:--paper;
+    animation-range:cover 3% cover 76%;
+  }
+  .engraving use+use {--fold:14%;animation-range-end:cover 90%}
   #contact {view-timeline:--return;view-timeline-inset:0}
-  #contact::before {
-    animation:cloud-descent linear both;
+  /* Follow the sun itself through the viewport. On a tall phone the sky is
+     much shorter than the form, so section percentages would lag behind. */
+  .sundown,.sundown::before,#contact::before {
+    animation:sunset linear both;
     animation-timeline:--return;
-    animation-range:entry 0% cover 68%;
+    animation-range:cover var(--horizon) cover calc(var(--horizon) + 100svh);
+  }
+  .sundown::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-conic-gradient(from 9deg at 50% 59%,
+      transparent 0deg,#fff4bf66 7deg,transparent 12deg 21deg,#fff7cc44 25deg,transparent 30deg);
+    mask-image:radial-gradient(ellipse 49% 45% at 50% 59%,#000 11%,transparent 92%);
+    transform-origin:50% 59%;
+    animation-name:shafts;
+  }
+  #contact::before {
+    transform-origin:50% 56%;
+    animation-name:cloud-descent;
   }
   .panorama {view-timeline:--orbit;view-timeline-inset:0}
-  .panorama img,.panorama::before {
+  .panorama img,.panorama::before,.panorama::after {
     animation:earthrise cubic-bezier(.22,.57,.34,1) both;
     animation-timeline:--orbit;
     animation-range:entry 0% entry 100%;
   }
   .panorama::before {animation-name:starlight}
+  /* The image crop and both axes of the highlight pivot on the same sunrise. */
+  .panorama::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 25% 1% at 55% 37%,#fffcd8,transparent),
+      radial-gradient(ellipse 9% 13% at 55% 37%,#ffeeae,#ff882073 36%,transparent),
+      radial-gradient(ellipse 40% 24% at 55% 37%,#ff612045,transparent);
+    animation-name:orbit-flare;
+  }
   footer.wrap {position:relative;border-top-color:transparent;view-timeline:--closing;view-timeline-inset:0}
   footer.wrap::before {
     content:"";position:absolute;inset:-1px 0 auto;height:1px;background:#c7deff2b;
@@ -507,11 +663,25 @@ footer.wrap {color:var(--color-paper)}
     }
     .statement {transform-origin:center top}
     .city {view-timeline:--mobile-city;view-timeline-inset:0}
-    .city img {animation-timeline:--mobile-city}
+    .city-scene,.city::after,.headlights path {animation-timeline:--mobile-city}
+    .city::after {animation-range:cover 0% cover 59%}
+    .headlights path {animation-range:cover 17% cover 92%}
+    .headlights path+path {animation-range:cover 31% cover 97%}
   }
  }
 }
 @keyframes ridge-drift {to {transform:translateY(22%)}}
+@keyframes part-title {to {transform:translateX(var(--out,-12%));opacity:0}}
+@keyframes portrait-depth {
+  44% {opacity:1}
+  to {transform:translateY(10%) scale(1.14);opacity:0}
+}
+@keyframes cross-cloud {to {transform:translateY(-6%) scale(1.22)}}
+@keyframes mist-pass {
+  from {opacity:0;transform:translate(4%,18%) scale(.87)}
+  43% {opacity:.87}
+  to {opacity:0;transform:translate(-7%,-28%) scale(1.32)}
+}
 @keyframes cloud-rise {to {transform:translate(2%,-13%)}}
 @keyframes first-light {
   from {opacity:.06}
@@ -537,7 +707,21 @@ footer.wrap {color:var(--color-paper)}
   from {transform:translate(1.5%,3%)}
   to {transform:translate(-1.5%,-1%)}
 }
-@keyframes cloud-descent {from {transform:translate(-1%,4%)} to {transform:translate(1%,-2%)}}
+@keyframes sunset {
+  from {transform:translateY(-16%);opacity:.25}
+  46% {opacity:1}
+  69% {opacity:1}
+  to {transform:translateY(8%);opacity:.5}
+}
+@keyframes shafts {
+  from {transform:rotate(-8deg) scale(.74);opacity:0}
+  46% {opacity:.96}
+  to {transform:rotate(9deg) scale(1.28);opacity:0}
+}
+@keyframes cloud-descent {
+  from {transform:translate(-1%,5%) scale(1.14)}
+  to {transform:translate(1%,-3%)}
+}
 @keyframes pass-through {to {transform:translate(5%,-32%)}}
 @keyframes near-mist {to {transform:translate(6%,-26%)}}
 @keyframes dawn-in {from {scale:.62;opacity:.32} to {scale:1;opacity:1}}
@@ -546,18 +730,37 @@ footer.wrap {color:var(--color-paper)}
 }
 @keyframes backlight {from {translate:0 6%} to {translate:0 -6%}}
 @keyframes story-in {from {transform:translateY(24px) scale(.8)} to {transform:none}}
-@keyframes drift {from {transform:translateY(10%)} to {transform:translateY(-12%)}}
-@keyframes trace-ridge {
-  from {opacity:0;transform:scale(.68,.32)}
-  44% {opacity:.56;transform:scale(.92,1)}
-  to {opacity:.32;transform:scale(1.06,.82)}
+@keyframes drift {
+  from {opacity:.14;transform:translateY(12%)}
+  58% {opacity:.42}
+  to {opacity:.13;transform:translateY(-7%) scale(1.22)}
 }
+@keyframes trace-ridge {
+  from {opacity:0;transform:scale(1.15,.06)}
+  45% {opacity:1;transform:scale(1,1)}
+  to {opacity:.16;transform:scale(1.13,.35)}
+}
+@keyframes light-run {from {stroke-dashoffset:.27} to {stroke-dashoffset:-1}}
+@keyframes unfold {from {transform:translateX(var(--fold,-14%)) scaleY(.08);opacity:0} to {transform:none;opacity:1}}
 @keyframes assemble {from {transform:translateY(var(--offset));opacity:.35} to {transform:none;opacity:1}}
 @keyframes starlight {from {transform:translateY(-8%);opacity:.35} to {transform:none;opacity:1}}
 @keyframes project-rise {from {transform:translateY(14%) scale(.85);opacity:0} to {transform:none;opacity:1}}
 @keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
-@keyframes skyline {from {transform:translateY(5%)} to {transform:none}}
+@keyframes skyline {
+  from {transform:translateY(-6%) scale(1.15)}
+  55% {transform:scale(1.04)}
+  to {transform:none}
+}
+@keyframes lift-fog {
+  from {transform:translate(-5%,21%) scale(1.14);opacity:.5}
+  to {transform:translate(4%,-25%) scale(1.1);opacity:0}
+}
 @keyframes earthrise {from {transform:translateY(16%) scale(1.06);opacity:.55} to {transform:none;opacity:1}}
+@keyframes orbit-flare {
+  from {transform:translateY(16%) scale(1.06);opacity:0}
+  73% {opacity:1}
+  to {transform:none;opacity:.18}
+}
 
 /* View timelines use native scroll offsets. No synthetic wheel, touch or anchor handling. */
 @media(prefers-reduced-motion:no-preference) {
