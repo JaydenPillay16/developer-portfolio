@@ -122,19 +122,28 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 
 ## Lighthouse
 
-Lighthouse 13.7.0 measured [the deployed homepage](https://www.jayden-pillay.co.za/) at [`6303049`](https://github.com/JaydenPillay16/developer-portfolio/commit/6303049) on 28 December 2026 (UTC). Each score is the median of three runs with the standard mobile or desktop preset in headless Chromium 156.
+Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). The linked reports show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
 
-| Profile | Performance | Accessibility | Best Practices | SEO |
+| Google report | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
-| Mobile | 91 | 100 | 100 | 100 |
-| Desktop | 98 | 100 | 100 | 100 |
+| [Mobile](https://pagespeed.web.dev/analysis/https-www-jayden-pillay-co-za/lioz5gu03j052l1xtm2iio?form_factor=mobile) | 100 | 100 | 100 | 100 |
+| [Desktop](https://pagespeed.web.dev/analysis/https-www-jayden-pillay-co-za/lioz5gu03j052l1xtm2iio?form_factor=desktop) | 100 | 100 | 100 | 100 |
 
-| Profile | Performance runs | Median Largest Contentful Paint | Median Total Blocking Time | Median Cumulative Layout Shift |
-|:---|:---|---:|---:|---:|
-| Mobile | 82, 91, 99 | 1.8 s | 340 ms | 0 |
-| Desktop | 98, 85, 100 | 0.5 s | 120 ms | 0.001 |
+| Profile | First Contentful Paint | Largest Contentful Paint | Total Blocking Time | Cumulative Layout Shift | Speed Index |
+|:---|---:|---:|---:|---:|---:|
+| Mobile | 0.9 s | 1.4 s | 0 ms | 0.02 | 1.7 s |
+| Desktop | 0.3 s | 0.4 s | 0 ms | 0.001 | 0.8 s |
 
-All six runs scored 100 for accessibility, best practices and SEO. Mobile blocking time varied from 70 to 600 ms. These are lab results. The host CPU benchmark changed substantially between the baseline and the deployed runs, so the file sizes above are a more reliable comparison of the cleanup.
+These are lab measurements. PageSpeed had no real-user data for this page. Scores vary with the device, network and test environment.
+
+### Local cross-check
+
+Three separate runs per device against the same deployment used Lighthouse 13.7.0 in headless Chromium 156 with the standard presets and storage reset between runs. Lighthouse flagged a slower-than-expected host CPU on all three mobile runs. All six scored 100 for accessibility, best practices and SEO.
+
+| Profile | Performance runs | Median performance | Median Largest Contentful Paint | Median Total Blocking Time | Median Cumulative Layout Shift |
+|:---|:---|---:|---:|---:|---:|
+| Mobile | 62, 81, 89 | 81 | 2.1 s | 700 ms | 0 |
+| Desktop | 80, 100, 100 | 100 | 0.6 s | 30 ms | 0 |
 
 The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project illustrations and skyline reserve space in HTML. The page measures the Experience timeline as it approaches the viewport.
 
