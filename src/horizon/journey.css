@@ -8,6 +8,31 @@
     --mist-bank:url('./mist-small.avif');
   }
 }
+/* Skip distant layouts until they approach the viewport. After the first
+   visit, auto reuses the measured height.
+   Keep the overlapping sky transitions and sticky project rail in flow. */
+@media screen {
+  /* Hash links and navigation cuts need exact offsets even on a cold load. */
+  main:not(:has(:target)):not(.navigated) :is(#skills .explorer,#experience,#education .wrap,.certs,#contact .wrap) {
+    content-visibility:auto;
+  }
+  #skills .explorer,#contact .wrap {overflow-clip-margin:12px}
+  #skills .explorer {contain-intrinsic-block-size:auto 540px}
+  #education .wrap {
+    contain-intrinsic-block-size:auto 430px;
+    overflow-clip-margin:84px;
+  }
+  #contact .wrap {contain-intrinsic-block-size:auto 372px}
+  #experience {contain-intrinsic-block-size:auto calc(1030px + 60svh)}
+  .certs {contain-intrinsic-block-size:auto 960px}
+}
+@media screen and (max-width:800px) {
+  #skills .explorer {contain-intrinsic-block-size:auto 475px}
+  #education .wrap {contain-intrinsic-block-size:auto 500px}
+  #contact .wrap {contain-intrinsic-block-size:auto 660px}
+  #experience {contain-intrinsic-block-size:auto 1700px}
+  .certs {contain-intrinsic-block-size:auto 1020px}
+}
 /* Every scene has a complete still composition. Only the scenery crosses sections. */
 .opening {
   display:grid;

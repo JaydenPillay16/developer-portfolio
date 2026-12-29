@@ -66,7 +66,9 @@ export function useProjectRail(count:number){
         window.scrollBy({top:stop*step-y,behavior:'instant'})
       },120)
     }
-    // ResizeObserver supplies the initial height without forcing layout during hydration.
+    // For a deep link the browser needs the rail's scroll distance before
+    // positioning the anchor. Ordinary visits can wait for the first resize.
+    if(location.hash)measure()
     const size=new ResizeObserver(measure)
     size.observe(frame)
     const visibility=new IntersectionObserver(([entry])=>{

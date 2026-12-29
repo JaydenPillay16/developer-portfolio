@@ -107,6 +107,12 @@ try {
   const toggle=mobile.locator('.toggle')
   const menu=mobile.locator('nav')
   await mobile.waitForSelector('header[data-section="Education"]')
+  await mobile.waitForFunction(()=>{
+    const section=document.querySelector('#education')
+    const expected=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      +parseFloat(getComputedStyle(section).scrollMarginTop)
+    return Math.abs(section.getBoundingClientRect().top-expected)<1
+  })
   await toggle.tap()
   await menu.waitFor({state:'visible'})
   await mobile.waitForTimeout(330)

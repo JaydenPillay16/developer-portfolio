@@ -22,6 +22,8 @@ export function useSectionTransitions(){
       const mode=target.id==='about' ? 'dawn' : target.id==='education' ? 'education' :
         ['home','contact'].includes(target.id) ? 'clouds' : 'panel'
       const land=()=>{
+        // pushState doesn't set :target. Resolve distant heights before the cut.
+        document.querySelector('main')!.classList.add('navigated')
         if(location.hash!==link.hash)history.pushState(null,'',link.hash)
         target.scrollIntoView({behavior:'instant',block:'start'})
         if(event.detail===0){
