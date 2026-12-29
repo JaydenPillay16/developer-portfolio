@@ -186,7 +186,6 @@
   .p-form small {font-size:14px;margin-top:6px}
   .p-form button {justify-self:stretch;font-size:16px;margin-top:6px}
   .p-form [role=status] {font-size:15px;text-align:center}
-  .panorama {--view-height:clamp(270px,39svh,390px)}
 }
 @media (max-width:640px) {
   dialog {

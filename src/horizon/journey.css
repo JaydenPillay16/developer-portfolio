@@ -304,19 +304,32 @@
     linear-gradient(transparent 45%,rgb(3 19 40/.35) 54%,var(--deep) 75%);
   pointer-events:none;
 }
+/* Let the night sky extend behind the form. Keep the sun and the city
+   lights clear of the controls, even when validation adds more lines. */
 .panorama {
-  --view-height:clamp(330px,28vw,540px);
-  height:var(--view-height);
   position:relative;
+  z-index:-1;
+  pointer-events:none;
   display:block;
-  overflow:clip;
-  mask-image:linear-gradient(transparent 3%,#000 26% 77%,transparent);
+  height:max(320px,27vw);
+  margin-top:min(-46px,-5vw);
+}
+.panorama::before {
+  content:"";
+  position:absolute;
+  inset:-280px 0 65%;
+  background:url('./stars.svg') center bottom/640px 320px;
+  mask-image:linear-gradient(transparent,#000 74%,transparent),
+    radial-gradient(ellipse 42% 80% at 73% 0,transparent 65%,#000);
+  mask-composite:intersect;
 }
 .panorama img {
+  position:relative;
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 29%;
+  object-position:50% 60%;
+  mask-image:linear-gradient(transparent,#000 26% 78%,transparent);
 }
 body:has(#contact) {background:var(--deep)}
 footer.wrap {color:var(--color-paper)}
@@ -325,13 +338,11 @@ footer.wrap {color:var(--color-paper)}
 @media(min-width:801px) {
   #contact .p-form {row-gap:18px}
   #contact textarea {height:100px}
-  .panorama {--view-height:clamp(280px,calc(100svh - var(--nav) - 509px),580px)}
 }
 @media(min-width:801px) and (max-height:840px) {
   #contact .p-form {row-gap:13px}
   #contact input {min-height:40px;padding-block:6px}
   #contact textarea {min-height:80px;height:80px}
-  .panorama {--view-height:clamp(250px,calc(100svh - var(--nav) - 441px),355px)}
 }
 @media(max-width:800px) {
   .contours {width:155%;left:-23%}
@@ -344,8 +355,13 @@ footer.wrap {color:var(--color-paper)}
   }
   #skills::before {background:radial-gradient(ellipse 68% 38% at 76% 18%,#0e3370,transparent)}
   #education {--overlap:min(15vw,80px)}
-  .panorama {--view-height:clamp(305px,40svh,410px)}
-  .panorama img {object-position:76% center}
+  .panorama {height:clamp(238px,62vw,330px);margin-top:-26px}
+  .panorama::before {top:-100px;mask-image:linear-gradient(transparent 35%,#000 77%,transparent)}
+  .panorama img {object-position:52% center}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .panorama {height:clamp(138px,100svh - 248px,225px);margin-top:-28px}
+  .panorama img {object-position:50% 41%}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -435,23 +451,13 @@ footer.wrap {color:var(--color-paper)}
     animation-timeline:--return;
     animation-range:entry 0% cover 68%;
   }
-  .panorama {view-timeline:--sunset;view-timeline-inset:0}
-  .panorama img {
-    animation:sunset linear both;
-    animation-timeline:--sunset;
+  .panorama {view-timeline:--orbit;view-timeline-inset:0}
+  .panorama img,.panorama::before {
+    animation:earthrise cubic-bezier(.22,.57,.34,1) both;
+    animation-timeline:--orbit;
     animation-range:entry 0% entry 100%;
   }
-  /* Two soft edges open around the sun. The picture and form keep their
-     original dimensions and the edges clear before the footer arrives. */
-  .panorama::before,.panorama::after {
-    content:"";position:absolute;z-index:1;inset:0 auto 0 -1%;
-    width:55%;pointer-events:none;
-    background:linear-gradient(to right,var(--deep) 61%,transparent);
-    animation:open-sky cubic-bezier(.42,.06,.25,1) both;
-    animation-timeline:--sunset;
-    animation-range:entry 0% entry 82%;
-  }
-  .panorama::after {left:auto;right:-1%;scale:-1 1}
+  .panorama::before {animation-name:starlight}
   footer.wrap {position:relative;border-top-color:transparent;view-timeline:--closing;view-timeline-inset:0}
   footer.wrap::before {
     content:"";position:absolute;inset:-1px 0 auto;height:1px;background:#c7deff2b;
@@ -497,11 +503,11 @@ footer.wrap {color:var(--color-paper)}
   to {opacity:.32;transform:scale(1.06,.82)}
 }
 @keyframes assemble {from {transform:translateY(var(--offset));opacity:.35} to {transform:none;opacity:1}}
-@keyframes open-sky {from {transform:none} to {transform:translateX(-100%)}}
+@keyframes starlight {from {transform:translateY(-8%);opacity:.35} to {transform:none;opacity:1}}
 @keyframes project-rise {from {transform:translateY(14%) scale(.85);opacity:0} to {transform:none;opacity:1}}
 @keyframes valley {from {transform:translateY(-6%)} to {transform:translateY(6%)}}
 @keyframes skyline {from {transform:translateY(5%)} to {transform:none}}
-@keyframes sunset {from {transform:translateY(3%)} to {transform:none}}
+@keyframes earthrise {from {transform:translateY(16%) scale(1.06);opacity:.55} to {transform:none;opacity:1}}
 
 /* View timelines use native scroll offsets. No synthetic wheel, touch or anchor handling. */
 @media(prefers-reduced-motion:no-preference) {

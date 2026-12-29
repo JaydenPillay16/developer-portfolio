@@ -98,7 +98,7 @@ try{
   })
   assert(Math.abs(landscape.ridgeRatio-2)<.01,'Avoid stretching the hero ridge')
   assert(landscape.sharedCloud)
-  assert.deepEqual(landscape.photos,width<=800?[1250,960]:[1774,1774])
+  assert.deepEqual(landscape.photos,width<=800?[1250,1296]:[1774,2172])
   const about=await page.locator('.about-scene').evaluate(el=>{
     const cloud=getComputedStyle(el,'::before')
     return {width:parseFloat(cloud.width),height:parseFloat(cloud.height),overlay:getComputedStyle(el,'::after').content}
@@ -202,20 +202,25 @@ try{
   const landed=await contactBank()
   assert(landed.drift<beforeContact.drift && landed.top>landed.header,'Contact must land clear of the navigation')
   assert.equal(await page.locator('header').getAttribute('data-section'),'Contact')
-  const aperture=()=>page.locator('.panorama').evaluate(el=>{
-    const style=getComputedStyle(el,'::before')
-    return style.transform==='none'?0:-new DOMMatrixReadOnly(style.transform).m41/parseFloat(style.width)
+  const stars=()=>page.locator('.panorama').evaluate(el=>{
+    const t=getComputedStyle(el,'::before').transform
+    return t==='none'?0:new DOMMatrixReadOnly(t).m42
   })
-  await reveal('.panorama img',.88)
-  const opening=await aperture()
-  assert(opening>0 && opening<1,'The sky should open gradually')
+  const orbit=await reveal('.panorama img',.88)
+  assert(orbit[0]>1 && orbit[1]>0 && orbit[2]<1 && (await stars())<0,'Earth and stars should move at different depths')
   await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}))
   await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-1)
-  assert(Math.abs(1-await aperture())<.01,'The sunset should be fully visible above the footer')
+  assert.equal(await stars(),0)
+  assert(await page.locator('.panorama img').evaluate(img=>{
+    const box=img.getBoundingClientRect()
+    return getComputedStyle(img).opacity==='1' && box.bottom<=document.querySelector('footer').getBoundingClientRect().top+1
+  }),'The horizon should settle above the footer')
+  assert.deepEqual(await reveal('.panorama img',.88),orbit,'The horizon should retrace its path on reverse scroll')
   await page.emulateMedia({reducedMotion:'reduce'})
   assert.deepEqual(await daybreak(.76),await daybreak(.08))
   assert.equal((await contactBank()).drift,0)
-  assert.equal(await aperture(),0)
+  assert.equal(await stars(),0)
+  assert.deepEqual(await reveal('.panorama img',.88),[1,0,1])
   assert.deepEqual(await reveal('.issuer button img',.9),[1,0,1])
   assert.deepEqual(await reveal('.glass-plate',.72),[1,0,1])
   for(const i of [0,1])assert.equal(await school(i,.88),0)

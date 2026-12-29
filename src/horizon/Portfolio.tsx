@@ -276,8 +276,8 @@ export default function Portfolio(){
           <ContactForm/>
         </div>
         <picture className="panorama" aria-hidden="true">
-          <source media="(max-width: 800px)" srcSet={sunsetSmall} width="960" height="480"/>
-          <img src={sunset} width="1774" height="887" loading="lazy" decoding="async" alt=""/>
+          <source media="(max-width: 800px)" srcSet={sunsetSmall} width="1296" height="432"/>
+          <img src={sunset} width="2172" height="724" loading="lazy" decoding="async" alt=""/>
         </picture>
       </section>
     </main>

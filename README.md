@@ -19,22 +19,23 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 - **[Education](https://www.jayden-pillay.co.za/#education)** and **[Certifications](https://www.jayden-pillay.co.za/#certifications)** cover my qualifications and professional credentials.
 - **[Contact](https://www.jayden-pillay.co.za/#contact)** includes the email form and professional links.
 
-## From sunrise to sunset
+## From the Drakensberg to orbit
 
 The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the mountains recede and two crops of the same cloud bank rise at different speeds in front of the portrait.
 
 Orange contour lines stretch across the ridge as Projects enters. Clouds carry Skills into the Johannesburg skyline. Below the last role in Experience, one cloud bank rises across the city lights as the sky brightens behind it. The scene reuses the hero’s transparent AVIF at its original 2:1 proportions. CSS ties both movements to scroll position so they reverse together. Reduced motion and browsers without scroll timelines show a still sunrise.
 
-At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. The sunset opens from the centre above the footer. The form fields and buttons stay in place throughout.
+At Contact the transparent cloud bank moves across a warm horizon. The navigation switches to Contact as that sky reaches the top of the screen. Below the form, a view of southern Africa from orbit rises into frame. A separate [star field](src/horizon/stars.svg) drifts behind the controls as the coastline and city lights come into view. The illustration has a dedicated phone crop and a shorter frame for landscape phones.
 
 [CSS scroll timelines](src/horizon/journey.css) control each layer. Reversing the scroll reverses the motion. The effect needs no video, animation library or JavaScript scroll handler. Reduced motion and browsers without scroll timelines get the still compositions.
 
-Each screen size loads five AVIF files for the full journey. The hero preloads the ridge and a single transparent cloud bank. The skyline and sunset load lazily. These are image file sizes, excluding the portrait, illustrations and page code.
+Each screen size loads five AVIF files for the full journey. The hero preloads the ridge and a single transparent cloud bank. The skyline and orbital panorama load lazily. These are image file sizes, excluding the portrait, illustrations and page code.
 
 | Scenery | Up to 800 px | Above 800 px |
 |:---|---:|---:|
 | Hero ridge and clouds | 24,438 bytes | 73,380 bytes |
-| All five backgrounds, including the hero | 76,140 bytes | 204,421 bytes |
+| Orbital panorama | 23,024 bytes | 58,684 bytes |
+| All five backgrounds, including the hero | 75,416 bytes | 202,813 bytes |
 
 As About enters, the sunrise expands from the left and the introduction scales up to full size. The text settles first while the cloud continues to drift. Choosing About from the navigation gives the same zoom through a short view transition. On desktop the cloud retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
@@ -105,12 +106,12 @@ On a homepage visit, the glass lens and project gallery take their first measure
 
 The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
 
-These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). The five scenery images and the portrait are unchanged.
+These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). The closing scene uses a new AVIF. The portrait and the other four scenery images are unchanged.
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 113,206 bytes |
-| Main JavaScript | 276,081 bytes | 78,019 bytes |
+| HTML with styles | 112,093 bytes | 114,272 bytes |
+| Main JavaScript | 276,081 bytes | 78,020 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -122,7 +123,7 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 
 ## Lighthouse
 
-Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). The linked reports show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
+Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). These reports predate the orbital background. They show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
 
 | Google report | Performance | Accessibility | Best Practices | SEO |
 |:---|---:|---:|---:|---:|
@@ -189,7 +190,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks lens alignment, dragging, cancellation, keyboard navigation, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the sunset reveal and reduced motion.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It measures hero parallax, the About zoom, both scroll directions in Projects and Education, the Skills layers, the Experience fade, badge rotation, the orbital reveal in both directions and reduced motion.
 
 ## Project structure
 
