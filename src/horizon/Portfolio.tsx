@@ -145,7 +145,12 @@ function Hero(){
     <div className="wrap stage">
       <h1><span><b>Jayden</b></span>{' '}<span><b>Pillay</b></span></h1>
 
-      <div className="portrait"><img src="/images/hero-portrait-cutout.webp" alt="Jayden Pillay" width="1000" height="1075" fetchPriority="high"/></div>
+      <div className="portrait">
+        <img src="/images/hero-portrait-cutout.webp"
+          srcSet="/images/portrait-840.webp 840w, /images/hero-portrait-cutout.webp 1000w"
+          sizes="(max-width: 539px) min(139vw, 58svh), (max-width: 800px) and (min-height: 541px) min(139vw, 58svh), min(67vw, 96svh)"
+          alt="Jayden Pillay" width="1000" height="1075" fetchPriority="high"/>
+      </div>
     </div>
     <div className="cloud" aria-hidden="true"/>
     <div className="wrap ground">
@@ -245,13 +250,13 @@ function Projects(){
           </div>
           <div className="project-rail" ref={rail} tabIndex={-1}>
             {projects.map((project,i)=>
-              <article key={project.client} id={'work-'+i} role="tabpanel" aria-labelledby={'client-'+i}
+              <div key={project.client} id={'work-'+i} role="tabpanel" aria-labelledby={'client-'+i}
                 tabIndex={i===index?0:-1} aria-hidden={i!==index}>
                 <div className="discipline">{project.category}</div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <ul>{project.technologies.map(t=><li key={t}><span aria-hidden>{projectIcon(t)}</span>{t}</li>)}</ul>
-              </article>
+              </div>
             )}
           </div>
         </div>

@@ -47,7 +47,9 @@ export function useProjectRail(count:number){
     function direct(){manual.current=true}
     function wheel(event:WheelEvent){if(event.deltaX || event.shiftKey)direct()}
     function sync(){
-      const offset=track.scrollLeft/(track.scrollWidth-track.clientWidth)
+      const travel=track.scrollWidth-track.clientWidth
+      if(travel<=0)return
+      const offset=track.scrollLeft/travel
       const progress=Math.max(0,Math.min(1,offset))*(count-1)
       setIndex(Math.round(progress))
       line.style.transform='translateX('+progress*100+'%)'

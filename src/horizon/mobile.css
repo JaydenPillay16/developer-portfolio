@@ -9,7 +9,7 @@
   .project-scene {margin:0 -5% 0 0;width:min(62%,315px);min-width:0}
   .clients button {font-size:clamp(14px,4.25vw,21px);padding:12px 0}
   .discipline {font-size:14px;margin:22px 0 8px}
-  .projects article h3 {font-size:clamp(25px,7vw,34px);margin-bottom:12px}
+  .projects [role=tabpanel] h3 {font-size:clamp(25px,7vw,34px);margin-bottom:12px}
   .atlas {display:flex;align-items:center;justify-content:space-between}
   .skill-stack {margin:0 -5% 0 0;width:min(66%,315px)}
   .explorer summary {font-size:clamp(20px,5.65vw,26px);line-height:1.14;gap:12px;padding-block:20px}

@@ -173,11 +173,20 @@ export function useLens(active:string){
 
 export function useInitialSection() {
   useEffect(() => {
-    if (location.hash) {
-      const section = document.getElementById(location.hash.slice(1))
-      void document.fonts.ready.then(() => {
-        if (section && location.hash === "#" + section.id) section.scrollIntoView({behavior:"instant"})
+    const hash=location.hash
+    if(!hash)return
+    const section=document.getElementById(hash.slice(1))
+    if(!section)return
+    // Let the first resize observers settle the gallery height after fonts
+    // load, before aligning a deep link with the fixed navigation.
+    let frame=0
+    let cancelled=false
+    void document.fonts.ready.then(()=>{
+      if(cancelled)return
+      frame=requestAnimationFrame(()=>{
+        if(location.hash===hash)section.scrollIntoView({behavior:'instant'})
       })
-    }
+    })
+    return ()=>{cancelled=true;cancelAnimationFrame(frame)}
   }, [])
 }

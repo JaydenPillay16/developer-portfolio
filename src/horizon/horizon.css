@@ -153,9 +153,9 @@ header :focus-visible,#home :focus-visible,#contact :focus-visible,.projects :fo
   display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
   overscroll-behavior-x:contain;scrollbar-width:none;gap:12%;
 }
-.project-rail article {flex:0 0 100%;min-width:0;scroll-snap-align:start;outline-offset:-2px}
+.project-rail [role=tabpanel] {flex:0 0 100%;min-width:0;scroll-snap-align:start;outline-offset:-2px}
 .discipline {margin:clamp(26px,3vw,48px) 0 12px;color:var(--aqua);font-weight:550}
-.projects article h3 {
+.projects [role=tabpanel] h3 {
   font-size:clamp(30px,3vw,48px);line-height:1.06;letter-spacing:-.05em;
   margin-bottom:18px;max-width:22ch;
 }

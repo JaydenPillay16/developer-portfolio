@@ -33,6 +33,15 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   await page.waitForTimeout(2200)
   const start=sum()
+  const portrait=await page.locator('.portrait img').evaluate(img=>({
+    file:new URL(img.currentSrc).pathname,
+    preloads:document.head.querySelectorAll('link[as=image][imagesrcset]').length,
+    requests:performance.getEntriesByType('resource').filter(r=>r.name.includes('portrait-')).length
+  }))
+  assert.deepEqual(portrait,{
+    file:width<=800?'/images/portrait-840.webp':'/images/hero-portrait-cutout.webp',
+    preloads:1,requests:1
+  },'The responsive preload and portrait must select the same single file')
   const initialScripts=[...assets].filter(([path])=>path.endsWith('.js'))
   const scriptBytes=initialScripts.reduce((sum,[,bytes])=>sum+bytes,0)
   assert(scriptBytes>0 && scriptBytes<90000,'Check the production renderer and initial script size')

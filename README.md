@@ -118,14 +118,16 @@ Certification badges turn gently into view and face forward on keyboard focus. A
 
 On a homepage visit, the glass lens and project gallery take their first measurements from ResizeObserver after layout. The browser can defer layout for distant content from Skills through Contact with `content-visibility: auto`. The parallax layers and sticky project rail stay in place. Direct links and navigation transitions use exact section sizes, including the gallery's horizontal scroll distance.
 
+The browser chooses an 840 px portrait (45,716 bytes) or the original 1,000 px portrait (54,048 bytes) based on screen size and pixel density. The prerender step moves React’s responsive preload into the document head so the browser can discover the right image before parsing the page styles. The performance test checks that the preload and the visible portrait share a single request.
+
 The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
 
 These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). Afterglow reuses the portrait, fonts and cloud artwork. The sunset ridge also appears behind the project illustrations.
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 127,620 bytes |
-| Main JavaScript | 276,081 bytes | 79,357 bytes |
+| HTML with styles | 112,093 bytes | 127,901 bytes |
+| Main JavaScript | 276,081 bytes | 79,676 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -136,6 +138,14 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 ```
 
 ## Lighthouse
+
+### Afterglow baseline
+
+Lighthouse 13.9.1 audited the [live homepage](https://www.jayden-pillay.co.za/) at [`93244d9`](https://github.com/JaydenPillay16/developer-portfolio/commit/93244d9) with three fresh loads per profile. Mobile performance scored 76, 100 and 98. Desktop scored 100, 98 and 99. All six runs scored 100 for accessibility, best practices and SEO.
+
+The reports flagged excess portrait pixels on mobile. A separate agentic browsing check flagged the project panels’ ARIA roles. The gallery now uses a neutral element for each tab panel and keeps the keyboard controls and slide transitions.
+
+### Earlier PageSpeed Insights results
 
 Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pillay.co.za/) at [`74d7299`](https://github.com/JaydenPillay16/developer-portfolio/commit/74d7299) on 29 December 2026 (UTC). These reports predate the orbital background and the glowing transition into Education. They show one initial page load per device with Lighthouse 13.9.0 and headless Chromium 159.
 
@@ -151,7 +161,7 @@ Google PageSpeed Insights tested [the deployed homepage](https://www.jayden-pill
 
 These are lab measurements. PageSpeed had no real-user data for this page. Scores vary with the device, network and test environment.
 
-### Local cross-check
+### Earlier local cross-check
 
 Three separate runs per device against the same deployment used Lighthouse 13.7.0 in headless Chromium 156 with the standard presets and storage reset between runs. Lighthouse flagged a slower-than-expected host CPU on all three mobile runs. All six scored 100 for accessibility, best practices and SEO.
 
