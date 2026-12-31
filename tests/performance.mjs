@@ -186,6 +186,25 @@ try{
   assert(zoom>.62 && zoom<1,'The sunrise should be partway through the zoom in the built CSS')
   assert.deepEqual(await reveal('.statement',0),[1,0,1])
   assert.equal(await dawnScale(),'1')
+  // Both sides of the boundary use About's position, even on a phone
+  // where the sky is in flow and the copy starts below it.
+  const crossing=async position=>{
+    await reveal('.statement',position)
+    return page.locator('.opening').evaluate(el=>['::before','::after'].map(pseudo=>{
+      const style=getComputedStyle(el,pseudo)
+      const matrix=new DOMMatrixReadOnly(style.transform)
+      return {opacity:Number(style.opacity),x:matrix.m41}
+    }))
+  }
+  const startLight=await crossing(.98)
+  const midLight=await crossing(.63)
+  const endLight=await crossing(.12)
+  for(const [i,layer] of midLight.entries()){
+    assert(layer.opacity>.45 && startLight[i].opacity<.05 && endLight[i].opacity<.05,
+      'The glow and mist should peak between the portrait and About')
+    assert(startLight[i].x>layer.x && layer.x>endLight[i].x,'Light should travel towards the About sky')
+  }
+  assert.deepEqual(await crossing(.63),midLight,'The light and mist should retrace their path')
   const base=await reveal('.skill-stack>img',.72)
   const core=await reveal('.skill-stack>img+img',.72)
   const cover=await reveal('.glass-plate',.72)
@@ -294,6 +313,8 @@ try{
   assert.deepEqual(await reveal('.panorama img',.88),orbit,'The horizon should retrace its path on reverse scroll')
   await page.emulateMedia({reducedMotion:'reduce'})
   assert.equal(await portraitScale(),1)
+  assert(await page.locator('.opening').evaluate(el=>
+    ['::before','::after'].every(pseudo=>getComputedStyle(el,pseudo).content==='none')))
   assert.equal((await sun(.56)).y,0)
   assert(await page.locator('.headlights,.crest-light').evaluateAll(items=>
     items.every(el=>getComputedStyle(el).display==='none')))

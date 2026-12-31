@@ -33,117 +33,6 @@
   #experience {contain-intrinsic-block-size:auto 1700px}
   .certs {contain-intrinsic-block-size:auto 1020px}
 }
-/* Every scene has a complete still composition. Only the scenery crosses sections. */
-.opening {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  position:relative;
-  isolation:isolate;
-  background:var(--deep);
-}
-#home {grid-area:1/1;background:transparent}
-#about {grid-area:2/1;background:transparent}
-.distance {position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(black 77%,transparent)}
-/* Anchor the cliffs below the name. Extend the sky with colour on tall
-   screens instead of stretching the mountains to match the viewport. */
-.sky::before {
-  content:"";
-  position:absolute;
-  width:100%;
-  aspect-ratio:2;
-  top:max(44%,min(23vw,390px));
-  translate:0 -42%;
-  background:var(--ridge) center/contain no-repeat;
-  mask-image:linear-gradient(transparent,black 22% 79%,transparent 99%);
-}
-.sky::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(#02194155,#03266730 34%,transparent 54%);
-}
-.cloud::before,.cloud::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:var(--mist-bank) center 39%/cover no-repeat;
-}
-/* A closer, reversed crop gives the foreground a separate silhouette and
-   scroll speed without downloading or decoding another transparent bitmap. */
-.cloud::after {
-  inset:6% -10% -6%;
-  background-position:50% 43%;
-  scale:-1 1;
-  mask-image:linear-gradient(transparent 30%,black 58%);
-}
-.about-scene {
-  grid-area:1/1/3;
-  position:sticky;
-  display:flex;
-  align-items:center;
-  top:0;
-  align-self:start;
-  height:100svh;
-  z-index:-1;
-  overflow:clip;
-  mask-image:linear-gradient(transparent,black 16% 78%,transparent);
-}
-/* Keep the cloud at its source aspect ratio. Fade its edges before they
-   cross the sticky frame and keep the brightest detail left of the copy. */
-.about-scene::before {
-  content:"";
-  flex:none;
-  width:min(1774px,clamp(94%,150svh,112%));
-  aspect-ratio:2;
-  background:
-    linear-gradient(90deg,transparent min(26vw,28%),rgb(3 19 40/.18) min(34vw,36%),rgb(3 19 40/.9) min(46vw,49%),var(--deep) min(56vw,60%)),
-    url('./dawn-wide.avif') left center/contain no-repeat;
-  mask-image:linear-gradient(transparent,black 13% 68%,transparent 99%);
-}
-@media(min-width:801px) and (min-aspect-ratio:4/3) {
-  .about-scene {padding-top:min(10vw,18svh)}
-}
-@media(min-width:801px) {
-  #home {mask-image:linear-gradient(black 93%,transparent)}
-  #home::after {
-    background:radial-gradient(ellipse 48% 46% at 0 87%,var(--shade) 36%,transparent),radial-gradient(ellipse 44% 43% at 100% 91%,var(--shade) 41%,transparent);
-    mask-image:linear-gradient(black 89%,transparent);
-  }
-  .stage {mask-image:linear-gradient(black 88%,transparent)}
-  .cloud {mask-image:linear-gradient(black 54%,transparent 70%)}
-  #about .split {min-height:max(90svh,660px)}
-}
-@media(min-width:611px) and (max-aspect-ratio:5/4) {
-  .sky::before {top:50%}
-  .cloud::before {
-    inset:41% 0 auto;
-    translate:0 -50%;
-    aspect-ratio:2;
-    mask-image:linear-gradient(black 68%,transparent 98%);
-  }
-}
-@media(max-width:800px) {
-  #home {background:var(--deep)}
-  #home::after {background:linear-gradient(transparent,var(--deep) 97%)}
-  .distance,.stage {mask-image:none}
-  .cloud {mask-image:linear-gradient(black 70%,transparent)}
-  .cloud::after {inset:2% -9% -2%}
-  .about-scene {
-    position:relative;
-    grid-area:2/1;
-    height:clamp(200px,32svh,330px);
-    mask-image:linear-gradient(transparent,black 21% 56%,transparent);
-  }
-  .about-scene::before {
-    width:100%;
-    height:116%;
-    aspect-ratio:auto;
-    background:url('./dawn.avif') left 40%/cover no-repeat;
-    mask-image:none;
-  }
-  #about .split {padding-top:calc(clamp(200px,32svh,330px) - 18px)}
-}
-
 /* A bank of contours runs through the last shadows of the sunrise. */
 .contours {
   position:absolute;
@@ -417,77 +306,10 @@ footer.wrap {color:var(--color-paper)}
   .panorama {height:clamp(138px,100svh - 248px,225px);margin-top:-28px}
 }
 
-@media(prefers-reduced-motion:reduce) {
-  .about-scene {position:relative;grid-area:2/1;max-height:100%}
-}
-
 /* Each timeline belongs to a stationary frame. Moving only its children keeps
    scroll position stable when the direction changes or a visitor opens a hash. */
 @media(prefers-reduced-motion:no-preference) {
  @supports (animation-timeline:view()) and (animation-range:exit-crossing 0% exit-crossing 100%) {
-  #home {view-timeline:--summit;view-timeline-inset:0}
-  /* Move through the title, past the portrait and into the cloud bank.
-     The ground layer (including the links) stays on the page plane. */
-  #home h1 span,.portrait,.cloud {
-    animation:part-title linear both;
-    animation-timeline:--summit;
-    animation-range:exit 0% exit 44%;
-  }
-  #home h1 span+span {--out:12%}
-  .portrait {
-    transform-origin:50% 25%;
-    animation-name:portrait-depth;
-    animation-range-end:exit 76%;
-  }
-  .cloud {
-    transform-origin:50% 48%;
-    animation-name:cross-cloud;
-    animation-range-end:exit 84%;
-  }
-  .sky::before,.cloud::before,.cloud::after {
-    animation:ridge-drift linear both;
-    animation-timeline:--summit;
-    animation-range:exit-crossing 0% exit-crossing 90%;
-  }
-  .cloud::before {animation-name:cloud-rise}
-  .cloud::after {animation-name:pass-through}
-  /* The sticky sky and the copy share the section's untransformed bounds.
-     Stop the zoom before reading starts, then let the sky drift overhead. */
-  .opening {timeline-scope:--dawn}
-  #about {view-timeline:--dawn;view-timeline-inset:0}
-  @media(min-width:801px) {
-    .opening::after {
-      content:"";
-      position:absolute;
-      grid-area:2/1;
-      inset:0 0 auto;
-      height:clamp(200px,28vw,500px);
-      translate:0 -70%;
-      background:var(--mist-bank) right 48% / 76% auto no-repeat;
-      mask-image:radial-gradient(ellipse 30% 48% at 51% 51%,black 25%,transparent);
-      pointer-events:none;
-      animation:mist-pass ease-in-out both;
-      animation-timeline:--dawn;
-      animation-range:cover 0px cover 83svh;
-    }
-  }
-  .about-scene::before {
-    transform-origin:left 54%;
-    /* Keep both durations automatic through CSS minification. An explicit
-       zero duration jumps straight to the last frame on a scroll timeline. */
-    animation-name:dawn-in,backlight;
-    animation-duration:auto;
-    animation-timing-function:cubic-bezier(.38,.04,.24,1),linear;
-    animation-fill-mode:both;
-    animation-timeline:--dawn;
-    animation-range:cover 0px cover 94svh,cover;
-  }
-  .statement {
-    transform-origin:left top;
-    animation:story-in cubic-bezier(.34,.04,.18,1) both;
-    animation-timeline:view(block 0);
-    animation-range:cover 0px cover 52svh;
-  }
   .contours {
     view-timeline:--ridge-line;
     view-timeline-inset:0;
@@ -656,12 +478,6 @@ footer.wrap {color:var(--color-paper)}
     animation-range:entry 0% entry 85%;
   }
   @media(max-width:800px) {
-    .cloud::after {animation-name:near-mist}
-    .about-scene::before {
-      width:120%;
-      animation-range:cover 0px cover 63svh,cover 0px cover 125svh;
-    }
-    .statement {transform-origin:center top}
     .city {view-timeline:--mobile-city;view-timeline-inset:0}
     .city-scene,.city::after,.headlights path {animation-timeline:--mobile-city}
     .city::after {animation-range:cover 0% cover 59%}
@@ -670,19 +486,6 @@ footer.wrap {color:var(--color-paper)}
   }
  }
 }
-@keyframes ridge-drift {to {transform:translateY(22%)}}
-@keyframes part-title {to {transform:translateX(var(--out,-12%));opacity:0}}
-@keyframes portrait-depth {
-  44% {opacity:1}
-  to {transform:translateY(10%) scale(1.14);opacity:0}
-}
-@keyframes cross-cloud {to {transform:translateY(-6%) scale(1.22)}}
-@keyframes mist-pass {
-  from {opacity:0;transform:translate(4%,18%) scale(.87)}
-  43% {opacity:.87}
-  to {opacity:0;transform:translate(-7%,-28%) scale(1.32)}
-}
-@keyframes cloud-rise {to {transform:translate(2%,-13%)}}
 @keyframes first-light {
   from {opacity:.06}
   54% {opacity:1}
@@ -722,14 +525,6 @@ footer.wrap {color:var(--color-paper)}
   from {transform:translate(-1%,5%) scale(1.14)}
   to {transform:translate(1%,-3%)}
 }
-@keyframes pass-through {to {transform:translate(5%,-32%)}}
-@keyframes near-mist {to {transform:translate(6%,-26%)}}
-@keyframes dawn-in {from {scale:.62;opacity:.32} to {scale:1;opacity:1}}
-@media(max-width:800px) {
-  @keyframes dawn-in {from {scale:.84;opacity:.4} to {scale:1;opacity:1}}
-}
-@keyframes backlight {from {translate:0 6%} to {translate:0 -6%}}
-@keyframes story-in {from {transform:translateY(24px) scale(.8)} to {transform:none}}
 @keyframes drift {
   from {opacity:.14;transform:translateY(12%)}
   58% {opacity:.42}

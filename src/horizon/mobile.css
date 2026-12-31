@@ -1,4 +1,4 @@
-.short-label, .place svg {display:none}
+.short-label {display:none}
 @media (max-width:800px) {
   #skills {scroll-margin-top:-30px}
   #experience {scroll-margin-top:-16px}
@@ -84,78 +84,17 @@
   .nav .short-label {display:block;font-size:13px}
   .nav .location {font-size:clamp(12px,3.5vw,15px)}
   .nav .cv span {overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
-  #home {
-    --frame:clamp(85vw,calc(100svh - var(--nav) - 242px),135vw);
-    --skyline:calc(var(--nav) + var(--frame));
-  }
-  .stage {min-height:0;height:var(--frame)}
-  .sky {height:calc(var(--skyline) + 5vw)}
-  .sky::before {width:130%;left:-15%;top:50%}
-  h1 {top:4%;font-size:18cqw;letter-spacing:-.064em}
-  h1 b {transform:scaleX(.695)}
-  h1 span+span b {transform:scaleX(.676)}
-  .portrait {inset:calc(4% + 15cqw) -6% -5%}
-  .portrait img {height:min(121%,145vw)}
-  .cloud {inset:calc(var(--skyline) - var(--frame) * .61) -13% auto;height:calc(var(--frame) * .8)}
-  .cloud::before {
-    inset:50% 0 auto;
-    translate:0 -55%;
-    aspect-ratio:2;
-    mask-image:linear-gradient(black 68%,transparent 98%);
-  }
-  .ground {
-    display:grid;grid-template-columns:1fr auto;gap:18px 12px;
-    padding:0 0 30px;align-items:center;
-  }
-  .ground::before {inset:-120px -10% 0;background:linear-gradient(transparent,var(--deep) 32%)}
-  .intro,.meta {display:contents}
-  .intro p {grid-area:1/1/2/3;max-width:none;color:var(--mist);font-weight:450;text-wrap:balance}
-  .intro strong {
-    margin-bottom:12px;color:var(--color-paper);
-    font-size:10.2vw;line-height:1.05;
-  }
-  .intro .button {margin:0;min-height:50px;justify-self:stretch;font-size:16px}
-  .meta .social {grid-area:2/2;gap:10px}
-  .meta .social a {width:50px;height:50px}
-  .place {
-    grid-area:3/1/4/3;display:flex;align-items:center;gap:7px;
-    font-size:13px;font-weight:500;color:var(--mist);
-  }
-  .place svg {display:block;color:var(--color-accent)}
-  .place::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#c8d5e85c,transparent);margin-left:7px}
 }
 @media (max-width:359px) {
   .nav .short-label {display:none}
   .nav .cv {padding:0}
   .nav {padding-left:6px}
-  .meta .social a {width:44px;height:44px}
-  .ground {gap:14px 10px}
 }
 @media (min-width:540px) and (max-width:1130px) and (max-height:540px) {
   :root {--nav:calc(64px + var(--safe-top))}
   .nav {height:52px}
   .nav nav {width:min(100%,530px);grid-template-columns:1fr 1fr}
   .nav nav a {font-size:18px;gap:12px}
-  #home {height:auto;min-height:100svh;padding-top:var(--nav);background:var(--deep)}
-  #home::after {background:linear-gradient(transparent 76%,var(--deep));inset:0;height:auto;mask-image:none}
-  .distance::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep),#031328cb 35%,transparent 71%)}
-  .stage {position:absolute;inset:var(--nav) 0 0;min-height:0;height:auto;mask-image:none}
-  .portrait {inset:0 -6% -15% 40%;mask-image:linear-gradient(black 64%,transparent 83%)}
-  .portrait img {height:112%}
-  .cloud {inset:43% -12% -30%;height:auto;mask-image:linear-gradient(90deg,transparent 30%,black 64%)}
-  .sky {height:100%}
-  h1 {inset:4% auto auto 0;width:55%;font-size:10cqw;z-index:2}
-  h1 span {width:53%}
-  h1 span+span b {transform:scaleX(.665)}
-  .ground {position:relative;inset:auto;display:grid;grid-template-columns:auto 1fr;gap:12px;padding:calc(10vw + 14px) 0 20px}
-  .ground::before {display:none}
-  .intro,.meta {display:contents}
-  .intro p {grid-area:1/1/2/3;width:52%;font-size:15px;color:var(--mist)}
-  .intro strong {font-size:4vw;max-width:none;color:white;margin-bottom:8px}
-  .intro .button {margin:0;min-height:44px}
-  .meta .social {grid-area:2/2;justify-content:start;gap:8px}
-  .meta .social a {width:44px;height:44px}
-  .place {grid-area:3/1/4/3;text-align:left;font-size:13px}
 }
 
 /* Carry the sky through the lighter chapters and into the sunset. */

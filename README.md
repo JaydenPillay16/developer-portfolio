@@ -21,7 +21,11 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 ## From the Drakensberg to orbit
 
-The landscape opens on a ridge inspired by the Drakensberg. The ridge keeps its 2:1 proportions, even on a tall phone. As you scroll, the two halves of my name part and the portrait moves forward. Clouds rise past the portrait at different speeds. A closer layer on wide screens carries the light into About while the links stay in place.
+**[Afterglow](src/horizon/afterglow.css)** opens at sunset above a ridge inspired by the Drakensberg. My name frames the portrait on wide screens and sits above it on phones. The landscape keeps its 2:1 proportions in both crops.
+
+![Afterglow with Jayden Pillay framed by the name, mountains and sunset](docs/screenshots/afterglow.jpg)
+
+As you scroll, the name parts and the portrait moves forward. Two layers of cloud rise at different speeds. A warm glow travels from the sunset into the clouds beside About. The light and mist follow the same scroll position, so they pause and reverse together. The project and social links stay on the page while the scenery moves behind them.
 
 A streak of light follows a ridge between About and Projects. The copper lines open into a blue wave as the first project appears. The same paths return as a fine, mirrored engraving above the certifications.
 
@@ -37,9 +41,9 @@ Each screen size loads five AVIF files for the full journey. The hero preloads t
 
 | Scenery | Up to 800 px | Above 800 px |
 |:---|---:|---:|
-| Hero ridge and clouds | 24,438 bytes | 73,380 bytes |
+| Afterglow ridge and clouds | 24,694 bytes | 77,118 bytes |
 | Orbital panorama | 23,024 bytes | 58,684 bytes |
-| All five backgrounds, including the hero | 75,416 bytes | 202,813 bytes |
+| All five backgrounds, including the hero | 75,672 bytes | 206,551 bytes |
 
 As About enters, the sunrise expands from the left and the introduction scales up to full size. The text settles first while the cloud continues to drift. On desktop the cloud retains its original 2:1 proportions and stays within its 1774 px source width. Screens up to 800 px load a 16 KB AVIF and larger screens load a 38 KB AVIF.
 
@@ -69,7 +73,7 @@ With reduced motion enabled, the lens changes position immediately and the refle
 
 ## On a phone
 
-The opening scene adapts to the available screen height. In portrait, the skyline frames my name and portrait above a row of project and social links. Turning the phone sideways moves the portrait beside the introduction.
+The opening scene adapts to the available screen height. In portrait orientation the project and social links sit below the portrait. Turning the phone sideways moves the introduction to the left and the location and social links to the right.
 
 The glass navigation shows the current section, keeps the CV within reach and respects display cutouts. The menu opens from its button and highlights the current section with a glass inset and an orange line. Tap outside or press Escape to dismiss it. The menu uses two columns on short landscape screens. Each section has a direct link, such as [Experience](https://jayden-pillay.co.za/#experience).
 
@@ -116,11 +120,11 @@ On a homepage visit, the glass lens and project gallery take their first measure
 
 The navigation keeps one set of drag listeners as the active section changes. The project underline moves with a direct transform. The timeline updates the marker classes only when the active role changes. The contact form reads the fields on submit, loads EmailJS on demand and clears the draft only after a confirmed send.
 
-These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). The closing scene uses a new AVIF. The portrait and the other four scenery images are unchanged.
+These uncompressed sizes compare local production builds against [`74c7ea1`](https://github.com/JaydenPillay16/developer-portfolio/commit/74c7ea1). Afterglow reuses the portrait, fonts and cloud artwork. The sunset ridge also appears behind the project illustrations.
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 128,302 bytes |
+| HTML with styles | 112,093 bytes | 127,620 bytes |
 | Main JavaScript | 276,081 bytes | 79,357 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
@@ -200,7 +204,7 @@ Run `npm run build` first. The checks use Microsoft Edge and the Playwright Core
 
 - `npm run test:navigation` checks the smoke origin and interruption, lens alignment, dragging, keyboard focus across stacked sections, reduced motion and menu behavior across screen sizes.
 - `npm run test:mobile` checks navigation, project swipes and keyboard controls, technology lists, the timeline, certification viewer and contact form. EmailJS responses are simulated.
-- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It samples the portrait, ridge highlight, project colours and stacking, Skills layers, highway lights, qualifications, engraving, badges, sunset and orbital flare, including reverse scrolling and reduced motion.
+- `npm run test:performance` checks the production build on desktop and phone layouts under fourfold CPU throttling. It checks the initial JavaScript budget, font loading, overflow, runtime errors, scenery file sizes, duplicate downloads and stretched images. It samples the portrait, the light and mist between Home and About, the ridge highlight, project colours and stacking, Skills layers, highway lights, qualifications, engraving, badges, sunset and orbital flare, including reverse scrolling and reduced motion.
 
 ## Project structure
 
