@@ -139,6 +139,31 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 
 ## Lighthouse
 
+### Live Afterglow results
+
+On 1 January 2027 (UTC), Lighthouse 13.9.1 tested the [live homepage](https://www.jayden-pillay.co.za/) at [`d26429e`](https://github.com/JaydenPillay16/developer-portfolio/commit/d26429e). Each profile had six fresh loads in headless Chromium 161 with the standard mobile or desktop settings. These are local Lighthouse lab measurements against production. Google PageSpeed Insights could not complete a separate hosted run.
+
+| Profile | Performance runs in order | Median performance | Accessibility | Best practices | SEO | Agentic browsing |
+|:---|:---|---:|---:|---:|---:|---:|
+| Mobile | 87, 100, 66, 100, 100, 100 | 100 | 100 | 100 | 100 | 100 |
+| Desktop | 100, 95, 86, 100, 100, 100 | 100 | 100 | 100 | 100 | 100 |
+
+All 12 loads scored 100 in the four non-performance categories and downloaded one portrait each. The last three runs on each profile scored 100 across all five categories. Earlier runs varied with load times. Mobile Largest Contentful Paint ranged from 1.20 to 5.38 seconds. The table below shows medians across all six runs per profile.
+
+| Profile | First Contentful Paint | Largest Contentful Paint | Total Blocking Time | Cumulative Layout Shift | Speed Index |
+|:---|---:|---:|---:|---:|---:|
+| Mobile | 1.15 s | 1.29 s | 30 ms | 0 | 1.71 s |
+| Desktop | 0.42 s | 0.52 s | 0 ms | 0.003 | 0.82 s |
+
+Lighthouse measures page loads. The separate browser tests cover the entrance, cloud parallax, reverse scrolling, horizontal project gallery, keyboard controls and reduced motion. The live audit used the same animated page visitors see.
+
+To repeat the live checks, run each command with a fresh browser profile.
+
+```bash
+npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --output=html --output=json --output-path=./tests/results.local/mobile
+npx lighthouse@13.9.1 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output=json --output-path=./tests/results.local/desktop
+```
+
 ### Afterglow baseline
 
 Lighthouse 13.9.1 audited the [live homepage](https://www.jayden-pillay.co.za/) at [`93244d9`](https://github.com/JaydenPillay16/developer-portfolio/commit/93244d9) with three fresh loads per profile. Mobile performance scored 76, 100 and 98. Desktop scored 100, 98 and 99. All six runs scored 100 for accessibility, best practices and SEO.
@@ -173,13 +198,6 @@ Three separate runs per device against the same deployment used Lighthouse 13.7.
 | Desktop | 80, 100, 100 | 100 | 0.6 s | 30 ms | 0 |
 
 The page preloads the distant cloud bank and gives the ridge image high priority for the current screen size. The project illustrations and skyline reserve space in HTML. The page measures the Experience timeline as it approaches the viewport.
-
-To repeat the audits, use Lighthouse with a fresh browser profile and the standard mobile and desktop presets.
-
-```bash
-npx lighthouse@13.7.0 https://www.jayden-pillay.co.za/ --output=html --output-path=./mobile.local.html
-npx lighthouse@13.7.0 https://www.jayden-pillay.co.za/ --preset=desktop --output=html --output-path=./desktop.local.html
-```
 
 The initial audits flagged insufficient contrast while the About text appeared. The reveal now starts with more legible text and retains the original upward motion. The automated accessibility score rose from 96 to 100 on both profiles.
 
