@@ -27,6 +27,7 @@ const sheet = html.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css
 if (!sheet) throw new Error('Missing portfolio stylesheet')
 const css = await readFile('dist' + sheet[1], 'utf8')
 await writeFile('dist/index.html', html
-  .replace(sheet[0], () => preloads + '<style>' + css + '</style>')
+  .replace('<link rel="preload"', () => preloads + '<link rel="preload"')
+  .replace(sheet[0], () => '<style>' + css + '</style>')
   .replace(root, () => '<div id="root">' + markup.slice(preloads.length) + '</div>')
   .replace(/<noscript>.*?<\/noscript>/, ''))

@@ -148,7 +148,7 @@ function Hero(){
       <div className="portrait">
         <img src="/images/hero-portrait-cutout.webp"
           srcSet="/images/portrait-840.webp 840w, /images/hero-portrait-cutout.webp 1000w"
-          sizes="(max-width: 539px) min(139vw, 58svh), (max-width: 800px) and (min-height: 541px) min(139vw, 58svh), min(67vw, 96svh)"
+          sizes="(max-width: 539px) 115vw, (max-width: 800px) 80vw, 67vw"
           alt="Jayden Pillay" width="1000" height="1075" fetchPriority="high"/>
       </div>
     </div>

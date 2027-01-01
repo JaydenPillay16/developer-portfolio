@@ -126,8 +126,8 @@ These uncompressed sizes compare local production builds against [`74c7ea1`](htt
 
 | Resource | Before | After |
 |:---|---:|---:|
-| HTML with styles | 112,093 bytes | 127,901 bytes |
-| Main JavaScript | 276,081 bytes | 79,676 bytes |
+| HTML with styles | 112,093 bytes | 127,779 bytes |
+| Main JavaScript | 276,081 bytes | 79,615 bytes |
 | Initial fonts | 71,860 bytes | 44,660 bytes |
 
 The hero preloads smaller variable-font files for Archivo and DM Sans. The full Latin files remain available for accented characters in names and messages. To regenerate the initial files with FontTools and Brotli, run the following from the project root.
@@ -144,6 +144,8 @@ pyftsubset public/fonts/dm-sans-latin-wght-normal.woff2 --unicodes=U+0020-007E,U
 Lighthouse 13.9.1 audited the [live homepage](https://www.jayden-pillay.co.za/) at [`93244d9`](https://github.com/JaydenPillay16/developer-portfolio/commit/93244d9) with three fresh loads per profile. Mobile performance scored 76, 100 and 98. Desktop scored 100, 98 and 99. All six runs scored 100 for accessibility, best practices and SEO.
 
 The reports flagged excess portrait pixels on mobile. A separate agentic browsing check flagged the project panels’ ARIA roles. The gallery now uses a neutral element for each tab panel and keeps the keyboard controls and slide transitions.
+
+The first responsive build passed the agentic browsing check. One of three mobile audits showed two portrait requests during initial layout. The preload now uses width-based sizes so it can choose the image before the viewport height settles.
 
 ### Earlier PageSpeed Insights results
 
