@@ -54,6 +54,15 @@ try {
   await desktop.waitForSelector('.skill-stack:not([data-group])')
   await desktop.keyboard.press('Space')
   await desktop.waitForSelector('.skill-stack[data-group="cloud"]')
+  await desktop.locator('#skills').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  const rows=desktop.locator('#skills details')
+  for(const index of [1,0]){
+    await rows.nth(index).locator('summary').hover()
+    await desktop.waitForFunction(i=>document.querySelectorAll('#skills details')[i].open,index)
+    await desktop.waitForTimeout(600)
+    assert.equal(await rows.nth(index).evaluate(el=>el.open),true,'The hovered skill should stay open after layout settles')
+    assert.equal(await desktop.locator('.skill-stack').getAttribute('data-group'),index?'programming':'cloud')
+  }
   await desktop.locator('.pin').first().evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   await desktop.waitForSelector('.pin.active')
   assert.equal(await desktop.locator('.pin.active').count(),1)

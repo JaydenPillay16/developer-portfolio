@@ -99,7 +99,15 @@ h1 span+span b {transform-origin:right;transform:scaleX(.65);margin-right:.045em
   margin-top:3.1svh;font-size:clamp(15px,1.15vw,21px);font-weight:700;
   padding-inline:1.82em;min-height:clamp(52px,6.8svh,72px);
 }
-.meta {display:grid;gap:3.4svh;justify-items:end;font-size:clamp(14px,1.17vw,22px);font-weight:600}
+.meta {display:grid;gap:16px;justify-items:end;font-size:clamp(14px,1.08vw,20px);font-weight:600}
+.place {text-shadow:0 1px 6px var(--deep)}
+@media(min-width:1200px) and (min-height:541px) {
+  .meta {display:flex;align-items:center;gap:clamp(16px,1.4vw,28px)}
+  .place::after {
+    content:"";height:1.6em;width:1px;background:#cee1ff66;
+    margin-left:calc(clamp(16px,1.4vw,28px) - .53em);
+  }
+}
 .meta .social a {width:clamp(46px,5.9svh,64px);height:auto;aspect-ratio:1;border-color:#ffffff75}
 .place {display:flex;align-items:center;gap:.53em}
 .place svg {color:#ff9a63;width:1.14em;height:auto}

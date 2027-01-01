@@ -13,7 +13,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 **Overpass** is my JP monogram. The navigation and footer share one inline SVG that links back to the top. On hover or keyboard focus, the top bar lifts slightly and a blood-orange highlight follows the curve of the P. It stays still with reduced motion enabled. The same mark appears in the browser tab, home screen icon and [social preview](public/social-preview.jpg).
 
 - **[About me](https://www.jayden-pillay.co.za/#about)** follows my path from graduate intern to cloud engineering and explains why I like starting with the people who use a system.
-- **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Open a category to see how I use those tools. The symbol on the glass stack changes with the selection.
+- **[Skills](https://www.jayden-pillay.co.za/#skills)** groups 22 technologies into cloud, development, automation and DevOps. Hover briefly over a category to reveal its tools and change the symbol on the glass stack. Click, tap, Enter and Space also work.
 - **[Projects](https://jayden-pillay.co.za/#projects)** covers Amazon Connect call flows, IRIS records management and AQD quality documentation.
 - **[Experience](https://www.jayden-pillay.co.za/#experience)** follows my roles at NTT DATA.
 - **[Education](https://www.jayden-pillay.co.za/#education)** and **[Certifications](https://www.jayden-pillay.co.za/#certifications)** cover my qualifications and professional credentials.
@@ -21,7 +21,7 @@ Horizon pairs deep navy and cloud white with blood orange. The opening portrait 
 
 ## From the Drakensberg to orbit
 
-**[Afterglow](src/horizon/afterglow.css)** opens at sunset above a ridge inspired by the Drakensberg. My name frames the portrait on wide screens and sits above it on phones. The landscape keeps its 2:1 proportions in both crops.
+**[Afterglow](src/horizon/afterglow.css)** opens at sunset above a ridge inspired by the Drakensberg. My name frames the portrait on wide screens and sits above it on phones. On wide screens, my Johannesburg location sits beside the social links. The landscape keeps its 2:1 proportions in both crops.
 
 ![Afterglow with Jayden Pillay framed by the name, mountains and sunset](docs/screenshots/afterglow.jpg)
 
